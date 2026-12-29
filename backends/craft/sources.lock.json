@@ -47,7 +47,7 @@
       "role": "photo-engine",
       "path": "third_party/craft/photocraft",
       "url": "https://github.com/Sal7one/hearth-photocraft.git",
-      "revision": "129f8c820dc4983df4e6df0bf23ee3f835e1344b",
+      "revision": "a4c0f9e375d930288166037de3e33e5eaa87e3e6",
       "capturedBranch": "main",
       "rootLicense": "MIT OR Apache-2.0",
       "trackedFiles": 3488,

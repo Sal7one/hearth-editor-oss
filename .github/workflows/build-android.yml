@@ -70,6 +70,19 @@ jobs:
           cargo install cargo-ndk --version 4.1.2 --locked
           python3 scripts/prepare-d3-runtime-source.py fetch "$RUNNER_TEMP/llama"
           python3 scripts/prepare-d3-runtime-source.py verify "$RUNNER_TEMP/llama"
+      - name: Compile both engines and generate the Kotlin bridge from source
+        if: inputs.from_source
+        run: |
+          ./gradlew --no-build-cache --max-workers=2 --console=plain \
+            -Phearth.craftRelease=true :core-craft:buildCraftNative
+          df -h .
+      - name: Compile the D3 runtime and GPU backends from source
+        if: inputs.from_source
+        run: |
+          ./gradlew --no-build-cache --max-workers=2 --console=plain \
+            -Phearth.d3Prototype=true -Phearth.d3Experimental=true "-Phearth.d3LlamaSource=$RUNNER_TEMP/llama" \
+            :core-ai-models:externalNativeBuildRelease
+          df -h .
       - name: Assemble and lint unsigned release without a build cache
         env:
           FROM_SOURCE: ${{ inputs.from_source }}

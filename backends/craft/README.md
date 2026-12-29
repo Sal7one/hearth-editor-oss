@@ -26,7 +26,7 @@ The original 26 November 2026 merge objects could not be retrieved. The new repo
 | FilmCraft | `d17a7bfd` | [8dd696a1](https://github.com/Sal7one/hearth-filmcraft/commit/8dd696a105514b9000f1d5815e8a9bb86c4a3790) | 16 of 16 | 967 |
 | PhotoCraft | `3f7d1641` | [129f8c82](https://github.com/Sal7one/hearth-photocraft/commit/129f8c820dc4983df4e6df0bf23ee3f835e1344b) | 14 of 14 | 3,488 |
 
-The merge history below describes the first stage. FilmCraft keeps its Android workspace and unloading hook. PhotoCraft retains pen handling and the perspective ruler. Its bounded PNG/JPEG reader uses the updated upstream I/O interfaces. The standalone PhotoCraft Android app manifest refers to an obsolete `craft-ui` workspace dependency. Use Hearth’s bridge workspace to build the engine.
+The merge history below describes the first stage. FilmCraft keeps its Android workspace and unloading hook. PhotoCraft retains pen handling and the perspective ruler. Its bounded PNG/JPEG reader uses the updated upstream I/O interfaces. The [follow-up font fix](https://github.com/Sal7one/hearth-photocraft/commit/a4c0f9e375d930288166037de3e33e5eaa87e3e6) restores Android system and app font discovery through the current catalog. The source lock pins this follow-up. The standalone PhotoCraft Android app manifest refers to an obsolete `craft-ui` workspace dependency. Use Hearth’s bridge workspace to build the engine.
 
 ## Restore and verify the source tree
 
