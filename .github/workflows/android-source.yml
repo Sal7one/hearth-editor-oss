@@ -1,0 +1,33 @@
+name: Android from engine sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .gitmodules
+      - third_party/craft/**
+      - backends/craft/**
+      - backends/craft-native/**
+      - scripts/craft-backends.py
+      - scripts/build-craft-backends.py
+      - .github/workflows/android-source.yml
+  pull_request:
+    paths:
+      - .gitmodules
+      - third_party/craft/**
+      - backends/craft/**
+      - backends/craft-native/**
+      - scripts/craft-backends.py
+      - scripts/build-craft-backends.py
+      - .github/workflows/android-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    uses: ./.github/workflows/build-android.yml
+    with:
+      directory: source
+      from_source: true

@@ -1,0 +1,33 @@
+name: Android reproducibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first:
+    uses: ./.github/workflows/build-android.yml
+    with:
+      directory: first
+  second:
+    uses: ./.github/workflows/build-android.yml
+    with:
+      directory: independent-checkout
+  compare:
+    needs: [first, second]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Compare entire unsigned APKs from separate runners
+        env:
+          FIRST: ${{ needs.first.outputs.sha256 }}
+          SECOND: ${{ needs.second.outputs.sha256 }}
+        run: |
+          printf 'First SHA-256  %s\nSecond SHA-256 %s\n' "$FIRST" "$SECOND"
+          [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
+          echo "Both unsigned ARM64 APKs for `$GITHUB_SHA` match at `$FIRST`." >> "$GITHUB_STEP_SUMMARY"

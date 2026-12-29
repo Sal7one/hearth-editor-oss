@@ -43,7 +43,9 @@ Cloud requests send text and editor context to the selected provider. Visual rev
 
 ## Build and verify
 
-The Android build requires access to the pinned Craft sources or a verified private build. Host tests work from a normal clone without recursive submodules. Run the stand-alone tests from the repository root with Python, Rust, FFmpeg and ffprobe installed.
+For an Android build, follow [Android setup](docs/BUILD_AND_TEST.md#android-setup), then run `python3 scripts/github-craft-debug.py --with-d3`. A normal clone is enough. The helper downloads this repository’s 0.1.2 APK, verifies its SHA-256 and reuses its precompiled engines. The [unsigned release check](.github/workflows/android.yml) compares two fresh builds. [Compiling the engines](docs/BUILD_AND_TEST.md#source-build) also requires two merged revisions currently missing from their GitHub origins.
+
+Host tests work from a normal clone without recursive submodules. Run the stand-alone tests from the repository root with Python, Rust, FFmpeg and ffprobe installed.
 
 ```sh
 python3 -m unittest discover -s scripts -p 'test_video*.py'

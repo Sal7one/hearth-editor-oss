@@ -1,0 +1,91 @@
+name: Build unsigned ARM64 release
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        required: true
+        type: string
+      from_source:
+        type: boolean
+        default: false
+    outputs:
+      sha256:
+        description: SHA-256 of the unsigned release APK
+        value: ${{ jobs.build.outputs.sha256 }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      sha256: ${{ steps.apk.outputs.sha256 }}
+    env:
+      CARGO_BUILD_JOBS: 2
+      GIT_TERMINAL_PROMPT: '0'
+      RUST_VERSION: ${{ inputs.from_source && '1.99.0' || '1.90.0' }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ inputs.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+          path: ${{ inputs.directory }}
+      - name: Fetch and verify all engine sources without a private mirror
+        if: inputs.from_source
+        run: |
+          python3 scripts/craft-backends.py fetch
+          python3 scripts/craft-backends.py verify
+      - name: Install Android and Rust toolchains
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            'platforms;android-36' 'build-tools;35.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-linux-android
+          echo "RUSTUP_TOOLCHAIN=$RUST_VERSION" >> "$GITHUB_ENV"
+      - name: Download the original engine package from this repository
+        if: "!inputs.from_source && github.repository == 'Sal7one/hearth-editor-oss'"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.2-arm64 --repo Sal7one/hearth-editor-oss \
+            --pattern hearth-editor-v0.1.2-arm64-release.apk --output "$RUNNER_TEMP/hearth.apk"
+          echo "HEARTH_PINNED_APK=$RUNNER_TEMP/hearth.apk" >> "$GITHUB_ENV"
+      - name: Verify the package and generate bindings for prebuilt Craft and D3
+        if: "!inputs.from_source"
+        run: python3 scripts/prepare-pinned-release.py
+      - name: Prepare locked native dependencies and D3 source
+        if: inputs.from_source
+        run: |
+          cargo fetch --locked --manifest-path backends/craft-native/Cargo.toml
+          cargo install cargo-ndk --version 4.1.2 --locked
+          python3 scripts/prepare-d3-runtime-source.py fetch "$RUNNER_TEMP/llama"
+          python3 scripts/prepare-d3-runtime-source.py verify "$RUNNER_TEMP/llama"
+      - name: Assemble and lint unsigned release without a build cache
+        env:
+          FROM_SOURCE: ${{ inputs.from_source }}
+        run: |
+          java -version
+          rustc --version
+          if [[ "$FROM_SOURCE" == true ]]; then
+            args=(-Phearth.d3Prototype=true -Phearth.d3Experimental=true "-Phearth.d3LlamaSource=$RUNNER_TEMP/llama")
+          else
+            args=(-I scripts/pinned-release.gradle -x :core-craft:buildCraftNative)
+          fi
+          ./gradlew --no-build-cache --max-workers=2 --console=plain \
+            "${args[@]}" -Phearth.craftRelease=true :app:assembleRelease :app:lintVitalRelease
+      - name: Check APK contents, revision and ZIP alignment
+        id: apk
+        run: |
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
+          python3 scripts/check-android-apk.py "$apk" "$GITHUB_SHA"
+          sha256sum "$apk"
+          echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

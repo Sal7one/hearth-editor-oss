@@ -48,7 +48,7 @@ Choose this path to work on the engines or their UniFFI bindings. The [source lo
 ```sh
 rustup toolchain install 1.99.0
 rustup target add --toolchain 1.99.0 aarch64-linux-android
-cargo +1.99.0 install cargo-ndk --locked
+cargo +1.99.0 install cargo-ndk --version 4.1.2 --locked
 python3 scripts/craft-backends.py fetch &&
   python3 scripts/craft-backends.py verify &&
   ./gradlew :app:testDebugUnitTest :app:assembleDebug
@@ -92,9 +92,22 @@ The [release override](../scripts/pinned-release.gradle) uses the verified Craft
 
 Release packages use `com.sal7one.heartheditor.release` and include notices under `assets/notices/hearth`. Android requires the matching signing certificate and an increasing version code for updates. Verify the signature with `apksigner verify --verbose --print-certs` and alignment with `zipalign -c -P 16 4` before uploading the APK and SHA-256 checksum. Keep the keystore and credentials outside Git.
 
-
 ### Reproducibility check
 
 Use two clean clones of the same Git commit at different paths. Build unsigned releases on each with the same JDK, SDK, NDK, CMake, Rust compiler, Python and host platform. Leave signing properties unset. Use Rust 1.90.0 with its ARM64 Android target, JDK 21 with the Java 17 toolchain installed, NDK 27.0.12077973 and CMake 3.22.1. Compare the two `app/build/outputs/apk/release/app-release-unsigned.apk` files with `cmp` and record their SHA-256 digests. Keep the embedded Git revision intact.
 
 This checks the assembly of a new unsigned app using precompiled engines. The 0.1.2 APK predates these path fixes. Rebuilding the engines themselves still requires the pinned engine sources.
+
+## What CI proves
+
+[Android reproducibility](../.github/workflows/android.yml) runs on pushes to main, pull requests and manual runs. Two clean Ubuntu runners check out the same revision under different directory names. They independently fetch and verify the 0.1.2 package, regenerate bindings, compile the app and snapshot bridge, and run release lint. They check the packaged Git revision, ARM64 libraries and ZIP alignment, then compare the SHA-256 of the entire unsigned APK. A missing digest fails the comparison. No signing key is needed. The workflow does not publish a build.
+
+[Android from engine sources](../.github/workflows/android-source.yml) runs when engine pins or the native bridge change. You can also run it in GitHub Actions with **Run workflow**. It fetches and verifies the locked checkouts, builds Craft and D3 from source and runs the same packaging checks without the APK override. Missing engine commits fail this check. Success of the first workflow alone does not establish that the engine sources are available.
+
+For local verification of the packaged revision and architecture after either release build, run the following commands with the Android build tools on your path.
+
+```sh
+apk=app/build/outputs/apk/release/app-release-unsigned.apk
+python3 scripts/check-android-apk.py "$apk" "$(git rev-parse HEAD)"
+zipalign -c -P 16 4 "$apk"
+```
