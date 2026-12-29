@@ -64,6 +64,15 @@ val stagedFfmpeg = ffmpegAndroidRoot?.let { root ->
 
 kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
 
+val releaseNoticesDir = layout.buildDirectory.dir("generated/release-notices")
+val releaseNotices by tasks.registering(Sync::class) {
+    into(releaseNoticesDir)
+    into("notices/hearth") {
+        from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))
+        from(rootProject.file("third_party/notices")) { include("*.txt") }
+    }
+}
+
 android {
     namespace = "com.sal7one.heartheditor"
     compileSdk = 36
@@ -72,8 +81,8 @@ android {
         applicationId = "com.sal7one.heartheditor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PHOTOCRAFT_REVISION", craftRevision("photocraft"))
         buildConfigField("String", "FILMCRAFT_REVISION", craftRevision("filmcraft"))
@@ -122,6 +131,8 @@ android {
     buildTypes {
         // No shrinking: the generated UniFFI and JNA bindings are reached by reflection.
         getByName("release") {
+            applicationIdSuffix = ".release"
+            isDebuggable = false
             isMinifyEnabled = false
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }
@@ -132,6 +143,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     packaging { jniLibs { useLegacyPackaging = false } }
+    sourceSets.getByName("release").assets.srcDir(releaseNoticesDir)
     // Task-backed source preserves the generation dependency for both asset merge and lint.
     sourceSets.getByName("androidTest").assets.srcDir(generateTrimTestFixture.map { it.outputs.files.singleFile })
     if (stagedFfmpeg != null) {
@@ -139,6 +151,7 @@ android {
     }
 }
 
+tasks.configureEach { if (name == "preReleaseBuild") dependsOn(releaseNotices) }
 if (stagedFfmpeg != null) tasks.named("preBuild") { dependsOn(stagedFfmpeg) }
 
 dependencies {

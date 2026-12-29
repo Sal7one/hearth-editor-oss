@@ -78,3 +78,17 @@ The helper verifies the pinned APK's SHA-256, extracts prebuilt ARM64 libraries,
 ## Release checks
 
 After source verification, run `./gradlew :app:assembleRelease :app:lintVitalRelease -Phearth.craftRelease=true`. Keep debug init scripts out of release builds. The APK stays unsigned unless the [app signing configuration](../app/build.gradle.kts) has a release key. Keep signing material and credentials outside version control.
+
+### ARM64 release with pinned engines
+
+The 0.1.2 release uses the same SHA-256-verified private engine package as the D3 debug build. The [preparation script](../scripts/prepare-pinned-release.py) checks the APK, extracts the ARM64 libraries, checks the D3 entry points and generates the UniFFI bindings. Run both commands together from a clean checkout with authorized access to the original GitHub release.
+
+```sh
+python3 scripts/prepare-pinned-release.py &&
+  ./gradlew -I scripts/pinned-release.gradle -x :core-craft:buildCraftNative \
+    -Phearth.craftRelease=true :app:assembleRelease :app:lintVitalRelease
+```
+
+The [release override](../scripts/pinned-release.gradle) uses the verified Craft and D3 libraries for this build. The snapshot bridge is compiled locally. Changes to the main Craft Rust sources require a [source build](#source-build). Do not combine the override with a local D3 build.
+
+Release packages use `com.sal7one.heartheditor.release` and include notices under `assets/notices/hearth`. Android requires the matching signing certificate and an increasing version code for updates. Verify the signature with `apksigner verify --verbose --print-certs` and alignment with `zipalign -c -P 16 4` before uploading the APK and SHA-256 checksum. Keep the keystore and credentials outside Git.
