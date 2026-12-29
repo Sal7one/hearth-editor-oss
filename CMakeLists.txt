@@ -5,6 +5,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 include(CTest)
 if(ANDROID)
+    # Use a stable directory for compiler diagnostics and native debug information.
+    # These paths also contribute to ELF build IDs before stripping.
+    add_compile_options("-ffile-prefix-map=${CMAKE_SOURCE_DIR}=/hearth"
+                        "-ffile-prefix-map=${CMAKE_ANDROID_NDK}=/android-ndk"
+                        "-fdebug-compilation-dir=/hearth")
     # Match the 16 KiB LOAD alignment of the pinned FFmpeg binaries supplied
     # to an Android build; check the resulting ELF segments before packaging.
     add_link_options(-Wl,-z,max-page-size=16384)

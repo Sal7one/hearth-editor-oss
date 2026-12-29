@@ -28,6 +28,13 @@ def main():
     cargo = shutil.which("cargo") or str(Path.home() / ".cargo/bin/cargo")
     target_dir = ROOT / "build/craft-backends/extras"
     env = os.environ.copy()
+    # Keep local project and package-cache paths out of release binaries.
+    if args.profile == "release":
+        cargo_home = Path(env.get("CARGO_HOME", Path.home() / ".cargo")).resolve()
+        flags = ["-C", "link-arg=-Wl,-z,max-page-size=16384",
+                 f"--remap-path-prefix={ROOT.resolve()}=/hearth",
+                 f"--remap-path-prefix={cargo_home}=/cargo"]
+        env["CARGO_ENCODED_RUSTFLAGS"] = chr(31).join(flags)
     env.update({
         "CARGO_TARGET_DIR": str(target_dir),
         "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER": str(linker),

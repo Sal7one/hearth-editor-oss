@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Build and test the Android UI with the verified ARM64 Craft library from GitHub.
 
-Requires gh with access to the repository, Cargo, a JDK and the Android SDK.
+Requires the pinned release APK, Cargo, a JDK and the Android SDK.
 Use --with-d3 for the release's experimental ARM64 decision runtime. Model
 weights are installed separately through Settings → AI models.
 The normal source build and all release tasks remain separate.
 """
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import re
 import shutil
@@ -17,8 +18,10 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = "v0.1.0-arm64-product-demo.20261214"
-SHA256 = "1d304f6b01d279f05c5bec95f90ee0300c12725ac7b33ebc52c4fcacb3622c18"
+REPO = "Sal7one/hearth-editor-oss"
+TAG = "v0.1.2-arm64"
+ASSET = "hearth-editor-v0.1.2-arm64-release.apk"
+SHA256 = "26a36a2d3c30f1abd71ac8805edf26e0ae5fc2124b13edbcca35131911076356"
 WORK = ROOT / ".gradle/github"
 NATIVE = ROOT / "backends/craft-native"
 MODELS = ROOT / "core-ai-models/src/main/kotlin/dev/hearth/core/ai/models"
@@ -89,19 +92,31 @@ def extract_d3(archive):
 
 def release_library(with_d3=False):
     WORK.mkdir(parents=True, exist_ok=True)
-    apk = WORK / "hearth.apk"
-    if not apk.exists():
+    def verify(path):
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        if digest.hexdigest() != SHA256:
+            raise SystemExit(f"Unexpected SHA-256 for {path}. Expected {ASSET} from {REPO}.")
+
+    override = os.getenv("HEARTH_PINNED_APK")
+    apk = Path(override).expanduser().resolve() if override else WORK / ASSET
+    if not apk.is_file() and not override:
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
-            download = Path(tmp) / apk.name
-            run("gh", "release", "download", TAG, "-R", "Sal7one/hearth-editor",
-                "-p", "hearth-editor-v0.1.0-arm64-product-demo.apk", "-O", download)
+            download = Path(tmp) / ASSET
+            if shutil.which("gh") and (os.environ.get("GH_TOKEN") or
+                    subprocess.run(["gh", "auth", "status", "--active", "-h", "github.com"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0):
+                run("gh", "release", "download", TAG, "-R", REPO, "-p", ASSET, "-O", download)
+            else:
+                run("curl", "--fail", "--location", "--retry", "3", "--proto", "=https",
+                    f"https://github.com/{REPO}/releases/download/{TAG}/{ASSET}", "-o", download)
+            verify(download)
             download.replace(apk)
-    digest = hashlib.sha256()
-    with apk.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    if digest.hexdigest() != SHA256:
-        raise SystemExit(f"Unexpected SHA-256 for {apk}. Check the release record before retrying.")
+    if not apk.is_file():
+        raise SystemExit(f"Missing pinned release APK at {apk}")
+    verify(apk)
     with zipfile.ZipFile(apk) as archive:
         if with_d3:
             extract_d3(archive)
@@ -111,10 +126,8 @@ def release_library(with_d3=False):
 def generate_bindings(library):
     tool = WORK / "bindgen"
     shutil.copytree(NATIVE / "bindgen", tool, dirs_exist_ok=True, ignore=shutil.ignore_patterns("target"))
-    if not (tool / "Cargo.lock").exists():
-        shutil.copyfile(NATIVE / "Cargo.lock", tool / "Cargo.lock")
-        # The separate host tool also builds with Rust 1.90.
-        run("cargo", "update", "-p", "cargo-platform", "--precise", "0.3.1", cwd=tool)
+    # The standalone generator has a different dependency graph from the main workspace.
+    shutil.copyfile(ROOT / "scripts/bindgen/Cargo.lock", tool / "Cargo.lock")
     run("cargo", "build", "--locked", cwd=tool)
 
     # UniFFI 0.32 reads SHT_SYMTAB only. The stripped APK retains its metadata in
