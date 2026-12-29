@@ -23,7 +23,7 @@ The [Craft lock](backends/craft/sources.lock.json) records repositories, commits
 
 ## Review before distribution
 
-1. Obtain the exact FilmCraft and PhotoCraft checkouts. Their per-asset `ATTRIBUTION.md` files remain unverified. Match them against the lock and collect the notices for the assets actually included, including fonts, artwork, dictionaries and model data.
+1. The [FilmCraft](https://github.com/Sal7one/hearth-filmcraft/blob/8dd696a105514b9000f1d5815e8a9bb86c4a3790/ATTRIBUTION.md) and [PhotoCraft](https://github.com/Sal7one/hearth-photocraft/blob/129f8c820dc4983df4e6df0bf23ee3f835e1344b/ATTRIBUTION.md) attribution files match the historical hashes. Collect the notices for assets actually included in each build, including fonts, artwork, dictionaries and model data.
 2. Confirm rights for the [legacy native sources](docs/source-copies.tsv), [Kotlin migration inputs](docs/kotlin-api-source-ledger.tsv) and supplied SVG geometry used by [HearthIcons](core-ui/src/commonMain/kotlin/dev/hearth/core/ui/HearthIcons.kt). The ledgers document origin and hashes.
 3. Inventory the exact Gradle, Cargo and native dependency graph for each binary. Review [craft-libs and Rust patches](backends/craft-native/Cargo.toml), UniFFI, JNA, AndroidX, Compose, LiteRT-LM, accelerator backends and the actual FFmpeg codec configuration. Include applicable licenses, notices, modifications and source materials with the distribution.
 4. Review [separately downloaded model weights](docs/LOCAL_MODELS.md) and their accompanying files at the chosen revisions before bundling or mirroring them. Runtime code and models have separate terms.

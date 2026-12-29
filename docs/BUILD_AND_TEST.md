@@ -1,6 +1,11 @@
 # Build and test Hearth Editor
 
-Start with a regular Git clone without recursive submodule initialization. Run commands from the repository root on macOS or Linux. The host tests work without private engine access. Building the Android app currently requires either the pinned Craft sources or the verified 0.1.2 APK from this repository.
+Start with a regular Git clone on macOS or Linux. No private engine mirror, release keystore or AI credentials are required. The default source path fetches the [public engine snapshots](../backends/craft/README.md#source-provenance) from GitHub. The faster APK-based route is optional.
+
+```sh
+git clone https://github.com/Sal7one/hearth-editor-oss.git
+cd hearth-editor-oss
+```
 
 ## Host checks
 
@@ -23,7 +28,7 @@ ctest --test-dir build/host --output-on-failure
 
 ## Android setup
 
-Install JDK 17 or 21, Android SDK command-line tools and Rust via rustup. Set `JAVA_HOME` and `ANDROID_HOME` and put `sdkmanager` on your path. Initial setup downloads dependencies. If your global Gradle properties select another JDK, pass `-Dorg.gradle.java.home="$JAVA_HOME"` to `./gradlew`.
+Install JDK 17 for the Kotlin toolchain, Android SDK command-line tools and Rust via rustup. CI runs Gradle on JDK 21 with JDK 17 also installed. Install a host C/C++ compiler, Git, Python 3.9+ and CMake. Set `JAVA_HOME` and `ANDROID_HOME` and put `sdkmanager` on your path. Initial setup downloads dependencies. If your global Gradle properties select another JDK, pass `-Dorg.gradle.java.home="$JAVA_HOME"` to `./gradlew`.
 
 ```sh
 sdkmanager "platform-tools" "platforms;android-36" "build-tools;35.0.0" \
@@ -43,28 +48,36 @@ Both debug build paths below compile the [Rust snapshot bridge](../backends/craf
 
 ## Source build
 
-Choose this path to work on the engines or their UniFFI bindings. The [source lock](../backends/craft/sources.lock.json) pins FilmCraft and PhotoCraft merges missing from their registered GitHub origins. If you have mirror access, set `HEARTH_CRAFT_MIRROR` to the authorized base URL without credentials. Configure authentication through Git separately. Skip `fetch` if all three pinned trees are present.
+This path compiles the Rust engines and generates matching Kotlin bindings. Hearth builds its own workspace in `backends/craft-native`. Run all commands below at the Hearth repository root. The standalone Android apps in the submodules are separate projects.
 
 ```sh
-rustup toolchain install 1.99.0
-rustup target add --toolchain 1.99.0 aarch64-linux-android
-cargo +1.99.0 install cargo-ndk --version 4.1.2 --locked
+rustup toolchain install 1.99.0 --profile minimal --target aarch64-linux-android
+export RUSTUP_TOOLCHAIN=1.99.0
+cargo install cargo-ndk --version 4.1.2 --locked
 python3 scripts/craft-backends.py fetch &&
   python3 scripts/craft-backends.py verify &&
   ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-Keep the pins intact if verification fails. For the optional D3 runtime, obtain the pinned llama.cpp checkout in a fresh directory and verify it before building. Skip the first two commands on subsequent builds.
+The [source lock](../backends/craft/sources.lock.json) includes the original port revisions, upstream commits, current reconstructed revisions and historical release identifiers. Fetch initializes missing submodules. It preserves existing worktrees. If you checked out the old pins, keep any local changes and try a fresh clone. Verification rejects incorrect origins, revisions, tracked file counts, dirty trees and mismatched hashes.
+
+### Full unsigned source release with D3
+
+Use the same environment as above. The first command needs a new directory. Skip it when reusing an already verified llama.cpp checkout. The optional D3 build compiles seven CPU variants plus Vulkan and OpenCL for ARM64. It can take considerably longer than the default debug build.
 
 ```sh
 mkdir -p research/oss
 python3 scripts/prepare-d3-runtime-source.py fetch research/oss/llama-cpp-d3
 python3 scripts/prepare-d3-runtime-source.py verify research/oss/llama-cpp-d3 &&
-  ./gradlew :app:assembleDebug -Phearth.d3Prototype=true \
-    -Phearth.d3Experimental=true -Phearth.d3LlamaSource="$PWD/research/oss/llama-cpp-d3"
+  ./gradlew --no-build-cache --max-workers=2 -Phearth.craftRelease=true \
+    -Phearth.d3Prototype=true -Phearth.d3Experimental=true \
+    -Phearth.d3LlamaSource="$PWD/research/oss/llama-cpp-d3" \
+    :app:assembleRelease :app:lintVitalRelease
 ```
 
 ## GitHub debug build
+
+Start a fresh shell after using the source toolchain. For parity with CI, run `rustup toolchain install 1.90.0 --profile minimal --target aarch64-linux-android` and `export RUSTUP_TOOLCHAIN=1.90.0`.
 
 The [debug helper](../scripts/github-craft-debug.py) and release preparation script use this repository’s [0.1.2 release](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.2-arm64). Use an authenticated GitHub CLI for private access. Public downloads can use curl. To reuse a downloaded copy, set `HEARTH_PINNED_APK` to the full path of `hearth-editor-v0.1.2-arm64-release.apk`. All paths verify the same SHA-256 before extraction. Omit `--with-d3` for a smaller debug build.
 
@@ -96,7 +109,7 @@ Release packages use `com.sal7one.heartheditor.release` and include notices unde
 
 Use two clean clones of the same Git commit at different paths. Build unsigned releases on each with the same JDK, SDK, NDK, CMake, Rust compiler, Python and host platform. Leave signing properties unset. Use Rust 1.90.0 with its ARM64 Android target, JDK 21 with the Java 17 toolchain installed, NDK 27.0.12077973 and CMake 3.22.1. Compare the two `app/build/outputs/apk/release/app-release-unsigned.apk` files with `cmp` and record their SHA-256 digests. Keep the embedded Git revision intact.
 
-This checks the assembly of a new unsigned app using precompiled engines. The 0.1.2 APK predates these path fixes. Rebuilding the engines themselves still requires the pinned engine sources.
+This comparison covers the new unsigned app with precompiled engines on one host platform. The signed 0.1.2 release predates these path fixes. The separate source build checks compilation, without claiming byte equivalence to the historical engines.
 
 ## What CI proves
 
@@ -104,7 +117,7 @@ This checks the assembly of a new unsigned app using precompiled engines. The 0.
 
 [Android from engine sources](../.github/workflows/android-source.yml) runs when engine pins or the native bridge change. You can also run it in GitHub Actions with **Run workflow**. It fetches and verifies the locked checkouts, builds Craft and D3 from source and runs the same packaging checks without the APK override. Missing engine commits fail this check. Success of the first workflow alone does not establish that the engine sources are available.
 
-For local verification of the packaged revision and architecture after either release build, run the following commands with the Android build tools on your path.
+For local verification of the packaged revision and architecture after a D3-enabled release build, run the following commands with the Android build tools on your path.
 
 ```sh
 apk=app/build/outputs/apk/release/app-release-unsigned.apk

@@ -30,7 +30,7 @@ Use the [956-row Browse registry map](PHOTO_REGISTRY_CONTROL_MAP.md) for every d
 
 ### Scope of proof
 
-The current [PhotoCraft source pin](../../backends/craft/sources.lock.json) is `09955ffaaf85593240c743ee2f1228619365d6c1`. Historical source anchors below were recorded against `60fa59533e143aef37fac1011d6801c5f6b7e964`. Platform-only controls and withheld operations have explicit rows. The Rust column names the handler or codec entry and may also include the lower-level implementation.
+See the [source lock](../../backends/craft/sources.lock.json) for the current PhotoCraft revision. Historical source anchors below were recorded against `60fa59533e143aef37fac1011d6801c5f6b7e964`. Platform-only controls and withheld operations have explicit rows. The Rust column names the handler or codec entry and may also include the lower-level implementation.
 
 ## Workspace, preview and tool discovery
 

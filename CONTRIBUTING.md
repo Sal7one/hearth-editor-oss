@@ -1,6 +1,6 @@
 # Contributing to Hearth Editor
 
-Start with [Build and test](docs/BUILD_AND_TEST.md). Clone without recursive submodules. The standalone host suites do not need private engine access. Use the [generated fixtures](tests/fixtures/) and [engine benchmark](app/src/main/assets/engine-bench/) when reporting behavior.
+Start with [Build and test](docs/BUILD_AND_TEST.md). Clone without recursive submodules. Use `python3 scripts/craft-backends.py fetch` for the source build. The standalone host suites need no engine checkout. Use the [generated fixtures](tests/fixtures/) and [engine benchmark](app/src/main/assets/engine-bench/) when reporting behavior.
 
 ## Making a change
 

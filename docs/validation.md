@@ -11,7 +11,7 @@ The initial private import was checked on macOS with JDK 21. [Build and test](BU
 | Python | Ten video checks and eight local model helper tests passed. The synthetic MP4 decoded successfully. |
 | Repository checks | The three Git submodule entries match the lock. Both Gradle 8.13 wrapper JARs match the published checksum. |
 
-The unmodified source origins do not provide the two pinned engine merges. The full Craft native suite, physical phone behavior, model inference, authenticated cloud editing and a new signed release were outside this validation run. The original device reports are excluded. Historical notes in design and control documents describe earlier work.
+The original Android ports did not include the historical engine merges. The later [source reconstructions](../backends/craft/README.md#source-provenance) are checked separately. The full Craft native suite, physical phone behavior, model inference, authenticated cloud editing and a new signed release were outside this validation run. The original device reports are excluded. Historical notes in design and control documents describe earlier work.
 
 ## Dependency scope
 

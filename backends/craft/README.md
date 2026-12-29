@@ -3,13 +3,13 @@
 Hearth uses FilmCraft and PhotoCraft for editing and keeps its own Compose UI
 and Android adapters. For Android builds, follow [Build and test](../../docs/BUILD_AND_TEST.md).
 The [GitHub debug route](../../docs/BUILD_AND_TEST.md#github-debug-build) works
-with access to a pinned private APK. It does not restore these source trees or
+with this repository’s verified 0.1.2 APK. It does not restore these source trees or
 exercise changes in the UniFFI bridge.
 
 | Source dependency | Role | Full checkout |
 |---|---|---|
-| `artcraft-android/filmcraft-android` | Video editing, timeline, native project/history, rendering and export | [FilmCraft](../../third_party/craft/filmcraft/) |
-| `morte2437/photocraft-android` | Photo editing, documents/layers/history, processing, composition and formats | [PhotoCraft](../../third_party/craft/photocraft/) |
+| [Sal7one/hearth-filmcraft](https://github.com/Sal7one/hearth-filmcraft) | Video editing, timeline, native project/history, rendering and export | [FilmCraft](../../third_party/craft/filmcraft/) |
+| [Sal7one/hearth-photocraft](https://github.com/Sal7one/hearth-photocraft) | Photo editing, documents/layers/history, processing, composition and formats | [PhotoCraft](../../third_party/craft/photocraft/) |
 | `MostafaXS1/artcraft-android` | Android port/build infrastructure and adapters across the 14-app suite | [Android suite](../../third_party/craft/artcraft-android/) |
 
 [sources.lock.json](sources.lock.json) pins the selected revisions, key source,
@@ -17,27 +17,27 @@ build/lock/license hashes and all 14 suite targets. Git submodules retain the
 **entire trees** without flattening thousands of upstream files into Hearth's
 first-party modules. The suite builder fetches the other engines separately.
 
+## Source provenance
+
+The original 26 November 2026 merge objects could not be retrieved. The new repositories contain reconstructed snapshots with clean histories. The lock retains the old commits as `release012Revision` for builds using precompiled engines. Source builds report the new submodule commits. All 30 previously recorded SHA-256 values match, including the two manifests, lockfiles, licenses, notices and attribution files. File counts match as well. These comparisons cannot establish the contents of every unlisted file.
+
+| Engine | Historical merge | Reconstruction | Checked files | Tracked files |
+| --- | --- | --- | --- | --- |
+| FilmCraft | `d17a7bfd` | [8dd696a1](https://github.com/Sal7one/hearth-filmcraft/commit/8dd696a105514b9000f1d5815e8a9bb86c4a3790) | 16 of 16 | 967 |
+| PhotoCraft | `3f7d1641` | [129f8c82](https://github.com/Sal7one/hearth-photocraft/commit/129f8c820dc4983df4e6df0bf23ee3f835e1344b) | 14 of 14 | 3,488 |
+
+The merge history below describes the first stage. FilmCraft keeps its Android workspace and unloading hook. PhotoCraft retains pen handling and the perspective ruler. Its bounded PNG/JPEG reader uses the updated upstream I/O interfaces. The standalone PhotoCraft Android app manifest refers to an obsolete `craft-ui` workspace dependency. Use Hearth’s bridge workspace to build the engine.
+
 ## Restore and verify the source tree
 
-The current lock captures the **26 November 2026** merges for FilmCraft
-(`d17a7bf`) and PhotoCraft (`3f7d164`) plus the suite (`94e3ed6`). The two
-merge commits are absent from the GitHub ports in [`.gitmodules`](../../.gitmodules).
-Their authorized mirrors are listed under `mergedCopy` in the lock.
-On a fresh clone, set `HEARTH_CRAFT_MIRROR` in your shell to the mirror base URL
-without credentials. Use Git's credential manager for authentication.
-
-From the repository root, run the following commands. If all three pinned
-checkouts are already present, run just `verify`.
+From the Hearth repository root, run the following commands.
 
 ```sh
 python3 scripts/craft-backends.py fetch
 python3 scripts/craft-backends.py verify
 ```
 
-The [fetch script](../../scripts/craft-backends.py) tries the registered origin first. If
-the pinned merge is missing, it can fetch the recorded mirror branch into an
-empty initialized checkout and detach at the exact revision. It preserves
-the registered origin and existing worktrees.
+The [fetch script](../../scripts/craft-backends.py) uses shallow GitHub checkouts. It preserves existing worktrees and checks the source lock before accepting them.
 
 `verify` checks the Git registrations, gitlinks, revisions, tracked files,
 local changes and recorded hashes. It leaves the checkouts untouched.

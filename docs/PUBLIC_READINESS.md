@@ -10,8 +10,8 @@ This is a **private preparation repository**. The source snapshot and any future
 
 ## Before making the source public
 
-1. Supply authorized, reachable sources for both pinned engine merges. The declared FilmCraft and PhotoCraft GitHub origins lack those commits. Update pins and bindings together if the underlying revisions change. Prove the Android build from an empty checkout without a private mirror or APK.
-2. Complete the [remaining attribution and ownership checks](../THIRD_PARTY_NOTICES.md#review-before-distribution). Match both asset attribution files to the exact engine revisions and review legacy code and supplied icon geometry.
+1. Review the [engine reconstructions](../backends/craft/README.md#source-provenance) and verify the [full source build](../.github/workflows/android-source.yml) on the proposed commit. The historical merge objects remain unavailable. Preserve this distinction for the existing APK.
+2. Complete the [remaining attribution and ownership checks](../THIRD_PARTY_NOTICES.md#review-before-distribution). Check asset usage against the verified attribution files and review legacy code and supplied icon geometry.
 3. Confirm a working [private reporting channel](../SECURITY.md), review the exact proposed history, verify all retained media and repeat scans. Recheck the [host dependency advisory](validation.md#dependency-scope).
 4. Review enabled GitHub Actions, repository metadata, issues, tags and any attached artifacts immediately before changing visibility.
 

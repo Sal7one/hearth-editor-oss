@@ -43,7 +43,17 @@ Cloud requests send text and editor context to the selected provider. Visual rev
 
 ## Build and verify
 
-For an Android build, follow [Android setup](docs/BUILD_AND_TEST.md#android-setup), then run `python3 scripts/github-craft-debug.py --with-d3`. A normal clone is enough. The helper downloads this repository’s 0.1.2 APK, verifies its SHA-256 and reuses its precompiled engines. The [unsigned release check](.github/workflows/android.yml) compares two fresh builds. [Compiling the engines](docs/BUILD_AND_TEST.md#source-build) also requires two merged revisions currently missing from their GitHub origins.
+[Build Android from source](docs/BUILD_AND_TEST.md#source-build) with the public [FilmCraft](https://github.com/Sal7one/hearth-filmcraft) and [PhotoCraft](https://github.com/Sal7one/hearth-photocraft) snapshots. After [installing the toolchains](docs/BUILD_AND_TEST.md#android-setup), run these commands from the repository root.
+
+```sh
+rustup toolchain install 1.99.0 --profile minimal --target aarch64-linux-android
+export RUSTUP_TOOLCHAIN=1.99.0
+cargo install cargo-ndk --version 4.1.2 --locked
+python3 scripts/craft-backends.py fetch &&
+  ./gradlew :app:assembleDebug
+```
+
+These [reconstructed engines](backends/craft/README.md#source-provenance) match the historical file counts and all 30 recorded file hashes. The original merge commits were unavailable. [Source CI](.github/workflows/android-source.yml) builds without a prior APK. A separate [reproducibility check](.github/workflows/android.yml) compares two independent unsigned APKs using the verified 0.1.2 engines. For a faster [UI build](docs/BUILD_AND_TEST.md#github-debug-build), run `python3 scripts/github-craft-debug.py --with-d3`.
 
 Host tests work from a normal clone without recursive submodules. Run the stand-alone tests from the repository root with Python, Rust, FFmpeg and ffprobe installed.
 
