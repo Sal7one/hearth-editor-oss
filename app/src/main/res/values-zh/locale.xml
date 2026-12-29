@@ -1,0 +1,30 @@
+<resources>
+    <string name="locale_language">语言</string>
+    <string name="locale_choose_language">选择语言</string>
+    <string name="locale_language_hint">选择会保存在此手机上。你可以从首页更改。</string>
+    <string name="locale_close">关闭</string>
+    <string name="locale_importing">正在导入源文件…</string>
+    <string name="locale_exporting_photo">正在导出照片…</string>
+    <string name="locale_photo_exported">照片已导出</string>
+    <string name="locale_opening_project">正在打开项目…</string>
+    <string name="locale_applying_edit">正在应用编辑…</string>
+    <string name="locale_saving_language">正在保存语言…</string>
+    <string name="locale_project_unavailable">无法打开此项目</string>
+    <string name="locale_retry">重试</string>
+
+    <string name="locale_home_question">今天想创作什么？</string>
+    <string name="locale_link_hint">链接导入即将推出。现在可以编辑本地文件。</string>
+    <string name="locale_offline_hint">编辑此手机上的文件无需联网</string>
+    <string name="locale_jobs_empty">暂无后台任务。目前导入和导出进度会在编辑器中显示。</string>
+    <string name="locale_photo">照片</string>
+    <string name="locale_video">视频</string>
+    <string name="locale_photo_hint">裁剪、旋转、创作</string>
+    <string name="locale_video_hint">预览和修剪片段</string>
+    <string name="locale_open_photo">打开照片</string>
+    <string name="locale_open_video">打开视频</string>
+    <string name="locale_continue">继续编辑</string>
+    <string name="locale_photo_project">照片项目</string>
+    <string name="locale_video_project">视频项目</string>
+    <string name="locale_photo_edit_count">照片 · 编辑次数：%1$s</string>
+    <string name="locale_video_clip_count">视频 · 片段数：%1$s</string>
+</resources>

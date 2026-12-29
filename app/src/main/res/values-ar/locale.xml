@@ -1,0 +1,30 @@
+<resources>
+    <string name="locale_language">اللغة</string>
+    <string name="locale_choose_language">اختر لغتك</string>
+    <string name="locale_language_hint">يُحفظ اختيارك على هذا الهاتف. يمكنك تغييره من الرئيسية.</string>
+    <string name="locale_close">إغلاق</string>
+    <string name="locale_importing">جارٍ استيراد الملف…</string>
+    <string name="locale_exporting_photo">جارٍ تصدير الصورة…</string>
+    <string name="locale_photo_exported">تم تصدير الصورة</string>
+    <string name="locale_opening_project">جارٍ فتح المشروع…</string>
+    <string name="locale_applying_edit">جارٍ تطبيق التعديل…</string>
+    <string name="locale_saving_language">جارٍ حفظ اللغة…</string>
+    <string name="locale_project_unavailable">تعذّر فتح هذا المشروع</string>
+    <string name="locale_retry">إعادة المحاولة</string>
+
+    <string name="locale_home_question">ماذا ستصنع اليوم؟</string>
+    <string name="locale_link_hint">استيراد الروابط قادم. يمكنك تحرير الملفات المحلية الآن.</string>
+    <string name="locale_offline_hint">تحرير الملفات على هذا الهاتف يعمل دون إنترنت</string>
+    <string name="locale_jobs_empty">لا توجد مهام في الخلفية بعد. يظهر تقدم الاستيراد والتصدير حاليًا داخل المحرر.</string>
+    <string name="locale_photo">صورة</string>
+    <string name="locale_video">فيديو</string>
+    <string name="locale_photo_hint">قص، دوّر، وابتكر</string>
+    <string name="locale_video_hint">عاين مقطعًا وحدّد بدايته ونهايته</string>
+    <string name="locale_open_photo">افتح صورة</string>
+    <string name="locale_open_video">افتح فيديو</string>
+    <string name="locale_continue">متابعة</string>
+    <string name="locale_photo_project">مشروع صورة</string>
+    <string name="locale_video_project">مشروع فيديو</string>
+    <string name="locale_photo_edit_count">صورة · التعديلات: ⁦%1$s⁩</string>
+    <string name="locale_video_clip_count">فيديو · المقاطع: ⁦%1$s⁩</string>
+</resources>

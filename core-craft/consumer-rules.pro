@@ -1,0 +1,3 @@
+-keep class dev.hearth.craft.nativebridge.** { *; }
+-keep class com.sun.jna.** { *; }
+-keep class dev.hearth.craft.CraftExtras { *; }

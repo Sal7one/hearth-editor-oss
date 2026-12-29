@@ -1,0 +1,1026 @@
+# Photo command inventory
+
+These groups describe the captured engine registry. Assignment to a group does not establish support in the UI, automation or export. Use the current [feature guides](../../FEATURES.md) to check the available workflows.
+
+### PH01 command coverage (18 entries)
+
+- [ ] `document.activate` — Activate Document · context/service (no menu)
+- [ ] `document.inspect` — Inspect Document · context/service (no menu)
+- [ ] `document.move` — Move Document · context/service (no menu)
+- [ ] `document.pixel` — Read Composite Pixel · context/service (no menu)
+- [ ] `document.presets.delete` — Delete Document Preset · context/service (no menu)
+- [ ] `document.presets.get` — Get Document Preset · context/service (no menu)
+- [ ] `document.presets.list` — List Document Presets · context/service (no menu)
+- [ ] `document.presets.save` — Save Document Preset · context/service (no menu)
+- [ ] `document.recent.add` — Add Recent Document Settings · context/service (no menu)
+- [ ] `document.recent.list` — List Recent Document Settings · context/service (no menu)
+- [ ] `document.sampleColor` — Sample Color · context/service (no menu)
+- [ ] `file.close` — Close · File
+- [ ] `file.closeAll` — Close All · File
+- [ ] `file.closeOthers` — Close Others · File
+- [ ] `file.new` — New… · File
+- [ ] `file.newFromClipboard` — New from Clipboard · File
+- [ ] `file.revert` — Revert · File
+- [ ] `session.inspect` — Inspect Session · context/service (no menu)
+
+### PH02 command coverage (23 entries)
+
+- [ ] `edit.copy` — Copy · Edit
+- [ ] `edit.copyMerged` — Copy Merged · Edit
+- [ ] `edit.cut` — Cut · Edit
+- [ ] `edit.paste` — Paste · Edit
+- [ ] `edit.pasteSpecial.pasteInPlace` — Paste in Place · Edit / Paste Special
+- [ ] `edit.pasteSpecial.pasteInto` — Paste Into · Edit / Paste Special
+- [ ] `edit.pasteSpecial.pasteOutside` — Paste Outside · Edit / Paste Special
+- [ ] `edit.redo` — Redo · Edit
+- [ ] `edit.undo` — Undo · Edit
+- [ ] `history.clear` — Clear History · context/service (no menu)
+- [ ] `history.deleteSnapshot` — Delete Snapshot · context/service (no menu)
+- [ ] `history.deleteState` — Delete State · context/service (no menu)
+- [ ] `history.newDocument` — New Document from State · context/service (no menu)
+- [ ] `history.newSnapshot` — New Snapshot · context/service (no menu)
+- [ ] `history.options` — History Options… · context/service (no menu)
+- [ ] `history.redo` — Redo · context/service (no menu)
+- [ ] `history.renameSnapshot` — Rename Snapshot · context/service (no menu)
+- [ ] `history.selectSnapshot` — Select Snapshot · context/service (no menu)
+- [ ] `history.selectState` — Select History State · context/service (no menu)
+- [ ] `history.setSource` — Set History Brush Source · context/service (no menu)
+- [ ] `history.stepBackward` — Step Backward · context/service (no menu)
+- [ ] `history.stepForward` — Step Forward · context/service (no menu)
+- [ ] `history.undo` — Undo · context/service (no menu)
+
+### PH03 command coverage (25 entries)
+
+- [ ] `tool.presets.edit` — Edit Tool Presets · context/service (no menu)
+- [ ] `tool.presets.list` — Tool Presets · context/service (no menu)
+- [ ] `tool.presets.new` — New Tool Preset… · context/service (no menu)
+- [ ] `tool.presets.reset` — Reset Tool Presets · context/service (no menu)
+- [ ] `tool.presets.select` — Select Tool Preset · context/service (no menu)
+- [ ] `tools.decreaseBrushHardness` — Decrease Brush Hardness · context/service (no menu)
+- [ ] `tools.decreaseBrushSize` — Decrease Brush Size · context/service (no menu)
+- [ ] `tools.defaultColors` — Default Foreground and Background Colors · context/service (no menu)
+- [ ] `tools.firstBrush` — First Brush · context/service (no menu)
+- [ ] `tools.increaseBrushHardness` — Increase Brush Hardness · context/service (no menu)
+- [ ] `tools.increaseBrushSize` — Increase Brush Size · context/service (no menu)
+- [ ] `tools.lastBrush` — Last Brush · context/service (no menu)
+- [ ] `tools.nextBrush` — Next Brush · context/service (no menu)
+- [ ] `tools.previousBrush` — Previous Brush · context/service (no menu)
+- [ ] `tools.rotateBrush` — Rotate Brush Tip · context/service (no menu)
+- [ ] `tools.setBrush` — Set Brush · context/service (no menu)
+- [ ] `tools.setColors` — Set Colors · context/service (no menu)
+- [ ] `tools.swapColors` — Switch Foreground and Background Colors · context/service (no menu)
+- [ ] `view.clearCanvasGuides` — Clear Canvas Guides · View
+- [ ] `view.clearSelectedArtboardGuides` — Clear Selected Artboard Guides · View
+- [ ] `view.clearSlices` — Clear Slices · View
+- [ ] `view.gamutWarning` — Gamut Warning · View
+- [ ] `view.layerMask` — View Layer Mask · context/service (no menu)
+- [ ] `view.lockSlices` — Lock Slices · View
+- [ ] `view.thirtyTwoBitPreviewOptions` — 32-bit Preview Options… · View
+
+### PH04 command coverage (24 entries)
+
+- [ ] `edit.transform` — Free Transform · context/service (no menu)
+- [ ] `edit.transform.again` — Again · Edit / Transform
+- [ ] `edit.transform.againCopy` — Transform Again on a Copy · context/service (no menu)
+- [ ] `edit.transform.flipHorizontal` — Flip Horizontal · Edit / Transform
+- [ ] `edit.transform.flipVertical` — Flip Vertical · Edit / Transform
+- [ ] `edit.transform.removeWarpSplit` — Remove Warp Split · Edit / Transform
+- [ ] `edit.transform.rotate180` — Rotate 180° · Edit / Transform
+- [ ] `edit.transform.rotate90Ccw` — Rotate 90° Counter Clockwise · Edit / Transform
+- [ ] `edit.transform.rotate90Cw` — Rotate 90° Clockwise · Edit / Transform
+- [ ] `edit.transform.splitWarpCrosswise` — Split Warp Crosswise · Edit / Transform
+- [ ] `edit.transform.splitWarpHorizontally` — Split Warp Horizontally · Edit / Transform
+- [ ] `edit.transform.splitWarpVertically` — Split Warp Vertically · Edit / Transform
+- [ ] `edit.transform.warp` — Warp · Edit / Transform
+- [ ] `edit.transform.warpGrid` — Warp Grid · context/service (no menu)
+- [ ] `image.canvasSize` — Canvas Size… · Image
+- [ ] `image.crop` — Crop · Image
+- [ ] `image.imageRotation.180` — 180° · Image / Image Rotation
+- [ ] `image.imageRotation.90ccw` — 90° Counter Clockwise · Image / Image Rotation
+- [ ] `image.imageRotation.90cw` — 90° Clockwise · Image / Image Rotation
+- [ ] `image.imageRotation.flipCanvasHorizontal` — Flip Canvas Horizontal · Image / Image Rotation
+- [ ] `image.imageRotation.flipCanvasVertical` — Flip Canvas Vertical · Image / Image Rotation
+- [ ] `image.imageSize` — Image Size… · Image
+- [ ] `image.revealAll` — Reveal All · Image
+- [ ] `image.trim` — Trim… · Image
+
+### PH05 command coverage (4 entries)
+
+- [ ] `file.export.exportPreferences` — Export Preferences… · File / Export
+- [ ] `file.export.quickExport` — Quick Export · context/service (no menu)
+- [ ] `file.export.saveForWebLegacy` — Save for Web (Legacy)… · File / Export
+- [ ] `file.saveACopy` — Save a Copy… · File
+
+### PH06 command coverage (93 entries)
+
+- [ ] `edit.autoAlignLayers` — Auto-Align Layers… · Edit
+- [ ] `edit.autoBlendLayers` — Auto-Blend Layers… · Edit
+- [ ] `edit.clear` — Clear · Edit
+- [ ] `edit.colorSettings` — Color Settings… · Edit
+- [ ] `edit.contentAwareScale` — Content-Aware Scale · Edit
+- [ ] `edit.defineCustomShape` — Define Custom Shape… · Edit
+- [ ] `edit.definePattern` — Define Pattern… · Edit
+- [ ] `edit.deleteAndFillSelection` — Delete and Fill Selection · context/service (no menu)
+- [ ] `edit.fade` — Fade… · Edit
+- [ ] `edit.fill` — Fill… · Edit
+- [ ] `edit.fillBackground` — Fill with Background Color · context/service (no menu)
+- [ ] `edit.fillBackgroundPreserve` — Fill with Background Color, Preserve Transparency · context/service (no menu)
+- [ ] `edit.fillForeground` — Fill with Foreground Color · context/service (no menu)
+- [ ] `edit.fillForegroundPreserve` — Fill with Foreground Color, Preserve Transparency · context/service (no menu)
+- [ ] `edit.fillHistory` — Fill from History · context/service (no menu)
+- [ ] `edit.findAndReplaceText` — Find and Replace Text… · Edit
+- [ ] `edit.installedProfiles` — Installed Profiles · context/service (no menu)
+- [ ] `edit.keyboardShortcuts` — Keyboard Shortcuts… · Edit
+- [ ] `edit.menus` — Menus… · Edit
+- [ ] `edit.perspectiveWarp` — Perspective Warp · Edit
+- [ ] `edit.presets.exportImportPresets` — Export/Import Presets… · Edit / Presets
+- [ ] `edit.presets.migratePresets` — Migrate Presets · Edit / Presets
+- [ ] `edit.presets.presetManager` — Preset Manager… · Edit / Presets
+- [ ] `edit.profileInfo` — Profile Info · context/service (no menu)
+- [ ] `edit.puppetWarp` — Puppet Warp · Edit
+- [ ] `edit.purge.all` — All · Edit / Purge
+- [ ] `edit.purge.clipboard` — Clipboard · Edit / Purge
+- [ ] `edit.purge.histories` — Histories · Edit / Purge
+- [ ] `edit.purge.undo` — Undo · Edit / Purge
+- [ ] `edit.purge.videoCache` — Video Cache · Edit / Purge
+- [ ] `edit.stroke` — Stroke… · Edit
+- [ ] `edit.toggleLastState` — Toggle Last State · Edit
+- [ ] `edit.toolbar` — Toolbar… · Edit
+- [ ] `image.adjustments.blackWhite` — Black & White… · Image / Adjustments
+- [ ] `image.adjustments.brightnessContrast` — Brightness/Contrast… · Image / Adjustments
+- [ ] `image.adjustments.channelMixer` — Channel Mixer… · Image / Adjustments
+- [ ] `image.adjustments.colorBalance` — Color Balance… · Image / Adjustments
+- [ ] `image.adjustments.colorLookup` — Color Lookup… · Image / Adjustments
+- [ ] `image.adjustments.colorLookup.list` — List Color Lookup Looks · context/service (no menu)
+- [ ] `image.adjustments.curves` — Curves… · Image / Adjustments
+- [ ] `image.adjustments.desaturate` — Desaturate · Image / Adjustments
+- [ ] `image.adjustments.equalize` — Equalize · Image / Adjustments
+- [ ] `image.adjustments.exposure` — Exposure… · Image / Adjustments
+- [ ] `image.adjustments.gradientMap` — Gradient Map… · Image / Adjustments
+- [ ] `image.adjustments.hdrToning` — HDR Toning… · Image / Adjustments
+- [ ] `image.adjustments.hueSaturation` — Hue/Saturation… · Image / Adjustments
+- [ ] `image.adjustments.invert` — Invert · Image / Adjustments
+- [ ] `image.adjustments.levels` — Levels… · Image / Adjustments
+- [ ] `image.adjustments.matchColor` — Match Color… · Image / Adjustments
+- [ ] `image.adjustments.photoFilter` — Photo Filter… · Image / Adjustments
+- [ ] `image.adjustments.posterize` — Posterize… · Image / Adjustments
+- [ ] `image.adjustments.replaceColor` — Replace Color… · Image / Adjustments. Typed global color and HSL controls compiled in the 14 November debug APK; canvas sampling and localized clusters remain open. Device behavior is unverified.
+- [ ] `image.adjustments.selectiveColor` — Selective Color… · Image / Adjustments
+- [ ] `image.adjustments.shadowsHighlights` — Shadows/Highlights… · Image / Adjustments
+- [ ] `image.adjustments.threshold` — Threshold… · Image / Adjustments
+- [ ] `image.adjustments.vibrance` — Vibrance… · Image / Adjustments
+- [ ] `image.analysis.countTool` — Count Tool · Image / Analysis
+- [ ] `image.analysis.info` — Analysis Info · context/service (no menu)
+- [ ] `image.analysis.placeScaleMarker` — Place Scale Marker… · Image / Analysis
+- [ ] `image.analysis.recordMeasurements` — Record Measurements · Image / Analysis
+- [ ] `image.analysis.rulerTool` — Ruler Tool · Image / Analysis
+- [ ] `image.analysis.selectDataPoints` — Select Data Points… · Image / Analysis
+- [ ] `image.analysis.setMeasurementScale` — Set Measurement Scale… · Image / Analysis
+- [ ] `image.analysis.straightenLayer` — Straighten Layer · context/service (no menu)
+- [ ] `image.applyDataSet` — Apply Data Set… · Image
+- [ ] `image.applyImage` — Apply Image… · Image
+- [ ] `image.autoColor` — Auto Color · Image
+- [ ] `image.autoContrast` — Auto Contrast · Image
+- [ ] `image.autoTone` — Auto Tone · Image
+- [ ] `image.calculations` — Calculations… · Image
+- [ ] `image.detectFaces` — Detect Faces · context/service (no menu)
+- [ ] `image.duplicate` — Duplicate… · Image
+- [ ] `image.perspectiveCrop` — Perspective Crop · context/service (no menu)
+- [ ] `image.rotation.arbitrary` — Arbitrary… · Image / Image Rotation. Neutral-start typed controls and a drawing-geometry guard compiled in the opt-in D3 APK. Device and output behavior remain unverified.
+- [ ] `image.trap` — Trap… · Image
+- [ ] `image.variables.dataSets` — Data Sets… · Image / Variables
+- [ ] `image.variables.define` — Define… · Image / Variables
+- [ ] `layer.newAdjustmentLayer.blackWhite` — Black & White… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.brightnessContrast` — Brightness/Contrast… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.channelMixer` — Channel Mixer… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.colorBalance` — Color Balance… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.colorLookup` — Color Lookup… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.curves` — Curves… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.exposure` — Exposure… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.gradientMap` — Gradient Map… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.hueSaturation` — Hue/Saturation… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.invert` — Invert · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.levels` — Levels… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.photoFilter` — Photo Filter… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.posterize` — Posterize… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.selectiveColor` — Selective Color… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.threshold` — Threshold… · Layer / New Adjustment Layer
+- [ ] `layer.newAdjustmentLayer.vibrance` — Vibrance… · Layer / New Adjustment Layer
+
+### PH07 command coverage (124 entries)
+
+- [ ] `filter.adaptiveWideAngle` — Adaptive Wide Angle… · Filter
+- [ ] `filter.blur.average` — Average · Filter / Blur
+- [ ] `filter.blur.blur` — Blur · Filter / Blur
+- [ ] `filter.blur.blurMore` — Blur More · Filter / Blur
+- [ ] `filter.blur.boxBlur` — Box Blur… · Filter / Blur
+- [ ] `filter.blur.gaussianBlur` — Gaussian Blur… · Filter / Blur
+- [ ] `filter.blur.lensBlur` — Lens Blur… · Filter / Blur
+- [ ] `filter.blur.motionBlur` — Motion Blur… · Filter / Blur
+- [ ] `filter.blur.radialBlur` — Radial Blur… · Filter / Blur
+- [ ] `filter.blur.shapeBlur` — Shape Blur… · Filter / Blur
+- [ ] `filter.blur.smartBlur` — Smart Blur… · Filter / Blur
+- [ ] `filter.blur.surfaceBlur` — Surface Blur… · Filter / Blur
+- [ ] `filter.blurGallery.fieldBlur` — Field Blur… · Filter / Blur Gallery
+- [ ] `filter.blurGallery.irisBlur` — Iris Blur… · Filter / Blur Gallery
+- [ ] `filter.blurGallery.pathBlur` — Path Blur… · Filter / Blur Gallery
+- [ ] `filter.blurGallery.spinBlur` — Spin Blur… · Filter / Blur Gallery
+- [ ] `filter.blurGallery.tiltShift` — Tilt-Shift… · Filter / Blur Gallery
+- [ ] `filter.cameraRaw` — Camera Raw Filter… · Filter
+- [ ] `filter.convertForSmartFilters` — Convert for Smart Filters · Filter
+- [ ] `filter.distort.displace` — Displace… · Filter / Distort
+- [ ] `filter.distort.pinch` — Pinch… · Filter / Distort
+- [ ] `filter.distort.polarCoordinates` — Polar Coordinates… · Filter / Distort
+- [ ] `filter.distort.ripple` — Ripple… · Filter / Distort
+- [ ] `filter.distort.shear` — Shear… · Filter / Distort. A typed center-bend inspector compiled in the opt-in D3 APK; custom curves and device verification remain open.
+- [ ] `filter.distort.spherize` — Spherize… · Filter / Distort
+- [ ] `filter.distort.twirl` — Twirl… · Filter / Distort
+- [ ] `filter.distort.wave` — Wave… · Filter / Distort
+- [ ] `filter.distort.zigZag` — ZigZag… · Filter / Distort
+- [ ] `filter.filterGallery` — Filter Gallery… · Filter
+- [ ] `filter.gallery.accentedEdges` — Accented Edges · context/service (no menu)
+- [ ] `filter.gallery.angledStrokes` — Angled Strokes · context/service (no menu)
+- [ ] `filter.gallery.basRelief` — Bas Relief · context/service (no menu)
+- [ ] `filter.gallery.chalkCharcoal` — Chalk & Charcoal · context/service (no menu)
+- [ ] `filter.gallery.charcoal` — Charcoal · context/service (no menu)
+- [ ] `filter.gallery.chrome` — Chrome · context/service (no menu)
+- [ ] `filter.gallery.coloredPencil` — Colored Pencil · context/service (no menu)
+- [ ] `filter.gallery.conteCrayon` — Conté Crayon · context/service (no menu)
+- [ ] `filter.gallery.craquelure` — Craquelure · context/service (no menu)
+- [ ] `filter.gallery.crosshatch` — Crosshatch · context/service (no menu)
+- [ ] `filter.gallery.cutout` — Cutout · context/service (no menu)
+- [ ] `filter.gallery.darkStrokes` — Dark Strokes · context/service (no menu)
+- [ ] `filter.gallery.diffuseGlow` — Diffuse Glow · context/service (no menu)
+- [ ] `filter.gallery.dryBrush` — Dry Brush · context/service (no menu)
+- [ ] `filter.gallery.filmGrain` — Film Grain · context/service (no menu)
+- [ ] `filter.gallery.fresco` — Fresco · context/service (no menu)
+- [ ] `filter.gallery.glass` — Glass · context/service (no menu)
+- [ ] `filter.gallery.glowingEdges` — Glowing Edges · context/service (no menu)
+- [ ] `filter.gallery.grain` — Grain · context/service (no menu)
+- [ ] `filter.gallery.graphicPen` — Graphic Pen · context/service (no menu)
+- [ ] `filter.gallery.halftonePattern` — Halftone Pattern · context/service (no menu)
+- [ ] `filter.gallery.inkOutlines` — Ink Outlines · context/service (no menu)
+- [ ] `filter.gallery.mosaicTiles` — Mosaic Tiles · context/service (no menu)
+- [ ] `filter.gallery.neonGlow` — Neon Glow · context/service (no menu)
+- [ ] `filter.gallery.notePaper` — Note Paper · context/service (no menu)
+- [ ] `filter.gallery.oceanRipple` — Ocean Ripple · context/service (no menu)
+- [ ] `filter.gallery.paintDaubs` — Paint Daubs · context/service (no menu)
+- [ ] `filter.gallery.paletteKnife` — Palette Knife · context/service (no menu)
+- [ ] `filter.gallery.patchwork` — Patchwork · context/service (no menu)
+- [ ] `filter.gallery.photocopy` — Photocopy · context/service (no menu)
+- [ ] `filter.gallery.plaster` — Plaster · context/service (no menu)
+- [ ] `filter.gallery.plasticWrap` — Plastic Wrap · context/service (no menu)
+- [ ] `filter.gallery.posterEdges` — Poster Edges · context/service (no menu)
+- [ ] `filter.gallery.reticulation` — Reticulation · context/service (no menu)
+- [ ] `filter.gallery.roughPastels` — Rough Pastels · context/service (no menu)
+- [ ] `filter.gallery.smudgeStick` — Smudge Stick · context/service (no menu)
+- [ ] `filter.gallery.spatter` — Spatter · context/service (no menu)
+- [ ] `filter.gallery.sponge` — Sponge · context/service (no menu)
+- [ ] `filter.gallery.sprayedStrokes` — Sprayed Strokes · context/service (no menu)
+- [ ] `filter.gallery.stainedGlass` — Stained Glass · context/service (no menu)
+- [ ] `filter.gallery.stamp` — Stamp · context/service (no menu)
+- [ ] `filter.gallery.sumiE` — Sumi-e · context/service (no menu)
+- [ ] `filter.gallery.texturizer` — Texturizer · context/service (no menu)
+- [ ] `filter.gallery.tornEdges` — Torn Edges · context/service (no menu)
+- [ ] `filter.gallery.underpainting` — Underpainting · context/service (no menu)
+- [ ] `filter.gallery.waterPaper` — Water Paper · context/service (no menu)
+- [ ] `filter.gallery.watercolor` — Watercolor · context/service (no menu)
+- [ ] `filter.lastFilter` — Last Filter · Filter
+- [ ] `filter.lensCorrection` — Lens Correction… · Filter. A typed manual geometry, vignette and fringe inspector compiled in the 14 November debug APK; profile matching and drawn straighten controls remain open. Device behavior is unverified.
+- [ ] `filter.liquify` — Liquify… · Filter
+- [ ] `filter.noise.addNoise` — Add Noise… · Filter / Noise
+- [ ] `filter.noise.despeckle` — Despeckle · Filter / Noise
+- [ ] `filter.noise.dustAndScratches` — Dust & Scratches… · Filter / Noise
+- [ ] `filter.noise.median` — Median… · Filter / Noise
+- [ ] `filter.noise.reduceNoise` — Reduce Noise… · Filter / Noise
+- [ ] `filter.other.colorToAlpha` — Color to Alpha… · Filter / Other
+- [ ] `filter.other.custom` — Custom… · Filter / Other
+- [ ] `filter.other.highPass` — High Pass… · Filter / Other
+- [ ] `filter.other.hsbHsl` — HSB/HSL · Filter / Other
+- [ ] `filter.other.maximum` — Maximum… · Filter / Other
+- [ ] `filter.other.minimum` — Minimum… · Filter / Other
+- [ ] `filter.other.offset` — Offset… · Filter / Other
+- [ ] `filter.pixelate.colorHalftone` — Color Halftone… · Filter / Pixelate
+- [ ] `filter.pixelate.crystallize` — Crystallize… · Filter / Pixelate
+- [ ] `filter.pixelate.facet` — Facet · Filter / Pixelate
+- [ ] `filter.pixelate.fragment` — Fragment · Filter / Pixelate
+- [ ] `filter.pixelate.mezzotint` — Mezzotint… · Filter / Pixelate
+- [ ] `filter.pixelate.mosaic` — Mosaic… · Filter / Pixelate
+- [ ] `filter.pixelate.pointillize` — Pointillize… · Filter / Pixelate
+- [ ] `filter.render.clouds` — Clouds · Filter / Render
+- [ ] `filter.render.differenceClouds` — Difference Clouds · Filter / Render
+- [ ] `filter.render.fibers` — Fibers… · Filter / Render
+- [ ] `filter.render.flame` — Flame… · Filter / Render
+- [ ] `filter.render.lensFlare` — Lens Flare… · Filter / Render
+- [ ] `filter.render.lightingEffects` — Lighting Effects… · Filter / Render
+- [ ] `filter.render.pictureFrame` — Picture Frame… · Filter / Render
+- [ ] `filter.render.relight` — Relight… · Filter / Render
+- [ ] `filter.render.tree` — Tree… · Filter / Render
+- [ ] `filter.sharpen.sharpen` — Sharpen · Filter / Sharpen
+- [ ] `filter.sharpen.sharpenEdges` — Sharpen Edges · Filter / Sharpen
+- [ ] `filter.sharpen.sharpenMore` — Sharpen More · Filter / Sharpen
+- [ ] `filter.sharpen.smartSharpen` — Smart Sharpen… · Filter / Sharpen
+- [ ] `filter.sharpen.unsharpMask` — Unsharp Mask… · Filter / Sharpen
+- [ ] `filter.stylize.diffuse` — Diffuse… · Filter / Stylize
+- [ ] `filter.stylize.emboss` — Emboss… · Filter / Stylize
+- [ ] `filter.stylize.extrude` — Extrude… · Filter / Stylize
+- [ ] `filter.stylize.findEdges` — Find Edges · Filter / Stylize
+- [ ] `filter.stylize.oilPaint` — Oil Paint… · Filter / Stylize
+- [ ] `filter.stylize.solarize` — Solarize · Filter / Stylize
+- [ ] `filter.stylize.tiles` — Tiles… · Filter / Stylize
+- [ ] `filter.stylize.traceContour` — Trace Contour… · Filter / Stylize
+- [ ] `filter.stylize.wind` — Wind… · Filter / Stylize
+- [ ] `filter.vanishingPoint` — Vanishing Point… · Filter
+- [ ] `filter.video.deInterlace` — De-Interlace… · Filter / Video
+- [ ] `filter.video.ntscColors` — NTSC Colors · Filter / Video
+
+### PH08 command coverage (103 entries)
+
+- [ ] `layer.align.bottomEdges` — Bottom Edges · Layer / Align
+- [ ] `layer.align.horizontalCenters` — Horizontal Centers · Layer / Align
+- [ ] `layer.align.leftEdges` — Left Edges · Layer / Align
+- [ ] `layer.align.rightEdges` — Right Edges · Layer / Align
+- [ ] `layer.align.topEdges` — Top Edges · Layer / Align
+- [ ] `layer.align.verticalCenters` — Vertical Centers · Layer / Align
+- [ ] `layer.arrange.bringForward` — Bring Forward · Layer / Arrange
+- [ ] `layer.arrange.bringToFront` — Bring to Front · Layer / Arrange
+- [ ] `layer.arrange.reverse` — Reverse · Layer / Arrange
+- [ ] `layer.arrange.sendBackward` — Send Backward · Layer / Arrange
+- [ ] `layer.arrange.sendToBack` — Send to Back · Layer / Arrange
+- [ ] `layer.artboard.addBeside` — Add Artboard Beside · context/service (no menu)
+- [ ] `layer.artboard.set` — Edit Artboard · context/service (no menu)
+- [ ] `layer.copyToDocument` — Copy Layers to Document · context/service (no menu)
+- [ ] `layer.createClippingMask` — Create Clipping Mask · Layer
+- [ ] `layer.delete` — Delete Layer · Layer / Delete
+- [ ] `layer.delete.hiddenLayers` — Hidden Layers · Layer / Delete
+- [ ] `layer.distribute.bottomEdges` — Bottom Edges · Layer / Distribute
+- [ ] `layer.distribute.horizontalCenters` — Horizontal Centers · Layer / Distribute
+- [ ] `layer.distribute.horizontally` — Horizontally · Layer / Distribute
+- [ ] `layer.distribute.leftEdges` — Left Edges · Layer / Distribute
+- [ ] `layer.distribute.rightEdges` — Right Edges · Layer / Distribute
+- [ ] `layer.distribute.topEdges` — Top Edges · Layer / Distribute
+- [ ] `layer.distribute.verticalCenters` — Vertical Centers · Layer / Distribute
+- [ ] `layer.distribute.vertically` — Vertically · Layer / Distribute
+- [ ] `layer.duplicate` — Duplicate Layer… · Layer
+- [ ] `layer.exportAs` — Export As… · Layer
+- [ ] `layer.fill.pattern.set` — Pattern Fill… · context/service (no menu)
+- [ ] `layer.fill.solidColor.set` — Solid Color… · context/service (no menu)
+- [ ] `layer.flattenImage` — Flatten Image · Layer
+- [ ] `layer.groupLayers` — Group Layers · Layer
+- [ ] `layer.hideLayers` — Hide Layers · Layer
+- [ ] `layer.layerContentOptions` — Layer Content Options… · Layer
+- [ ] `layer.linkLayers` — Link Layers · Layer
+- [ ] `layer.list` — List Layers · context/service (no menu)
+- [ ] `layer.lockLayers` — Lock Layers… · Layer
+- [ ] `layer.maskAllObjects` — Mask All Objects · Layer
+- [ ] `layer.matting.colorDecontaminate` — Color Decontaminate… · Layer / Matting
+- [ ] `layer.matting.defringe` — Defringe… · Layer / Matting
+- [ ] `layer.matting.removeBlackMatte` — Remove Black Matte · Layer / Matting
+- [ ] `layer.matting.removeWhiteMatte` — Remove White Matte · Layer / Matting
+- [ ] `layer.mergeDown` — Merge Down · Layer
+- [ ] `layer.mergeGroup` — Merge Group · Layer
+- [ ] `layer.mergeLayers` — Merge Layers · Layer
+- [ ] `layer.mergeVisible` — Merge Visible · Layer
+- [ ] `layer.moveTo` — Reorder Layer · context/service (no menu)
+- [ ] `layer.new.artboard` — Artboard… · Layer / New
+- [ ] `layer.new.artboardFromGroup` — Artboard from Group… · Layer / New
+- [ ] `layer.new.artboardFromLayers` — Artboard from Layers… · Layer / New
+- [ ] `layer.new.backgroundFromLayer` — Background From Layer · Layer / New
+- [ ] `layer.new.frame` — New Frame · context/service (no menu)
+- [ ] `layer.new.frameFromLayers` — Frame from Layers · Layer / New
+- [ ] `layer.new.group` — Group… · Layer / New
+- [ ] `layer.new.groupFromLayers` — Group from Layers… · Layer / New
+- [ ] `layer.new.layer` — Layer… · Layer / New
+- [ ] `layer.new.layerFromBackground` — Layer From Background… · Layer / New
+- [ ] `layer.new.layerViaCopy` — Layer via Copy · Layer / New
+- [ ] `layer.new.layerViaCut` — Layer via Cut · Layer / New
+- [ ] `layer.newFillLayer.gradient` — Gradient… · Layer / New Fill Layer
+- [ ] `layer.newFillLayer.pattern` — Pattern… · Layer / New Fill Layer
+- [ ] `layer.newFillLayer.solidColor` — Solid Color… · Layer / New Fill Layer
+- [ ] `layer.newLayerBasedSlice` — New Layer Based Slice · Layer
+- [ ] `layer.pickAt` — Auto-Select Layer · context/service (no menu)
+- [ ] `layer.quickExportAsPng` — Quick Export as PNG · Layer
+- [ ] `layer.rasterize.allLayers` — All Layers · Layer / Rasterize
+- [ ] `layer.rasterize.fillContent` — Fill Content · Layer / Rasterize
+- [ ] `layer.rasterize.layer` — Layer · Layer / Rasterize
+- [ ] `layer.rasterize.layerStyle` — Layer Style · Layer / Rasterize
+- [ ] `layer.rasterize.shape` — Rasterize Shape · context/service (no menu)
+- [ ] `layer.rasterize.smartObject` — Smart Object · Layer / Rasterize
+- [ ] `layer.rasterize.type` — Type · Layer / Rasterize
+- [ ] `layer.rasterize.vectorMask` — Rasterize Vector Mask · context/service (no menu)
+- [ ] `layer.rasterize.video` — Video · Layer / Rasterize
+- [ ] `layer.releaseClippingMask` — Release Clipping Mask · Layer
+- [ ] `layer.removeBackground` — Remove Background · context/service (no menu)
+- [ ] `layer.renameLayer` — Rename Layer · Layer
+- [ ] `layer.setAdjustment` — Adjustment Properties · context/service (no menu)
+- [ ] `layer.setEffectsExpanded` — Expand/Collapse Effects · context/service (no menu)
+- [ ] `layer.setEffectsVisible` — Show/Hide Effects · context/service (no menu)
+- [ ] `layer.setExpanded` — Expand/Collapse Group · context/service (no menu)
+- [ ] `layer.setLabelColor` — Layer Color · context/service (no menu)
+- [ ] `layer.setProps` — Layer Properties · context/service (no menu)
+- [ ] `layer.showLayers` — Show Layers · context/service (no menu)
+- [ ] `layer.showOnly` — Show Only This Layer · context/service (no menu)
+- [ ] `layer.stampDown` — Stamp Down · context/service (no menu)
+- [ ] `layer.stampVisible` — Stamp Visible · context/service (no menu)
+- [ ] `layer.toggleLockTransparency` — Lock Transparent Pixels · context/service (no menu)
+- [ ] `layer.toggleMaskOverlay` — Toggle Layer Mask Overlay · context/service (no menu)
+- [ ] `layer.translate` — Move Layer · context/service (no menu)
+- [ ] `layer.ungroupLayers` — Ungroup Layers · Layer
+- [ ] `layer.videoLayers.deleteFrame` — Delete Frame · Layer / Video Layers
+- [ ] `layer.videoLayers.duplicateFrame` — Duplicate Frame · Layer / Video Layers
+- [ ] `layer.videoLayers.insertBlankFrame` — Insert Blank Frame · Layer / Video Layers
+- [ ] `layer.videoLayers.interpretFootage` — Interpret Footage… · Layer / Video Layers
+- [ ] `layer.videoLayers.newBlankVideoLayer` — New Blank Video Layer · Layer / Video Layers
+- [ ] `layer.videoLayers.newVideoLayerFromFile` — New Video Layer from File… · Layer / Video Layers
+- [ ] `layer.videoLayers.rasterize` — Rasterize · Layer / Video Layers
+- [ ] `layer.videoLayers.reloadFrame` — Reload Frame · Layer / Video Layers
+- [ ] `layer.videoLayers.replaceFootage` — Replace Footage… · Layer / Video Layers
+- [ ] `layer.videoLayers.restoreAllFrames` — Restore All Frames · Layer / Video Layers
+- [ ] `layer.videoLayers.restoreFrame` — Restore Frame · Layer / Video Layers
+- [ ] `layer.videoLayers.showAlteredVideo` — Show Altered Video · Layer / Video Layers
+- [ ] `layer.xmpMetadata` — Layer XMP Metadata · context/service (no menu)
+
+### PH09 command coverage (34 entries)
+
+- [ ] `brush.defineFromSelection` — Define Brush Preset… · context/service (no menu)
+- [ ] `brush.get` — Get Brush · context/service (no menu)
+- [ ] `brush.mixer.clean` — Clean Mixer Brush · context/service (no menu)
+- [ ] `brush.mixer.load` — Load Mixer Brush · context/service (no menu)
+- [ ] `brush.mixer.sample` — Sample Mixer Brush · context/service (no menu)
+- [ ] `brush.presets.delete` — Delete Brush Preset · context/service (no menu)
+- [ ] `brush.presets.deleteGroup` — Delete Brush Group · context/service (no menu)
+- [ ] `brush.presets.importAbr` — Import Brushes… · context/service (no menu)
+- [ ] `brush.presets.importImage` — Import Brush from Image… · context/service (no menu)
+- [ ] `brush.presets.list` — List Brush Presets · context/service (no menu)
+- [ ] `brush.presets.move` — Move Brush · context/service (no menu)
+- [ ] `brush.presets.moveGroup` — Move Brush Group · context/service (no menu)
+- [ ] `brush.presets.rename` — Rename Brush · context/service (no menu)
+- [ ] `brush.presets.renameGroup` — Rename Brush Group · context/service (no menu)
+- [ ] `brush.presets.save` — Save Brush Preset · context/service (no menu)
+- [ ] `brush.presets.setCurrent` — Set Current Brush Preset · context/service (no menu)
+- [ ] `brush.presets.update` — Update Brush Preset · context/service (no menu)
+- [ ] `brush.texturePattern` — Brush Texture Pattern · context/service (no menu)
+- [ ] `cloneSource.list` — Clone Sources · context/service (no menu)
+- [ ] `cloneSource.overlay` — Clone Source Overlay · context/service (no menu)
+- [ ] `cloneSource.resetTransform` — Reset Transform · context/service (no menu)
+- [ ] `cloneSource.select` — Select Clone Source · context/service (no menu)
+- [ ] `cloneSource.set` — Set Clone Source · context/service (no menu)
+- [ ] `edit.defineBrushPreset` — Define Brush Preset… · Edit
+- [ ] `paint.artHistoryBrush` — Art History Brush · context/service (no menu)
+- [ ] `paint.historyBrush` — History Brush · context/service (no menu)
+- [ ] `paint.mixerBrush` — Mixer Brush · context/service (no menu)
+- [ ] `paint.mixerLoad` — Load Mixer Brush · context/service (no menu)
+- [ ] `paint.patternStamp` — Pattern Stamp · context/service (no menu)
+- [ ] `paint.pencil` — Pencil · context/service (no menu)
+- [ ] `paint.setSymmetry` — Set Painting Symmetry · context/service (no menu)
+- [ ] `paint.stroke` — Brush Stroke · context/service (no menu)
+- [ ] `paint.symmetryDisable` — Disable Painting Symmetry · context/service (no menu)
+- [ ] `paint.symmetryFromPath` — Make Symmetry Path · context/service (no menu)
+
+### PH10 command coverage (44 entries)
+
+- [ ] `layer.addAboveToSelection` — Add Layer Above to Selection · context/service (no menu)
+- [ ] `layer.addBelowToSelection` — Add Layer Below to Selection · context/service (no menu)
+- [ ] `layer.select` — Select Layer · context/service (no menu)
+- [ ] `layer.selectAbove` — Select Layer Above · context/service (no menu)
+- [ ] `layer.selectBelow` — Select Layer Below · context/service (no menu)
+- [ ] `layer.selectBottom` — Select Bottom Layer · context/service (no menu)
+- [ ] `layer.selectInRect` — Select Layers in Marquee · context/service (no menu)
+- [ ] `layer.selectLinkedLayers` — Select Linked Layers · Layer
+- [ ] `layer.selectTop` — Select Top Layer · context/service (no menu)
+- [ ] `select.all` — All · Select
+- [ ] `select.allLayers` — All Layers · Select
+- [ ] `select.colorRange` — Color Range… · Select
+- [ ] `select.convertToShape` — Convert to Shape · context/service (no menu)
+- [ ] `select.deselect` — Deselect · Select
+- [ ] `select.deselectLayers` — Deselect Layers · Select
+- [ ] `select.drop` — Drop Floating Selection · context/service (no menu)
+- [ ] `select.editInQuickMaskMode` — Edit in Quick Mask Mode · Select
+- [ ] `select.findLayers` — Find Layers · Select
+- [ ] `select.float` — Float Selection · context/service (no menu)
+- [ ] `select.focusArea` — Focus Area… · Select
+- [ ] `select.grow` — Grow · Select
+- [ ] `select.inverse` — Inverse · Select
+- [ ] `select.isolateLayers` — Isolate Layers · Select
+- [ ] `select.lasso` — Lasso · context/service (no menu)
+- [ ] `select.loadLuminosity` — Load Luminosity · context/service (no menu)
+- [ ] `select.loadSelection` — Load Selection… · Select
+- [ ] `select.magicWand` — Magic Wand · context/service (no menu)
+- [ ] `select.magneticLasso` — Magnetic Lasso · context/service (no menu)
+- [ ] `select.modify.border` — Border… · Select / Modify
+- [ ] `select.modify.contract` — Contract… · Select / Modify
+- [ ] `select.modify.expand` — Expand… · Select / Modify
+- [ ] `select.modify.feather` — Feather… · Select / Modify
+- [ ] `select.modify.smooth` — Smooth… · Select / Modify
+- [ ] `select.object` — Object Selection · context/service (no menu)
+- [ ] `select.quick` — Quick Selection · context/service (no menu)
+- [ ] `select.rect` — Rectangular Selection · context/service (no menu)
+- [ ] `select.refineEdge` — Refine Edge · context/service (no menu)
+- [ ] `select.reselect` — Reselect · Select
+- [ ] `select.saveSelection` — Save Selection… · Select
+- [ ] `select.similar` — Similar · Select
+- [ ] `select.sky` — Sky · Select
+- [ ] `select.subject` — Subject · Select
+- [ ] `select.toWorkPath` — Make Work Path · context/service (no menu)
+- [ ] `select.transformSelection` — Transform Selection · Select
+
+### PH11 command coverage (70 entries)
+
+- [ ] `edit.checkSpelling` — Check Spelling… · Edit
+- [ ] `type.antiAlias.crisp` — Crisp · Type / Anti-Alias
+- [ ] `type.antiAlias.none` — None · Type / Anti-Alias
+- [ ] `type.antiAlias.sharp` — Sharp · Type / Anti-Alias
+- [ ] `type.antiAlias.smooth` — Smooth · Type / Anti-Alias
+- [ ] `type.antiAlias.strong` — Strong · Type / Anti-Alias
+- [ ] `type.antiAlias.windows` — Windows · Type / Anti-Alias
+- [ ] `type.antiAlias.windowsLcd` — Windows LCD · Type / Anti-Alias
+- [ ] `type.attachToPath` — Type on a Path · context/service (no menu)
+- [ ] `type.caret` — Type Caret · context/service (no menu)
+- [ ] `type.characterStyle.apply` — Apply Character Style · context/service (no menu)
+- [ ] `type.characterStyle.clearOverride` — Clear Override · context/service (no menu)
+- [ ] `type.characterStyle.delete` — Delete Style · context/service (no menu)
+- [ ] `type.characterStyle.duplicate` — Duplicate Style · context/service (no menu)
+- [ ] `type.characterStyle.list` — List Character Styles · context/service (no menu)
+- [ ] `type.characterStyle.new` — New Character Style · context/service (no menu)
+- [ ] `type.characterStyle.redefine` — Redefine Character Style · context/service (no menu)
+- [ ] `type.characterStyle.rename` — Rename Style · context/service (no menu)
+- [ ] `type.characterStyle.set` — Character Style Options · context/service (no menu)
+- [ ] `type.convertToParagraphText` — Convert to Paragraph Text · Type
+- [ ] `type.convertToPointText` — Convert to Point Text · Type
+- [ ] `type.convertToShape` — Convert to Shape · Type
+- [ ] `type.create` — New Type Layer · Layer / New
+- [ ] `type.createSelection` — Type Mask · context/service (no menu)
+- [ ] `type.createWorkPath` — Create Work Path · Type
+- [ ] `type.decreaseSize` — Decrease Type Size · context/service (no menu)
+- [ ] `type.decreaseSizeMore` — Decrease Type Size by 10 · context/service (no menu)
+- [ ] `type.detachFromPath` — Release Type from Path · context/service (no menu)
+- [ ] `type.edit` — Edit Type · context/service (no menu)
+- [ ] `type.fillPath` — Area Type · context/service (no menu)
+- [ ] `type.font.favorite` — Add to Favorites · context/service (no menu)
+- [ ] `type.font.library` — Font Library · context/service (no menu)
+- [ ] `type.fonts` — List Fonts · context/service (no menu)
+- [ ] `type.hitTest` — Hit-Test Type · context/service (no menu)
+- [ ] `type.increaseSize` — Increase Type Size · context/service (no menu)
+- [ ] `type.increaseSizeMore` — Increase Type Size by 10 · context/service (no menu)
+- [ ] `type.info` — Type Layer Info · context/service (no menu)
+- [ ] `type.insertText` — Insert Glyph · context/service (no menu)
+- [ ] `type.loadDefaultTypeStyles` — Load Default Type Styles · Type
+- [ ] `type.navigate` — Navigate Type · context/service (no menu)
+- [ ] `type.openType.contextualAlternates` — Contextual Alternates · Type / OpenType
+- [ ] `type.openType.discretionaryLigatures` — Discretionary Ligatures · Type / OpenType
+- [ ] `type.openType.fractions` — Fractions · Type / OpenType
+- [ ] `type.openType.oldstyle` — Oldstyle · Type / OpenType
+- [ ] `type.openType.ordinals` — Ordinals · Type / OpenType
+- [ ] `type.openType.ornaments` — Ornaments · Type / OpenType
+- [ ] `type.openType.standardLigatures` — Standard Ligatures · Type / OpenType
+- [ ] `type.openType.stylisticAlternates` — Stylistic Alternates · Type / OpenType
+- [ ] `type.openType.swash` — Swash · Type / OpenType
+- [ ] `type.openType.titlingAlternates` — Titling Alternates · Type / OpenType
+- [ ] `type.orientation.horizontal` — Horizontal · Type / Orientation
+- [ ] `type.orientation.vertical` — Vertical · Type / Orientation
+- [ ] `type.paragraphStyle.apply` — Apply Paragraph Style · context/service (no menu)
+- [ ] `type.paragraphStyle.clearOverride` — Clear Override · context/service (no menu)
+- [ ] `type.paragraphStyle.delete` — Delete Style · context/service (no menu)
+- [ ] `type.paragraphStyle.duplicate` — Duplicate Style · context/service (no menu)
+- [ ] `type.paragraphStyle.list` — List Paragraph Styles · context/service (no menu)
+- [ ] `type.paragraphStyle.new` — New Paragraph Style · context/service (no menu)
+- [ ] `type.paragraphStyle.redefine` — Redefine Paragraph Style · context/service (no menu)
+- [ ] `type.paragraphStyle.rename` — Rename Style · context/service (no menu)
+- [ ] `type.paragraphStyle.set` — Paragraph Style Options · context/service (no menu)
+- [ ] `type.pasteLoremIpsum` — Paste Lorem Ipsum · Type
+- [ ] `type.rasterize` — Rasterize Type · Layer / Rasterize
+- [ ] `type.rasterizeTypeLayer` — Rasterize Type Layer · Type
+- [ ] `type.replaceAllMissingFonts` — Replace All Missing Fonts · Type
+- [ ] `type.resolveMissingFonts` — Resolve Missing Fonts… · Type
+- [ ] `type.saveDefaultTypeStyles` — Save Default Type Styles · Type
+- [ ] `type.setStyle` — Set Type Style · context/service (no menu)
+- [ ] `type.updateAllTextLayers` — Update All Text Layers · Type
+- [ ] `type.warpText` — Warp Text… · Type
+
+### PH12 command coverage (20 entries)
+
+- [ ] `layer.layerMask.apply` — Apply · Layer / Layer Mask
+- [ ] `layer.layerMask.delete` — Delete · Layer / Layer Mask
+- [ ] `layer.layerMask.edit` — Edit Layer Mask · context/service (no menu)
+- [ ] `layer.layerMask.enabled` — Disable Layer Mask · Layer / Layer Mask
+- [ ] `layer.layerMask.fromTransparency` — From Transparency · Layer / Layer Mask
+- [ ] `layer.layerMask.hideAll` — Hide All · Layer / Layer Mask
+- [ ] `layer.layerMask.hideSelection` — Hide Selection · Layer / Layer Mask
+- [ ] `layer.layerMask.linked` — Unlink Layer Mask · Layer / Layer Mask
+- [ ] `layer.layerMask.revealAll` — Reveal All · Layer / Layer Mask
+- [ ] `layer.layerMask.revealSelection` — Reveal Selection · Layer / Layer Mask
+- [ ] `layer.vectorMask.add` — Add Vector Mask · Layer / Vector Mask
+- [ ] `layer.vectorMask.currentPath` — Vector Mask: Current Path · context/service (no menu)
+- [ ] `layer.vectorMask.delete` — Delete Vector Mask · Layer / Vector Mask
+- [ ] `layer.vectorMask.edit` — Edit Vector Mask · context/service (no menu)
+- [ ] `layer.vectorMask.enabled` — Enable Vector Mask · context/service (no menu)
+- [ ] `layer.vectorMask.fromPath` — Vector Mask from Current Path · Layer / Vector Mask
+- [ ] `layer.vectorMask.hideAll` — Vector Mask: Hide All · context/service (no menu)
+- [ ] `layer.vectorMask.info` — Vector Mask Info · context/service (no menu)
+- [ ] `layer.vectorMask.linked` — Link Vector Mask · context/service (no menu)
+- [ ] `layer.vectorMask.revealAll` — Vector Mask: Reveal All · context/service (no menu)
+
+### PH13 command coverage (11 entries)
+
+- [ ] `edit.contentAwareFill` — Content-Aware Fill… · Edit
+- [ ] `paint.backgroundEraser` — Background Eraser · context/service (no menu)
+- [ ] `paint.cloneStamp` — Clone Stamp · context/service (no menu)
+- [ ] `paint.colorReplacement` — Color Replacement · context/service (no menu)
+- [ ] `paint.contentAwareMove` — Content-Aware Move · context/service (no menu)
+- [ ] `paint.healingBrush` — Healing Brush · context/service (no menu)
+- [ ] `paint.magicEraser` — Magic Eraser · context/service (no menu)
+- [ ] `paint.patch` — Patch · context/service (no menu)
+- [ ] `paint.redEye` — Red Eye · context/service (no menu)
+- [ ] `paint.remove` — Remove · context/service (no menu)
+- [ ] `paint.spotHealing` — Spot Healing Brush · context/service (no menu)
+
+### PH14 command coverage (65 entries)
+
+- [ ] `layer.combineShapes.excludeOverlappingShapes` — Exclude Overlapping Shapes · context/service (no menu)
+- [ ] `layer.combineShapes.intersectShapeAreas` — Intersect Shape Areas · context/service (no menu)
+- [ ] `layer.combineShapes.mergeShapeComponents` — Merge Shape Components · context/service (no menu)
+- [ ] `layer.combineShapes.subtractFrontShape` — Subtract Front Shape · context/service (no menu)
+- [ ] `layer.combineShapes.unite` — Unite Shapes · context/service (no menu)
+- [ ] `layer.layerStyle.bevelEmboss` — Bevel & Emboss… · Layer / Layer Style
+- [ ] `layer.layerStyle.blendingOptions` — Blending Options… · Layer / Layer Style
+- [ ] `layer.layerStyle.clear` — Clear Layer Style · Layer / Layer Style
+- [ ] `layer.layerStyle.colorOverlay` — Color Overlay… · Layer / Layer Style
+- [ ] `layer.layerStyle.contours.delete` — Delete Contour · context/service (no menu)
+- [ ] `layer.layerStyle.contours.list` — List User Contours · context/service (no menu)
+- [ ] `layer.layerStyle.contours.load` — Load Contours… · context/service (no menu)
+- [ ] `layer.layerStyle.contours.new` — New Contour… · context/service (no menu)
+- [ ] `layer.layerStyle.contours.save` — Save Contours… · context/service (no menu)
+- [ ] `layer.layerStyle.copyLayerStyle` — Copy Layer Style · Layer / Layer Style
+- [ ] `layer.layerStyle.createLayer` — Create Layer · Layer / Layer Style
+- [ ] `layer.layerStyle.defaultFor` — Layer Style Default · context/service (no menu)
+- [ ] `layer.layerStyle.dropShadow` — Drop Shadow… · Layer / Layer Style
+- [ ] `layer.layerStyle.globalLight` — Global Light… · Layer / Layer Style
+- [ ] `layer.layerStyle.gradientOverlay` — Gradient Overlay… · Layer / Layer Style
+- [ ] `layer.layerStyle.hideAllEffects` — Hide All Effects · Layer / Layer Style
+- [ ] `layer.layerStyle.innerGlow` — Inner Glow… · Layer / Layer Style
+- [ ] `layer.layerStyle.innerShadow` — Inner Shadow… · Layer / Layer Style
+- [ ] `layer.layerStyle.makeDefault` — Make Layer Style Default · context/service (no menu)
+- [ ] `layer.layerStyle.outerGlow` — Outer Glow… · Layer / Layer Style
+- [ ] `layer.layerStyle.pasteLayerStyle` — Paste Layer Style · Layer / Layer Style
+- [ ] `layer.layerStyle.patternOverlay` — Pattern Overlay… · Layer / Layer Style
+- [ ] `layer.layerStyle.replace` — Edit Layer Style · context/service (no menu)
+- [ ] `layer.layerStyle.satin` — Satin… · Layer / Layer Style
+- [ ] `layer.layerStyle.scaleEffects` — Scale Effects… · Layer / Layer Style
+- [ ] `layer.layerStyle.showAllEffects` — Show All Effects · context/service (no menu)
+- [ ] `layer.layerStyle.stroke` — Stroke… · Layer / Layer Style
+- [ ] `layer.layerStyle.transferEffects` — Move Layer Effects · context/service (no menu)
+- [ ] `path.addAnchor` — Add Anchor Point · context/service (no menu)
+- [ ] `path.bendSegment` — Drag Segment · context/service (no menu)
+- [ ] `path.clippingPath.clear` — Clear Clipping Path · context/service (no menu)
+- [ ] `path.clippingPath.set` — Clipping Path · context/service (no menu)
+- [ ] `path.convertPoint` — Convert Point · context/service (no menu)
+- [ ] `path.delete` — Delete Path · context/service (no menu)
+- [ ] `path.deleteAnchor` — Delete Anchor Point · context/service (no menu)
+- [ ] `path.fill` — Fill Path · context/service (no menu)
+- [ ] `path.info` — Path Info · context/service (no menu)
+- [ ] `path.list` — List Paths · context/service (no menu)
+- [ ] `path.mergeShapeComponents` — Merge Shape Components · context/service (no menu)
+- [ ] `path.moveAnchors` — Drag Anchor Points · context/service (no menu)
+- [ ] `path.moveHandle` — Drag Direction Point · context/service (no menu)
+- [ ] `path.rename` — Rename Path · context/service (no menu)
+- [ ] `path.set` — Set Path · context/service (no menu)
+- [ ] `path.setOperation` — Path Operation · context/service (no menu)
+- [ ] `path.stroke` — Stroke Path · context/service (no menu)
+- [ ] `path.style.copyFill` — Copy Fill · context/service (no menu)
+- [ ] `path.style.copyStroke` — Copy Complete Stroke · context/service (no menu)
+- [ ] `path.style.pasteFill` — Paste Fill · context/service (no menu)
+- [ ] `path.style.pasteStroke` — Paste Complete Stroke · context/service (no menu)
+- [ ] `path.toSelection` — Make Selection from Path · context/service (no menu)
+- [ ] `path.transform` — Free Transform Path · context/service (no menu)
+- [ ] `shape.create` — New Shape Layer · Layer / New
+- [ ] `shape.edit` — Edit Shape · context/service (no menu)
+- [ ] `shape.info` — Shape Layer Info · context/service (no menu)
+- [ ] `shape.presets.edit` — Edit Shape Presets · context/service (no menu)
+- [ ] `shape.presets.list` — Shape Presets · context/service (no menu)
+- [ ] `shape.presets.new` — New Shape Preset · context/service (no menu)
+- [ ] `shape.presets.place` — Place Custom Shape · context/service (no menu)
+- [ ] `shape.presets.reset` — Restore Default Shapes · context/service (no menu)
+- [ ] `shape.rasterize` — Rasterize Shape · Layer / Rasterize
+
+### PH15 command coverage (47 entries)
+
+- [ ] `channel.delete` — Delete Channel · context/service (no menu)
+- [ ] `channel.duplicate` — Duplicate Channel… · context/service (no menu)
+- [ ] `channel.list` — Channels · context/service (no menu)
+- [ ] `channel.merge` — Merge Channels… · context/service (no menu)
+- [ ] `channel.mergeSpot` — Merge Spot Channel · context/service (no menu)
+- [ ] `channel.move` — Reorder Channel · context/service (no menu)
+- [ ] `channel.new` — New Channel… · context/service (no menu)
+- [ ] `channel.newSpot` — New Spot Channel… · context/service (no menu)
+- [ ] `channel.options` — Channel Options… · context/service (no menu)
+- [ ] `channel.rename` — Rename Channel · context/service (no menu)
+- [ ] `channel.setVisible` — Channel Visibility · context/service (no menu)
+- [ ] `channel.split` — Split Channels · context/service (no menu)
+- [ ] `channel.target` — Target Channel · context/service (no menu)
+- [ ] `channel.target.composite` — Target Composite Channel · context/service (no menu)
+- [ ] `channel.target.layerMask` — Target Layer Mask · context/service (no menu)
+- [ ] `channel.target.slot3` — Target Channel 3 · context/service (no menu)
+- [ ] `channel.target.slot4` — Target Channel 4 · context/service (no menu)
+- [ ] `channel.target.slot5` — Target Channel 5 · context/service (no menu)
+- [ ] `channel.target.slot6` — Target Channel 6 · context/service (no menu)
+- [ ] `channel.target.slot7` — Target Channel 7 · context/service (no menu)
+- [ ] `channel.target.slot8` — Target Channel 8 · context/service (no menu)
+- [ ] `channel.target.slot9` — Target Channel 9 · context/service (no menu)
+- [ ] `color.profileMismatch` — Embedded Profile Mismatch · context/service (no menu)
+- [ ] `edit.assignProfile` — Assign Profile… · Edit
+- [ ] `edit.convertToProfile` — Convert to Profile… · Edit
+- [ ] `image.mode.bitmap` — Bitmap… · Image / Mode
+- [ ] `image.mode.bits16` — 16 Bits/Channel · Image / Mode
+- [ ] `image.mode.bits32` — 32 Bits/Channel · Image / Mode
+- [ ] `image.mode.bits8` — 8 Bits/Channel · Image / Mode
+- [ ] `image.mode.cmyk` — CMYK Color · Image / Mode
+- [ ] `image.mode.colorTable` — Color Table… · Image / Mode
+- [ ] `image.mode.duotone` — Duotone… · Image / Mode
+- [ ] `image.mode.grayscale` — Grayscale · Image / Mode
+- [ ] `image.mode.indexedColor` — Indexed Color… · Image / Mode
+- [ ] `image.mode.lab` — Lab Color · Image / Mode
+- [ ] `image.mode.multichannel` — Multichannel · Image / Mode
+- [ ] `image.mode.rgb` — RGB Color · Image / Mode
+- [ ] `view.proofColors` — Proof Colors · View
+- [ ] `view.proofSetup` — Proof Setup… · context/service (no menu)
+- [ ] `view.proofSetup.colorBlindnessDeuteranopia` — Color Blindness — Deuteranopia-type · View / Proof Setup
+- [ ] `view.proofSetup.colorBlindnessProtanopia` — Color Blindness — Protanopia-type · View / Proof Setup
+- [ ] `view.proofSetup.legacyMacintoshRgb` — Legacy Macintosh RGB · View / Proof Setup
+- [ ] `view.proofSetup.workingBlackPlate` — Working Black Plate · View / Proof Setup
+- [ ] `view.proofSetup.workingCmyPlate` — Working CMY Plate · View / Proof Setup
+- [ ] `view.proofSetup.workingCyanPlate` — Working Cyan Plate · View / Proof Setup
+- [ ] `view.proofSetup.workingMagentaPlate` — Working Magenta Plate · View / Proof Setup
+- [ ] `view.proofSetup.workingYellowPlate` — Working Yellow Plate · View / Proof Setup
+
+### PH16 command coverage (8 entries)
+
+- [ ] `file.export.pathsToIllustrator` — Paths to Illustrator… · File / Export
+- [ ] `file.export.renderVideo` — Render Video… · File / Export
+- [ ] `file.exrParts` — EXR Parts Info · context/service (no menu)
+- [ ] `file.fileInfo` — File Info… · File
+- [ ] `file.import.variableDataSets` — Variable Data Sets… · File / Import
+- [ ] `file.import.videoFramesToLayers` — Video Frames to Layers… · File / Import
+- [ ] `file.openAs` — Open As… · File
+- [ ] `file.openExrParts` — Open EXR Parts… · File
+
+### PH17 command coverage (42 entries)
+
+- [ ] `gradient.fill.create` — Gradient (Live) · context/service (no menu)
+- [ ] `gradient.fill.get` — Gradient Fill Settings · context/service (no menu)
+- [ ] `gradient.fill.set` — Edit Gradient Fill · context/service (no menu)
+- [ ] `gradient.fill.stop` — Edit Gradient Stop · context/service (no menu)
+- [ ] `gradient.presets.apply` — New Gradient Fill Layer from Preset · context/service (no menu)
+- [ ] `gradient.presets.edit` — Edit Gradient Presets · context/service (no menu)
+- [ ] `gradient.presets.importGrd` — Import Gradients… · context/service (no menu)
+- [ ] `gradient.presets.list` — Gradient Presets · context/service (no menu)
+- [ ] `gradient.presets.new` — New Gradient Preset · context/service (no menu)
+- [ ] `gradient.presets.reset` — Restore Default Gradients · context/service (no menu)
+- [ ] `gradient.presets.select` — Select Gradient · context/service (no menu)
+- [ ] `gradient.presets.stop` — Edit Gradient Stop · context/service (no menu)
+- [ ] `paint.blur` — Blur · context/service (no menu)
+- [ ] `paint.bucket` — Paint Bucket · context/service (no menu)
+- [ ] `paint.burn` — Burn · context/service (no menu)
+- [ ] `paint.dodge` — Dodge · context/service (no menu)
+- [ ] `paint.gradient` — Gradient · context/service (no menu)
+- [ ] `paint.sharpen` — Sharpen · context/service (no menu)
+- [ ] `paint.smudge` — Smudge · context/service (no menu)
+- [ ] `paint.sponge` — Sponge · context/service (no menu)
+- [ ] `pattern.delete` — Delete Pattern · context/service (no menu)
+- [ ] `pattern.export` — Export Patterns… · context/service (no menu)
+- [ ] `pattern.import` — Import Patterns… · context/service (no menu)
+- [ ] `pattern.list` — Patterns · context/service (no menu)
+- [ ] `pattern.presets.apply` — New Pattern Fill Layer from Preset · context/service (no menu)
+- [ ] `pattern.presets.edit` — Edit Pattern Presets · context/service (no menu)
+- [ ] `pattern.presets.list` — Pattern Presets · context/service (no menu)
+- [ ] `pattern.presets.new` — New Pattern Preset · context/service (no menu)
+- [ ] `pattern.presets.select` — Select Pattern · context/service (no menu)
+- [ ] `pattern.rename` — Rename Pattern · context/service (no menu)
+- [ ] `swatches.add` — New Swatch… · context/service (no menu)
+- [ ] `swatches.delete` — Delete Swatch · context/service (no menu)
+- [ ] `swatches.deleteGroup` — Delete Swatch Group · context/service (no menu)
+- [ ] `swatches.export` — Export Swatches… · context/service (no menu)
+- [ ] `swatches.import` — Import Swatches… · context/service (no menu)
+- [ ] `swatches.list` — Swatches · context/service (no menu)
+- [ ] `swatches.move` — Move Swatch · context/service (no menu)
+- [ ] `swatches.newGroup` — New Swatch Group… · context/service (no menu)
+- [ ] `swatches.rename` — Rename Swatch… · context/service (no menu)
+- [ ] `swatches.renameGroup` — Rename Swatch Group… · context/service (no menu)
+- [ ] `swatches.reset` — Reset Swatches · context/service (no menu)
+- [ ] `swatches.use` — Use Swatch · context/service (no menu)
+
+### PH18 command coverage (51 entries)
+
+- [ ] `count.add` — Add Count · context/service (no menu)
+- [ ] `count.clear` — Clear Count · context/service (no menu)
+- [ ] `count.deleteGroup` — Delete Count Group · context/service (no menu)
+- [ ] `count.move` — Move Count · context/service (no menu)
+- [ ] `count.newGroup` — New Count Group · context/service (no menu)
+- [ ] `count.remove` — Remove Count · context/service (no menu)
+- [ ] `count.setGroup` — Count Group Options · context/service (no menu)
+- [ ] `file.import.notes` — Notes… · File / Import
+- [ ] `measurementLog.delete` — Delete Measurements · context/service (no menu)
+- [ ] `measurementLog.export` — Export Measurements… · context/service (no menu)
+- [ ] `measurementLog.list` — Measurement Log · context/service (no menu)
+- [ ] `notes.add` — New Note · context/service (no menu)
+- [ ] `notes.delete` — Delete Note · context/service (no menu)
+- [ ] `notes.list` — Notes · context/service (no menu)
+- [ ] `notes.set` — Edit Note · context/service (no menu)
+- [ ] `slice.delete` — Delete Slice · context/service (no menu)
+- [ ] `slice.divide` — Divide Slice… · context/service (no menu)
+- [ ] `slice.fromGuides` — Slices From Guides · context/service (no menu)
+- [ ] `slice.list` — List Slices · context/service (no menu)
+- [ ] `slice.new` — Slice Tool · context/service (no menu)
+- [ ] `slice.promote` — Promote · context/service (no menu)
+- [ ] `slice.set` — Slice Options… · context/service (no menu)
+- [ ] `timeline.create` — Create Video Timeline · context/service (no menu)
+- [ ] `timeline.delete` — Delete Timeline · context/service (no menu)
+- [ ] `timeline.info` — Timeline Info · context/service (no menu)
+- [ ] `timeline.nextFrame` — Next Frame · context/service (no menu)
+- [ ] `timeline.previousFrame` — Previous Frame · context/service (no menu)
+- [ ] `timeline.setFrame` — Go to Frame · context/service (no menu)
+- [ ] `timeline.setProps` — Timeline Settings · context/service (no menu)
+- [ ] `view.clearGuides` — Clear Guides · View
+- [ ] `view.colorSamplers.add` — Add Color Sampler · context/service (no menu)
+- [ ] `view.colorSamplers.clear` — Clear Color Samplers · context/service (no menu)
+- [ ] `view.colorSamplers.delete` — Delete Color Sampler · context/service (no menu)
+- [ ] `view.colorSamplers.list` — Color Samplers · context/service (no menu)
+- [ ] `view.colorSamplers.move` — Move Color Sampler · context/service (no menu)
+- [ ] `view.deleteGuide` — Delete Guide · context/service (no menu)
+- [ ] `view.editGuide` — Edit Guide · context/service (no menu)
+- [ ] `view.moveGuide` — Move Guide · context/service (no menu)
+- [ ] `view.newGuide` — New Guide… · View
+- [ ] `view.newGuideLayout` — New Guide Layout… · View
+- [ ] `view.newGuidesFromShape` — New Guides From Shape · View
+- [ ] `view.perspectiveRuler.clear` — Clear Perspective Ruler · context/service (no menu)
+- [ ] `view.perspectiveRuler.info` — Perspective Ruler Info · context/service (no menu)
+- [ ] `view.perspectiveRuler.onePoint` — 1-Point Perspective · context/service (no menu)
+- [ ] `view.perspectiveRuler.set` — Set Perspective Ruler · context/service (no menu)
+- [ ] `view.perspectiveRuler.show` — Show Perspective Ruler · context/service (no menu)
+- [ ] `view.perspectiveRuler.snap` — Snap to Perspective · context/service (no menu)
+- [ ] `view.perspectiveRuler.threePoint` — 3-Point Perspective · context/service (no menu)
+- [ ] `view.perspectiveRuler.twoPoint` — 2-Point Perspective · context/service (no menu)
+- [ ] `view.resetRulerOrigin` — Reset Ruler Origin · context/service (no menu)
+- [ ] `view.setRulerOrigin` — Set Ruler Origin · context/service (no menu)
+
+### PH19 command coverage (56 entries)
+
+- [ ] `file.placeEmbedded` — Place Embedded… · File
+- [ ] `file.placeLinked` — Place Linked… · File
+- [ ] `layer.smartFilter.blendingOptions` — Blending Options… · Layer / Smart Filter
+- [ ] `layer.smartFilter.clearSmartFilters` — Clear Smart Filters · Layer / Smart Filter
+- [ ] `layer.smartFilter.delete` — Delete Smart Filter · context/service (no menu)
+- [ ] `layer.smartFilter.deleteFilterMask` — Delete Filter Mask · Layer / Smart Filter
+- [ ] `layer.smartFilter.disableFilterMask` — Disable Filter Mask · Layer / Smart Filter
+- [ ] `layer.smartFilter.disableSmartFilters` — Disable Smart Filters · Layer / Smart Filter
+- [ ] `layer.smartFilter.move` — Move Smart Filter · context/service (no menu)
+- [ ] `layer.smartFilter.setParams` — Edit Smart Filter · context/service (no menu)
+- [ ] `layer.smartFilter.setVisible` — Show/Hide Smart Filter · context/service (no menu)
+- [ ] `layer.smartFilter.transfer` — Move or Copy Smart Filters · context/service (no menu)
+- [ ] `layer.smartObjects.convertToEmbedded` — Convert to Embedded · Layer / Smart Objects
+- [ ] `layer.smartObjects.convertToLayers` — Convert to Layers · Layer / Smart Objects
+- [ ] `layer.smartObjects.convertToLinked` — Convert to Linked… · Layer / Smart Objects
+- [ ] `layer.smartObjects.convertToSmartObject` — Convert to Smart Object · Layer / Smart Objects
+- [ ] `layer.smartObjects.editContents` — Edit Contents · Layer / Smart Objects
+- [ ] `layer.smartObjects.exportContents` — Export Contents… · Layer / Smart Objects
+- [ ] `layer.smartObjects.newSmartObjectViaCopy` — New Smart Object via Copy · Layer / Smart Objects
+- [ ] `layer.smartObjects.perspectiveWarp` — Perspective Warp · Layer / Smart Objects
+- [ ] `layer.smartObjects.puppetWarp` — Puppet Warp · Layer / Smart Objects
+- [ ] `layer.smartObjects.rasterize` — Rasterize · Layer / Smart Objects
+- [ ] `layer.smartObjects.relinkToFile` — Relink to File… · Layer / Smart Objects
+- [ ] `layer.smartObjects.replaceContents` — Replace Contents… · Layer / Smart Objects
+- [ ] `layer.smartObjects.revealInFinder` — Reveal in Finder · Layer / Smart Objects
+- [ ] `layer.smartObjects.saveContents` — Save Contents · context/service (no menu)
+- [ ] `layer.smartObjects.stackMode.entropy` — Entropy · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.kurtosis` — Kurtosis · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.maximum` — Maximum · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.mean` — Mean · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.median` — Median · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.minimum` — Minimum · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.none` — None · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.range` — Range · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.skewness` — Skewness · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.standardDeviation` — Standard Deviation · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.summation` — Summation · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.stackMode.variance` — Variance · Layer / Smart Objects / Stack Mode
+- [ ] `layer.smartObjects.updateAllModifiedContent` — Update All Modified Content · Layer / Smart Objects
+- [ ] `layer.smartObjects.updateChanged` — Update Changed Linked Content · context/service (no menu)
+- [ ] `layer.smartObjects.updateModifiedContent` — Update Modified Content · Layer / Smart Objects
+- [ ] `layer.smartObjects.warp` — Warp · Layer / Smart Objects
+- [ ] `layerComp.apply` — Apply Layer Comp · context/service (no menu)
+- [ ] `layerComp.delete` — Delete Layer Comp · context/service (no menu)
+- [ ] `layerComp.duplicate` — Duplicate Layer Comp · context/service (no menu)
+- [ ] `layerComp.list` — List Layer Comps · context/service (no menu)
+- [ ] `layerComp.new` — New Layer Comp… · context/service (no menu)
+- [ ] `layerComp.next` — Apply Next Layer Comp · context/service (no menu)
+- [ ] `layerComp.previous` — Apply Previous Layer Comp · context/service (no menu)
+- [ ] `layerComp.rename` — Rename Layer Comp · context/service (no menu)
+- [ ] `layerComp.reorder` — Reorder Layer Comp · context/service (no menu)
+- [ ] `layerComp.restoreLastDocumentState` — Restore Last Document State · context/service (no menu)
+- [ ] `layerComp.setComment` — Layer Comp Comment · context/service (no menu)
+- [ ] `layerComp.setOptions` — Layer Comp Options… · context/service (no menu)
+- [ ] `layerComp.update` — Update Layer Comp · context/service (no menu)
+- [ ] `layerComp.updateWarnings` — Layer Comp Warnings · context/service (no menu)
+
+### PH20 command coverage (48 entries)
+
+- [ ] `actions.assignSet` — Move to Set · context/service (no menu)
+- [ ] `actions.conditional` — Conditional · context/service (no menu)
+- [ ] `actions.delete` — Delete Action · context/service (no menu)
+- [ ] `actions.dialog` — Toggle Step Dialog · context/service (no menu)
+- [ ] `actions.get` — Get Action · context/service (no menu)
+- [ ] `actions.insert` — Insert Step · context/service (no menu)
+- [ ] `actions.list` — List Actions · context/service (no menu)
+- [ ] `actions.load` — Load Actions… · context/service (no menu)
+- [ ] `actions.move` — Move Action or Step · context/service (no menu)
+- [ ] `actions.photoshopStep` — Photoshop Step · context/service (no menu)
+- [ ] `actions.play` — Play Action · context/service (no menu)
+- [ ] `actions.record` — Record Action · context/service (no menu)
+- [ ] `actions.rename` — Rename Action · context/service (no menu)
+- [ ] `actions.save` — Save Actions… · context/service (no menu)
+- [ ] `actions.setColor` — Set Action Color · context/service (no menu)
+- [ ] `actions.stop` — Stop Recording · context/service (no menu)
+- [ ] `actions.stopMessage` — Stop · context/service (no menu)
+- [ ] `actions.toggle` — Toggle Action Steps · context/service (no menu)
+- [ ] `file.automate.batch` — Batch… · File / Automate
+- [ ] `file.automate.conditionalModeChange` — Conditional Mode Change… · File / Automate
+- [ ] `file.automate.contactSheetII` — Contact Sheet II… · File / Automate
+- [ ] `file.automate.createDroplet` — Create Droplet… · File / Automate
+- [ ] `file.automate.cropAndStraightenPhotos` — Crop and Straighten Photos · File / Automate
+- [ ] `file.automate.fitImage` — Fit Image… · File / Automate
+- [ ] `file.automate.lensCorrection` — Lens Correction… · File / Automate
+- [ ] `file.automate.mergeToHdrPro` — Merge to HDR Pro… · File / Automate
+- [ ] `file.automate.photomerge` — Photomerge… · File / Automate
+- [ ] `file.automate.runDroplet` — Run Droplet · context/service (no menu)
+- [ ] `file.export.artboardsToFiles` — Artboards to Files… · File / Export
+- [ ] `file.export.artboardsToPdf` — Artboards to PDF… · File / Export
+- [ ] `file.export.colorLookupTables` — Color Lookup Tables… · File / Export
+- [ ] `file.export.dataSetsAsFiles` — Data Sets as Files… · File / Export
+- [ ] `file.export.layerCompsToFiles` — Layer Comps to Files… · File / Export
+- [ ] `file.export.layersToFiles` — Layers to Files… · File / Export
+- [ ] `file.export.presets.delete` — Delete Export Preset · context/service (no menu)
+- [ ] `file.export.presets.get` — Get Export Preset · context/service (no menu)
+- [ ] `file.export.presets.list` — List Export Presets · context/service (no menu)
+- [ ] `file.export.presets.save` — Save Export Preset · context/service (no menu)
+- [ ] `file.generate.imageAssets` — Image Assets · File / Generate
+- [ ] `file.package` — Package… · File
+- [ ] `file.scripts.deleteAllEmptyLayers` — Delete All Empty Layers · File / Scripts
+- [ ] `file.scripts.flattenAllLayerEffects` — Flatten All Layer Effects · File / Scripts
+- [ ] `file.scripts.flattenAllMasks` — Flatten All Masks · File / Scripts
+- [ ] `file.scripts.imageProcessor` — Image Processor… · File / Scripts
+- [ ] `file.scripts.loadFilesIntoStack` — Load Files into Stack… · File / Scripts
+- [ ] `file.scripts.scriptEventsManager` — Script Events Manager… · File / Scripts
+- [ ] `file.scripts.statistics` — Statistics… · File / Scripts
+- [ ] `variables.list` — List Variables · context/service (no menu)
+
+### PH21 command coverage (46 entries)
+
+- [ ] `command.list` — List Commands · context/service (no menu)
+- [ ] `edit.preferences.cursors` — Cursors… · Edit / Preferences
+- [ ] `edit.preferences.enhancedControls` — Enhanced Controls… · Edit / Preferences
+- [ ] `edit.preferences.export` — Export… · Edit / Preferences
+- [ ] `edit.preferences.fileHandling` — File Handling… · Edit / Preferences
+- [ ] `edit.preferences.general` — General… · Edit / Preferences
+- [ ] `edit.preferences.guidesGridAndSlices` — Guides, Grid & Slices… · Edit / Preferences
+- [ ] `edit.preferences.historyLog` — History Log… · Edit / Preferences
+- [ ] `edit.preferences.integrations` — Integrations… · Edit / Preferences
+- [ ] `edit.preferences.interface` — Interface… · Edit / Preferences
+- [ ] `edit.preferences.performance` — Performance… · Edit / Preferences
+- [ ] `edit.preferences.plugIns` — Plug-ins… · Edit / Preferences
+- [ ] `edit.preferences.rawDefaults` — Camera Raw… · Edit / Preferences
+- [ ] `edit.preferences.scratchDisks` — Scratch Disks… · Edit / Preferences
+- [ ] `edit.preferences.tools` — Tools… · Edit / Preferences
+- [ ] `edit.preferences.transparencyAndGamut` — Transparency & Gamut… · Edit / Preferences
+- [ ] `edit.preferences.type` — Type… · Edit / Preferences
+- [ ] `edit.preferences.unitsAndRulers` — Units & Rulers… · Edit / Preferences
+- [ ] `edit.preferences.workspace` — Workspace… · Edit / Preferences
+- [ ] `file.import.wiaSupport` — WIA Support… · File / Import
+- [ ] `file.print` — Print… · File
+- [ ] `file.print.page` — Printer Page · context/service (no menu)
+- [ ] `file.print.printers` — Printers · context/service (no menu)
+- [ ] `file.printOneCopy` — Print One Copy · File
+- [ ] `file.printers` — Printers · context/service (no menu)
+- [ ] `file.revealInFinder` — Reveal in Finder · context/service (no menu)
+- [ ] `file.scripts.browse` — Browse… · File / Scripts
+- [ ] `help.checkForUpdates` — Check for Updates… · Help
+- [ ] `jobs.cancel` — Cancel Background Job · context/service (no menu)
+- [ ] `jobs.list` — List Background Jobs · context/service (no menu)
+- [ ] `plugin.install` — Install Plug-in… · Filter / Plug-ins
+- [ ] `plugin.list` — List Plug-ins · context/service (no menu)
+- [ ] `plugin.reload` — Reload Plug-ins · context/service (no menu)
+- [ ] `plugin.remove` — Remove Plug-in · context/service (no menu)
+- [ ] `plugin.run` — Run Plug-in · context/service (no menu)
+- [ ] `prefs.get` — Get Preferences · context/service (no menu)
+- [ ] `prefs.reset` — Reset Preferences · context/service (no menu)
+- [ ] `prefs.set` — Set Preferences · context/service (no menu)
+- [ ] `style.presets.apply` — Apply Style · context/service (no menu)
+- [ ] `style.presets.edit` — Edit Style Presets · context/service (no menu)
+- [ ] `style.presets.exportAsl` — Export Styles… · context/service (no menu)
+- [ ] `style.presets.importAsl` — Import Styles… · context/service (no menu)
+- [ ] `style.presets.list` — Style Presets · context/service (no menu)
+- [ ] `style.presets.new` — New Style… · context/service (no menu)
+- [ ] `style.presets.reset` — Restore Default Styles · context/service (no menu)
+- [ ] `updates.status` — Update Check Status · context/service (no menu)
+
+### PH22 command coverage (0 entries)
+
+No registry command is assigned here: this is a cross-cutting integration/verification package.

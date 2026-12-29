@@ -1,0 +1,6 @@
+{
+    global:
+        Java_dev_hearth_core_ai_models_*;
+    local:
+        *;
+};

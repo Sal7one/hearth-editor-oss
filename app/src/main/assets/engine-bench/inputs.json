@@ -1,0 +1,25 @@
+{
+  "about": "Hand-written inputs for Engine bench commands whose parameter description is not enough. Strings starting with $ are bench values: $clip, $clip2, $audio, $item, $playhead, $frame. Every other command gets inputs built from the engine's own description.",
+  "video": {
+    "effects.apply": {"clips": ["$clip"], "effect": "black_white"},
+    "sequence.applyVideoTransition": {"clip": "$clip2", "edge": "in", "effect": "cross_dissolve", "frames": 10},
+    "sequence.applyAudioTransition": {"clip": "$audio", "edge": "in", "effect": "constant_power", "frames": 10},
+    "clip.speedDuration": {"clips": ["$clip"], "speed": 200, "ripple": true},
+    "clip.rename": {"clip": "$clip", "name": "Bench rename"},
+    "clip.audioGain": {"clips": ["$clip"], "mode": "adjust", "db": -12},
+    "timeline.razor": {"time": "$playhead", "clip": "$clip"},
+    "timeline.trim": {"clip": "$clip", "edge": "in", "mode": "ripple", "deltaFrames": 10, "linked": true},
+    "timeline.roll": {"left": "$clip", "right": "$clip2", "deltaFrames": -5, "followLinks": false},
+    "timeline.slip": {"clip": "$clip", "deltaFrames": 10},
+    "edit.rippleDelete": {"clips": ["$clip"]},
+    "clip.frameHold": {"clips": ["$clip"], "time": "$playhead"},
+    "markers.add": {"target": "program", "time": "$playhead", "name": "Bench"},
+    "graphics.newText": {"text": "Bench", "newClip": true, "time": "$playhead", "seconds": 1.0, "track": 1, "size": 64, "font": "Inter", "fontStyle": "Bold", "position": [120, 120]}
+  },
+  "photo": {
+    "select.rect": {"x": 60, "y": 60, "width": 240, "height": 140},
+    "select.ellipse": {"x": 60, "y": 60, "width": 240, "height": 140},
+    "image.adjustments.brightnessContrast": {"brightness": 60, "contrast": 30},
+    "image.adjustments.hueSaturation": {"hue": 60, "saturation": 30, "lightness": 0}
+  }
+}

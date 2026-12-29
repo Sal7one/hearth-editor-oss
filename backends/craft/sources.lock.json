@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "selectedAt": "2026-11-02",
+  "decision": "Entire source backends; Hearth owns the UI and thin platform adapters. Runtime migration is not yet complete.",
+  "sources": [
+    {
+      "id": "filmcraft",
+      "role": "video-engine",
+      "path": "third_party/craft/filmcraft",
+      "url": "https://github.com/artcraft-android/filmcraft-android.git",
+      "revision": "d17a7bfd12b19faf4c3a30191c0dc0c037b2fe1c",
+      "capturedBranch": "hearth/upstream-20261126",
+      "rootLicense": "MIT OR Apache-2.0",
+      "trackedFiles": 967,
+      "filesSha256": {
+        "README.md": "4c35f9a54e9036e8b5935db6ad679f01049de756c8b5bced7e86d3b8c83e7007",
+        "Cargo.toml": "0d429db55e785bb477bcae8834c935857a9372ac72fd181bbf67634f7cbadb13",
+        "Cargo.lock": "104e72cce721c07ab951c38c1a79f6f7a0ff62e08e4cb13944427decc3084967",
+        "LICENSE-MIT": "d2d8416f0883694c23b473e26372506e9e11f5f41b55a92b7388dab921d9a207",
+        "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "NOTICE": "064ee5f42673743509a59e55330fb649153f4fbdf285b062c00f01f65b56ccc6",
+        "ATTRIBUTION.md": "3d4621af24e3e42763542c8b49a56020259137fba6bad01e098ccf84680e7bc6",
+        "rust-toolchain.toml": "719ab9f2f35dc98ee9373ed62527e8e937ed67dd304c633b6a58bf81251548c0",
+        "apps/filmcraft-android/src/lib.rs": "38978459da1c888417f158304e309f9ea69c6f18345fc8a14e518f91ac09b86f",
+        "apps/filmcraft-android/src/render.rs": "02e5d882265112b7b4f320d21735e33e8e57399049b3cfd3d8f321004e59b9ca",
+        "apps/filmcraft-android/src/export.rs": "25c7ea4b514a37c25f13ec4d8392d5ffc05e83b8e5bb52b781f4833092be29b2",
+        "apps/filmcraft-android/Cargo.toml": "ba70338f05caf5886d903cda8f00292f4337069878b6caa1edd4eab6cc187741",
+        "apps/filmcraft-android/uniffi.toml": "cb6a0b5737681b8a22040c35cbc23a9a8c161ab5734d7d2d23640439a2a01cb3",
+        "apps/filmcraft-android/android/app/build.gradle.kts": "4e83a8da6345dd58cdf0bbd6ee7c416bab795a2773e05c759e56d00eba80ef4f",
+        "crates/engine/src/commands.rs": "7f9a94781e535e649d04f15ff7e352ec521e1bfeec48a52812bc9b8c2c02fca4",
+        "crates/engine/src/lib.rs": "497bf68e79e7548dec511f845cdd1a73d5ad30dae82ac70207203714b37d18f6"
+      },
+      "upstream": {
+        "url": "https://github.com/storytold/filmcraft.git",
+        "revision": "9dcac6181758dd094680915cf374d275b4a6d01c",
+        "mergedAt": "2026-11-26"
+      },
+      "mergedCopy": {
+        "where": "authorized mirror configured through HEARTH_CRAFT_MIRROR",
+        "repository": "admin/hearth-filmcraft",
+        "branch": "main",
+        "note": "The port repository in url does not have these merge commits; fetch them from here."
+      }
+    },
+    {
+      "id": "photocraft",
+      "role": "photo-engine",
+      "path": "third_party/craft/photocraft",
+      "url": "https://github.com/morte2437/photocraft-android.git",
+      "revision": "3f7d1641261c80896bdcf745a546a08b8316bf6d",
+      "capturedBranch": "hearth/upstream-20261126",
+      "rootLicense": "MIT OR Apache-2.0",
+      "trackedFiles": 3488,
+      "filesSha256": {
+        "README.md": "2eeb2a44c92ab728894d7f81779fdeccb602b8f98ccba280105be85d8b550bb8",
+        "Cargo.toml": "d2ba59950674bf8672c6a485a7a1b9860280b1b854c00a7fb49ab97b4d0be93f",
+        "Cargo.lock": "1d6d597912a9af55bd6c2f2c525c957681715ad917055b8eea8052f19b4c691d",
+        "LICENSE-MIT": "1a8f66d8a86b146f5336fa0d4b1186576c8aa98e60823080c85c7811cfd810af",
+        "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "NOTICE": "1c7f55355e7d821f9ae1071639d6d58f57480d65128715d409f0da79acff6d64",
+        "ATTRIBUTION.md": "87ba1dbd6a82f0de5add7f3ed38ca5cf33d8c0655266e21e74c0104daa40ba82",
+        "crates/engine/src/facade.rs": "76744af3574627dc4967f9a1c3542880c370843c8216c8b937ec3aeaaf4bffda",
+        "crates/engine-core/src/lib.rs": "2d05ba3577ab1032aec1e81e27615e77f7212578531704b8692903df08011588",
+        "crates/engine-core/src/session/execute.rs": "a8cbba7d319f1210e5ddbc12dcf2a66e7796ae19570f9393540d2514b1817cb5",
+        "crates/automation/src/headless.rs": "8dc3ef51d7490739e70abb1e567521f96c91c96082b8975c74d2d4c14ed227db",
+        "crates/automation/src/files.rs": "2f41196e386b5f162ac35244c6ee1ebb46c524b98caeb2fc90543986fba951cb",
+        "crates/engine/Cargo.toml": "033b0125034997a0b49a2e3f82d62224304e0ec7dab959b4bfb6c2aa00cb5a17",
+        "apps/photocraft-android/Cargo.toml": "f360d74055973f0fafb4f72d6653c9d8114eacdf315d00643740d21402171b00"
+      },
+      "upstream": {
+        "url": "https://github.com/storytold/photocraft.git",
+        "revision": "984c304b207532828392759716486ab2eae754a2",
+        "mergedAt": "2026-11-26"
+      },
+      "mergedCopy": {
+        "where": "authorized mirror configured through HEARTH_CRAFT_MIRROR",
+        "repository": "admin/hearth-photocraft",
+        "branch": "main",
+        "note": "The port repository in url does not have these merge commits; fetch them from here."
+      }
+    },
+    {
+      "id": "artcraft-android-suite",
+      "role": "all-app-android-ports",
+      "path": "third_party/craft/artcraft-android",
+      "url": "https://github.com/MostafaXS1/artcraft-android.git",
+      "revision": "94e3ed6a26c130b5b8a44e42b546b9c2818a5c6b",
+      "capturedBranch": "main",
+      "rootLicense": "MIT",
+      "trackedFiles": 1461,
+      "filesSha256": {
+        "README.md": "373b4693839c136094211bccde9a495996b0dd06bb84ab6cf8447df9032be1ab",
+        "LICENSE": "d06df69944491fe10a0d0932530845edafaeb0bac4152ac4df0af71c03c535e4",
+        "architecture.md": "e0e147a42d23132869471b06b11065b35cce030430846689ac3857cef790117c",
+        "adapters/README.md": "1d70ed692458700acb7d8478c658841cfab75f3f35160006d6a38a7ed1bdb35a",
+        "lib/build-common.sh": "4f8f7be41f44c7808c97988ffff6553b2c8b1245edaacacab8110cba0443df97",
+        "lib/android_project.py": "86e9d7dad76e70ff2f668693afb87766c4c4433e58a27d0501c84a26b44adea5",
+        "adapters/photocraft/Cargo.toml": "966fdaf1ea49774001aafb8fa4404397e829fe40618d2989c49f7b2f931f13a1",
+        "adapters/photocraft/src/lib.rs": "e3c97a5df3c131e4cde13d1e5586bb9f53ad3850265fc3a6efc3b78fc3c820c2"
+      }
+    }
+  ],
+  "androidSuiteApps": [
+    {
+      "id": "photocraft",
+      "title": "PhotoCraft",
+      "engineRepository": "https://github.com/storytold/photocraft.git",
+      "scope": "primary-photo",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "vectorcraft",
+      "title": "VectorCraft",
+      "engineRepository": "https://github.com/storytold/vectorcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "filmcraft",
+      "title": "FilmCraft",
+      "engineRepository": "https://github.com/storytold/filmcraft.git",
+      "scope": "primary-video",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "lightcraft",
+      "title": "LightCraft",
+      "engineRepository": "https://github.com/storytold/lightcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "pdfcraft",
+      "title": "PdfCraft",
+      "engineRepository": "https://github.com/storytold/pdfcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "effectcraft",
+      "title": "EffectCraft",
+      "engineRepository": "https://github.com/storytold/effectcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "designcraft",
+      "title": "DesignCraft",
+      "engineRepository": "https://github.com/storytold/designcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "figcraft",
+      "title": "FigCraft",
+      "engineRepository": "https://github.com/storytold/figcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "wordcraft",
+      "title": "WordCraft",
+      "engineRepository": "https://github.com/storytold/wordcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "soundcraft",
+      "title": "SoundCraft",
+      "engineRepository": "https://github.com/storytold/soundcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "deckcraft",
+      "title": "DeckCraft",
+      "engineRepository": "https://github.com/storytold/deckcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "cadcraft",
+      "title": "CADCraft",
+      "engineRepository": "https://github.com/storytold/cadcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "gridcraft",
+      "title": "GridCraft",
+      "engineRepository": "https://github.com/storytold/gridcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    },
+    {
+      "id": "subcraft",
+      "title": "SubCraft",
+      "engineRepository": "https://github.com/Aalzard/subcraft.git",
+      "scope": "suite-source-reference",
+      "engineSourceIncludedInSuiteRepository": false
+    }
+  ]
+}

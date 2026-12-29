@@ -1,0 +1,15 @@
+# Places where Kotlin may hold pixels or media without editing them.
+# Columns, tab separated: path prefix, what the audit calls the API (or * for any), why it is not editing.
+# Keep this short. A row here is a claim a person can check by reading that file.
+core-craft/src/main/kotlin/dev/hearth/craft/CraftEngine.kt	*	Turns a frame the Rust engine rendered into a Bitmap for the screen
+core-ui/	*	Draws Hearth's own controls (waveform, playhead, progress); no project pixels
+feature-compare/	*	Draws the before/after viewer on screen
+feature-craft/src/commonMain/kotlin/dev/hearth/feature/craft/CraftPreviewPane.kt	*	Shows the engine's frame on screen
+feature-craft/src/commonMain/kotlin/dev/hearth/feature/craft/CraftTimelinePanel.kt	*	Draws the timeline strip on screen
+feature-craft/src/commonMain/kotlin/dev/hearth/feature/craft/PhotoCraftSelection	*	Draws the selection outline over the engine's frame
+feature-craft/src/commonMain/kotlin/dev/hearth/feature/craft/PhotoCraftCommittedSelection.kt	*	Draws the selection outline over the engine's frame
+app/src/main/java/com/sal7one/heartheditor/CraftAssistantReviewCard.kt	*	Draws the assistant's timing bars on screen
+app/src/main/java/com/sal7one/heartheditor/CraftProjectStore.kt	*	Decodes a saved engine thumbnail for the project list
+app/src/main/java/com/sal7one/heartheditor/CraftPickerLauncher.kt	*	Reads a picked file's size and type before handing the file to the engine
+core-ai-models/	*	Prepares the picture a local model looks at; inference input, never written to a project
+app/src/main/java/com/sal7one/heartheditor/CraftSoundtrackImport.kt	reads media samples	Validates the picked file has a single audio track by reading container track MIME metadata only. No samples are read or decoded.

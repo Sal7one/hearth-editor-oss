@@ -1,0 +1,30 @@
+<resources>
+    <string name="locale_language">Language</string>
+    <string name="locale_choose_language">Choose your language</string>
+    <string name="locale_language_hint">Your choice stays on this phone. You can change it from Home.</string>
+    <string name="locale_close">Close</string>
+    <string name="locale_importing">Importing source…</string>
+    <string name="locale_exporting_photo">Exporting photo…</string>
+    <string name="locale_photo_exported">Photo exported</string>
+    <string name="locale_opening_project">Opening project…</string>
+    <string name="locale_applying_edit">Applying edit…</string>
+    <string name="locale_saving_language">Saving language…</string>
+    <string name="locale_project_unavailable">Could not open this project</string>
+    <string name="locale_retry">Retry</string>
+
+    <string name="locale_home_question">What are you making today?</string>
+    <string name="locale_link_hint">Link import is coming next. Local editing is available now.</string>
+    <string name="locale_offline_hint">Editing files on this phone works offline</string>
+    <string name="locale_jobs_empty">No background jobs yet. Imports and exports currently show progress in the editor.</string>
+    <string name="locale_photo">Photo</string>
+    <string name="locale_video">Video</string>
+    <string name="locale_photo_hint">Crop, rotate, create</string>
+    <string name="locale_video_hint">Preview and trim a clip</string>
+    <string name="locale_open_photo">Open a photo</string>
+    <string name="locale_open_video">Open a video</string>
+    <string name="locale_continue">Continue</string>
+    <string name="locale_photo_project">Photo project</string>
+    <string name="locale_video_project">Video project</string>
+    <string name="locale_photo_edit_count">Photo · Edits: %1$s</string>
+    <string name="locale_video_clip_count">Video · Clips: %1$s</string>
+</resources>

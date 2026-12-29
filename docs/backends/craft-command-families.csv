@@ -1,0 +1,19 @@
+backend,family,registered_commands,ui_migration,evidence
+photocraft,(context/service),467,pending,native host registry
+photocraft,Edit,68,pending,native host registry
+photocraft,File,47,pending,native host registry
+photocraft,Filter,78,pending,native host registry
+photocraft,Help,1,pending,native host registry
+photocraft,Image,61,pending,native host registry
+photocraft,Layer,161,pending,native host registry
+photocraft,Select,23,pending,native host registry
+photocraft,Type,31,pending,native host registry
+photocraft,View,19,pending,native host registry
+filmcraft,(context/service),455,pending,native host registry
+filmcraft,Clip,49,pending,native host registry
+filmcraft,Edit,37,pending,native host registry
+filmcraft,File,49,pending,native host registry
+filmcraft,Graphics and Titles,43,pending,native host registry
+filmcraft,Markers,30,pending,native host registry
+filmcraft,Sequence,46,pending,native host registry
+filmcraft,View,1,pending,native host registry

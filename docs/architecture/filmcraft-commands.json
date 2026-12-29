@@ -1,0 +1,7041 @@
+[
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newProject",
+    "journal": true,
+    "label": "Project…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"name\":str}",
+    "shortcut": "Cmd+Alt+N"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.openDemoProject",
+    "journal": true,
+    "label": "Demo Project",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newSequence",
+    "journal": true,
+    "label": "Sequence…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"name\":str,\"width\":u32=1920,\"height\":u32=1080,\"fps\":f64=23.976,\"sampleRate\":u32=48000,\"video\":n=3,\"audio\":n=3,\"mix\":\"Stereo|Mono|5.1|Adaptive\"?,\"trackType\":\"Standard|Mono|5.1|Adaptive\"?,\"fromItem\":itemId?,\"fromItems\":[itemId]?}",
+    "shortcut": "Cmd+N"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.newSequenceFromClip",
+    "journal": true,
+    "label": "Sequence From Clip",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newBin",
+    "journal": true,
+    "label": "Bin",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"name\":str,\"parent\":binId?}",
+    "shortcut": "Cmd+B"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.newBinFromSelection",
+    "journal": true,
+    "label": "Bin From Selection",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"items\":[id]?,\"name\":str?}",
+    "shortcut": "Shift+B"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newSearchBin",
+    "journal": true,
+    "label": "Search Bin",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"name\":str?,\"column\":str?,\"operator\":str?,\"text\":str?,\"rows\":[..]?,\"matchAll\":bool?,\"caseSensitive\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newOfflineFile",
+    "journal": true,
+    "label": "Offline File…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"name\":str?,\"fileName\":str?,\"tapeName\":str?,\"video\":bool=true,\"audio\":bool=true,\"width\":u32?,\"height\":u32?,\"fps\":f64?,\"sampleRate\":u32=48000,\"channels\":u32=2,\"timecode\":\"HH:MM:SS:FF\"?,\"seconds\":f64=10,\"description\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newAdjustmentLayer",
+    "journal": true,
+    "label": "Adjustment Layer…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"seconds\":f64=5}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newBarsAndTone",
+    "journal": true,
+    "label": "Bars and Tone…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"seconds\":f64=10}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newBlackVideo",
+    "journal": true,
+    "label": "Black Video…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"seconds\":f64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newColorMatte",
+    "journal": true,
+    "label": "Color Matte…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{\"color\":\"#rrggbb\",\"seconds\":f64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.matteColor",
+    "journal": true,
+    "label": "Color Matte Color…",
+    "menu": [],
+    "params": "{\"item\":id?,\"color\":\"#rrggbb\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newCountingLeader",
+    "journal": true,
+    "label": "Universal Counting Leader…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newTransparentVideo",
+    "journal": true,
+    "label": "Transparent Video…",
+    "menu": [
+      "File",
+      "New"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.importDemoFootage",
+    "journal": true,
+    "label": "Demo Footage",
+    "menu": [
+      "File",
+      "Import From"
+    ],
+    "params": "{\"scene\":\"OceanSunset|Aurora|CityNight|Dunes|Plasma|Forest\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportInterchange",
+    "journal": true,
+    "label": "Export Interchange",
+    "menu": [],
+    "params": "{\"format\":\"edl|xml|fcpxml|otio|aaf|omf\"=xml,\"path\":str,\"sequence\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportEdl",
+    "journal": true,
+    "label": "EDL…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportSelectionProject",
+    "journal": true,
+    "label": "Selection as FilmCraft Project…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str,\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportAle",
+    "journal": true,
+    "label": "Avid Log Exchange…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str,\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportOtio",
+    "journal": true,
+    "label": "OpenTimelineIO…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportFcp7Xml",
+    "journal": true,
+    "label": "Final Cut Pro XML…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportFcpxml",
+    "journal": true,
+    "label": "FCPXML…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportAaf",
+    "journal": true,
+    "label": "AAF…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str,\"sequence\":id?,\"mixdownVideo\":bool?,\"mixdownFormat\":\"mov|mxf\"?,\"breakoutToMono\":bool?,\"audio\":\"embedded|separate|linked\"?,\"audioFormat\":\"wav|aiff|mxf\"?,\"sampleRate\":int?,\"bitDepth\":\"16|24\"?,\"trimAudio\":bool?,\"handles\":frames?,\"renderAudioEffects\":bool?,\"smallSectors\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportOmf",
+    "journal": true,
+    "label": "OMF…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str,\"sequence\":id?,\"title\":str?,\"audio\":\"embedded|separate\"?,\"audioFormat\":\"wav|aiff\"?,\"sampleRate\":int?,\"bitDepth\":\"16|24\"?,\"trimAudio\":bool?,\"handles\":frames?,\"renderAudioEffects\":bool?,\"breakoutToMono\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.importAaf",
+    "journal": true,
+    "label": "Import AAF…",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.open",
+    "journal": true,
+    "label": "Open Project…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": "Cmd+O"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.close",
+    "journal": true,
+    "label": "Close",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"item\":id?}",
+    "shortcut": "Cmd+W"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.closeProject",
+    "journal": true,
+    "label": "Close Project",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"force\":bool?}",
+    "shortcut": "Cmd+Shift+W"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.closeAllProjects",
+    "journal": true,
+    "label": "Close All Projects",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"force\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.closeAllOtherProjects",
+    "journal": true,
+    "label": "Close All Other Projects",
+    "menu": [
+      "File"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.save",
+    "journal": true,
+    "label": "Save",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"path\":str?}",
+    "shortcut": "Cmd+S"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.saveAs",
+    "journal": true,
+    "label": "Save As…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": "Cmd+Shift+S"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.saveCopy",
+    "journal": true,
+    "label": "Save a Copy…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": "Cmd+Alt+S"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.saveAsTemplate",
+    "journal": true,
+    "label": "Save as Template…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"name\":str?,\"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.saveAll",
+    "journal": true,
+    "label": "Save All",
+    "menu": [
+      "File"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.revert",
+    "journal": true,
+    "label": "Revert",
+    "menu": [
+      "File"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.recover",
+    "journal": true,
+    "label": "Recover Unsaved Changes…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"id\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.discardRecovery",
+    "journal": true,
+    "label": "Discard Unsaved Changes",
+    "menu": [],
+    "params": "{\"id\":str?,\"all\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.recoveryList",
+    "journal": false,
+    "label": "List Recoverable Sessions",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.autoSaveNow",
+    "journal": true,
+    "label": "Auto Save Now",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.autoSaveStatus",
+    "journal": false,
+    "label": "Auto Save Status",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.listAutoSaves",
+    "journal": false,
+    "label": "Browse Auto-Saves",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "prefs.get",
+    "journal": false,
+    "label": "Get Preferences",
+    "menu": [],
+    "params": "{\"key\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "prefs.set",
+    "journal": true,
+    "label": "Set Preferences",
+    "menu": [],
+    "params": "{\"key\":str,\"value\":any}|{\"values\":{key:value}}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "prefs.reset",
+    "journal": true,
+    "label": "Reset Preferences",
+    "menu": [],
+    "params": "{\"category\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportMedia",
+    "journal": true,
+    "label": "Media…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str,\"preset\":str?,\"settings\":ExportSettings?,\"format\":\"h264|hevc|prores|dnxhr|apv|mjpeg|mxf-op1a|mxf-opatom|png|tiff|bmp|jpg|tga|dpx|exr|gif|wav|aiff|aac|flac\"?,\"audioCodec\":\"auto|aac|pcm|flac\"?,\"flacLevel\":0..8=5,\"width\":u32?,\"height\":u32?,\"fps\":f64?,\"bitrateKbps\":u32?,\"bitrateMode\":\"cbr|vbr1Pass|vbr2Pass|crf\"?,\"crf\":0..51=23,\"hardwareEncoding\":\"off|auto\"?,\"scale\":f32=1,\"audio\":bool=true,\"quality\":0..100,\"burnCaptions\":bool=false,\"alpha\":bool=false,\"exrCompression\":\"none|rle|zips|zip\"?,\"captionSidecar\":\"srt|vtt\"?,\"loudnessLufs\":f64?,\"proresProfile\":\"proxy|lt|standard|hq|4444|4444xq\"?,\"dnxProfile\":\"lb|sq|hq|hqx\"?,\"apvProfile\":\"422-10|422-12|444-10|444-12\"?,\"mxfVideoCodec\":\"dnxhr|proRes|h264\"?,\"sequence\":id?,\"range\":\"entire|inOut|workArea|custom\"?,\"startSeconds\":f64?,\"endSeconds\":f64?,\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "jobs.list",
+    "journal": false,
+    "label": "List Jobs",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "perf.stats",
+    "journal": false,
+    "label": "Performance Statistics",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "jobs.cancel",
+    "journal": true,
+    "label": "Cancel Job",
+    "menu": [],
+    "params": "{\"job\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.undo",
+    "journal": true,
+    "label": "Undo",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Z"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.redo",
+    "journal": true,
+    "label": "Redo",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+Z"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "history.deleteRedoable",
+    "journal": true,
+    "label": "Delete Redoable Actions",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "history.clear",
+    "journal": true,
+    "label": "Clear History",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.cut",
+    "journal": true,
+    "label": "Cut",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+X"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.copy",
+    "journal": true,
+    "label": "Copy",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+C"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.paste",
+    "journal": true,
+    "label": "Paste",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+V"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.pasteInsert",
+    "journal": true,
+    "label": "Paste Insert",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+V"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.pasteAttributes",
+    "journal": true,
+    "label": "Paste Attributes…",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"clips\":[id]?,\"motion\":bool=true,\"opacity\":bool=true,\"timeRemapping\":bool=true,\"volume\":bool=true,\"channelVolume\":bool=true,\"panner\":bool=true,\"effects\":bool|[effectId]=true,\"scaleTimes\":bool=true}",
+    "shortcut": "Cmd+Alt+V"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.removeAttributes",
+    "journal": true,
+    "label": "Remove Attributes…",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"clips\":[id]?,\"motion\":bool=true,\"opacity\":bool=true,\"timeRemapping\":bool=true,\"volume\":bool=true,\"channelVolume\":bool=true,\"panner\":bool=true,\"effects\":bool|[effectId]=true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.clear",
+    "journal": true,
+    "label": "Clear",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": "Backspace"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.rippleDelete",
+    "journal": true,
+    "label": "Ripple Delete",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": "Shift+Delete"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.rippleDeleteHead",
+    "journal": true,
+    "label": "Ripple Delete Head Frame",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"clips\":[id]?,\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.selectAll",
+    "journal": true,
+    "label": "Select All",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+A"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.selectAllMatching",
+    "journal": true,
+    "label": "Select All Matching",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "edit.deselectAll",
+    "journal": true,
+    "label": "Deselect All",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+A"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "edit.find",
+    "journal": true,
+    "label": "Find…",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"scope\":\"project|timeline\"?,\"column\":str?,\"operator\":\"contains|matches|beginsWith|endsWith|doesNotContain\"?,\"text\":str?,\"rows\":[{\"column\":str,\"operator\":str,\"text\":str}]?,\"matchAll\":bool=true,\"caseSensitive\":bool=false,\"in\":\"all|clips|markers\"?}",
+    "shortcut": "Cmd+F"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.findNext",
+    "journal": true,
+    "label": "Find Next",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.duplicate",
+    "journal": true,
+    "label": "Duplicate",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+/"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.selectLabelGroup",
+    "journal": true,
+    "label": "Select Label Group",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.violet",
+    "journal": true,
+    "label": "Violet",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.iris",
+    "journal": true,
+    "label": "Iris",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.caribbean",
+    "journal": true,
+    "label": "Caribbean",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.lavender",
+    "journal": true,
+    "label": "Lavender",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.cerulean",
+    "journal": true,
+    "label": "Cerulean",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.forest",
+    "journal": true,
+    "label": "Forest",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.rose",
+    "journal": true,
+    "label": "Rose",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.mango",
+    "journal": true,
+    "label": "Mango",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.purple",
+    "journal": true,
+    "label": "Purple",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.blue",
+    "journal": true,
+    "label": "Blue",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.teal",
+    "journal": true,
+    "label": "Teal",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.magenta",
+    "journal": true,
+    "label": "Magenta",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.tan",
+    "journal": true,
+    "label": "Tan",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.green",
+    "journal": true,
+    "label": "Green",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.brown",
+    "journal": true,
+    "label": "Brown",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.label.yellow",
+    "journal": true,
+    "label": "Yellow",
+    "menu": [
+      "Edit",
+      "Label"
+    ],
+    "params": "{\"items\":[id]?,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.removeUnused",
+    "journal": true,
+    "label": "Remove Unused",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.consolidateDuplicates",
+    "journal": true,
+    "label": "Consolidate Duplicates",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "edit.editOriginal",
+    "journal": true,
+    "label": "Edit Original",
+    "menu": [
+      "Edit"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": "Cmd+E"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "edit.label",
+    "journal": true,
+    "label": "Label",
+    "menu": [],
+    "params": "{\"label\":\"Violet|Iris|…\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "clip.rename",
+    "journal": true,
+    "label": "Rename…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"clip\":id?,\"item\":id?,\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.makeSubclip",
+    "journal": true,
+    "label": "Make Subclip…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"item\":id?,\"clip\":id?,\"name\":str?,\"start\":ticks?,\"end\":ticks?,\"startFrame\":i64?,\"endFrame\":i64?,\"restrictTrims\":bool=true}",
+    "shortcut": "Cmd+U"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.editSubclip",
+    "journal": true,
+    "label": "Edit Subclip…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"item\":id?,\"start\":ticks?,\"end\":ticks?,\"startFrame\":i64?,\"endFrame\":i64?,\"restrictTrims\":bool?,\"convertToMaster\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.editOffline",
+    "journal": true,
+    "label": "Edit Offline…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"item\":id?,\"mediaName\":str?,\"tapeName\":str?,\"description\":str?,\"scene\":str?,\"shot\":str?,\"logNote\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.sourceSettings",
+    "journal": false,
+    "label": "Source Settings…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.audioChannels",
+    "journal": true,
+    "label": "Audio Channels…",
+    "menu": [
+      "Clip",
+      "Modify"
+    ],
+    "params": "{\"items\":[id]?,\"format\":\"mono|stereo|5.1|adaptive\",\"clips\":[[channel]]?,\"channels\":[channel]?}",
+    "shortcut": "Shift+G"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.interpretFootage",
+    "journal": true,
+    "label": "Interpret Footage…",
+    "menu": [
+      "Clip",
+      "Modify"
+    ],
+    "params": "{\"items\":[id]?,\"colorSpace\":\"auto\"|\"<color space id>\"?,\"pixelAspect\":[num,den]|\"file\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.modifyTimecode",
+    "journal": true,
+    "label": "Timecode…",
+    "menu": [
+      "Clip",
+      "Modify"
+    ],
+    "params": "{\"item\":id?,\"timecode\":\"HH:MM:SS:FF\"?,\"frame\":i64?,\"tapeName\":str?,\"reset\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.frameHoldOptions",
+    "journal": true,
+    "label": "Frame Hold Options…",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{\"clips\":[id]?,\"enabled\":bool=true,\"holdOn\":\"sourceTimecode|sequenceTime|in|out|playhead\",\"time\":ticks?,\"timecode\":str?,\"holdFilters\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.frameHold",
+    "journal": true,
+    "label": "Add Frame Hold",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{\"clips\":[id]?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.insertFrameHoldSegment",
+    "journal": true,
+    "label": "Insert Frame Hold Segment",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{\"clip\":id?,\"time\":ticks?,\"seconds\":f64=2}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.fieldOptions",
+    "journal": true,
+    "label": "Field Options…",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{\"clips\":[id]?,\"reverseFieldDominance\":bool=false,\"processing\":\"none|alwaysDeinterlace|flickerRemoval\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.timeInterpolation.frameSampling",
+    "journal": true,
+    "label": "Frame Sampling",
+    "menu": [
+      "Clip",
+      "Video Options",
+      "Time Interpolation"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.timeInterpolation.frameBlending",
+    "journal": true,
+    "label": "Frame Blending",
+    "menu": [
+      "Clip",
+      "Video Options",
+      "Time Interpolation"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.timeInterpolation.opticalFlow",
+    "journal": true,
+    "label": "Optical Flow",
+    "menu": [
+      "Clip",
+      "Video Options",
+      "Time Interpolation"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.scaleToFrameSize",
+    "journal": true,
+    "label": "Scale to Frame Size",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.fitToFrame",
+    "journal": true,
+    "label": "Fit to frame",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.fillFrame",
+    "journal": true,
+    "label": "Fill frame",
+    "menu": [
+      "Clip",
+      "Video Options"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.audioGain",
+    "journal": true,
+    "label": "Audio Gain…",
+    "menu": [
+      "Clip",
+      "Audio Options"
+    ],
+    "params": "{\"clips\":[id]?,\"mode\":\"set|adjust|normalizeMax|normalizeAll\"?,\"db\":f64,\"relative\":bool?}",
+    "shortcut": "G"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.breakoutToMono",
+    "journal": true,
+    "label": "Breakout to Mono",
+    "menu": [
+      "Clip",
+      "Audio Options"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.extractAudio",
+    "journal": true,
+    "label": "Extract Audio",
+    "menu": [
+      "Clip",
+      "Audio Options"
+    ],
+    "params": "{\"items\":[id]?,\"dir\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.speedDuration",
+    "journal": true,
+    "label": "Speed/Duration…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"clips\":[id]?,\"speed\":percent=100,\"reverse\":bool,\"ripple\":bool,\"interpolation\":\"frameSampling|frameBlending|opticalFlow\"?,\"maintainPitch\":bool?}",
+    "shortcut": "Cmd+R"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.sceneEditDetection",
+    "journal": true,
+    "label": "Scene Edit Detection…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"clips\":[id]?,\"sensitivity\":0..100=50,\"minShotFrames\":n=6,\"applyCuts\":bool=true,\"createSubclips\":bool=false,\"generateMarkers\":bool=false,\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.enable",
+    "journal": true,
+    "label": "Enable",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": "Shift+E"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.link",
+    "journal": true,
+    "label": "Link",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": "Cmd+L"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.group",
+    "journal": true,
+    "label": "Group",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+G"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.ungroup",
+    "journal": true,
+    "label": "Ungroup",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+G"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "clip.audioPeak",
+    "journal": false,
+    "label": "Audio Clip Peak Amplitude",
+    "menu": [],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.nest",
+    "journal": true,
+    "label": "Nest…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.revealInProject",
+    "journal": true,
+    "label": "Reveal in Project",
+    "menu": [],
+    "params": "{\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.revealInProject",
+    "journal": true,
+    "label": "Reveal Sequence in Project",
+    "menu": [],
+    "params": "{\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.open",
+    "journal": true,
+    "label": "Open in Timeline",
+    "menu": [],
+    "params": "{\"item\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.close",
+    "journal": true,
+    "label": "Close Sequence",
+    "menu": [],
+    "params": "{\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.closeOthers",
+    "journal": true,
+    "label": "Close Other Timeline Panels",
+    "menu": [],
+    "params": "{\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.moveTab",
+    "journal": true,
+    "label": "Move Sequence Tab",
+    "menu": [],
+    "params": "{\"item\":id?,\"index\":int}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.settings",
+    "journal": true,
+    "label": "Sequence Settings…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"width\":u32?,\"height\":u32?,\"fps\":f64?,\"name\":str?,\"sampleRate\":u32?,\"mix\":\"Stereo|Mono|5.1|Adaptive\"?,\"dropFrame\":bool?,\"maxRenderQuality\":bool?,\"workingSpace\":\"rec709\"|\"rec2100-pq\"|\"rec2100-hlg\"?,\"wideGamut\":bool?,\"autoToneMap\":bool?,\"scaleMotion\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.renderEffectsInToOut",
+    "journal": true,
+    "label": "Render Effects In to Out",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"wait\":bool=false}",
+    "shortcut": "Enter"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.renderInToOut",
+    "journal": true,
+    "label": "Render In to Out",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.renderSelection",
+    "journal": true,
+    "label": "Render Selection",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.renderAudio",
+    "journal": true,
+    "label": "Render Audio",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.deleteRenderFiles",
+    "journal": true,
+    "label": "Delete Render Files",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.deleteRenderFilesInToOut",
+    "journal": true,
+    "label": "Delete Render Files In to Out",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.matchFrame",
+    "journal": true,
+    "label": "Match Frame",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": "F"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.reverseMatchFrame",
+    "journal": true,
+    "label": "Reverse Match Frame",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": "Shift+R"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.addEdit",
+    "journal": true,
+    "label": "Add Edit",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"time\":ticks?}",
+    "shortcut": "Cmd+K"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.addEditAllTracks",
+    "journal": true,
+    "label": "Add Edit to All Tracks",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"time\":ticks?}",
+    "shortcut": "Cmd+Shift+K"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.edit",
+    "journal": true,
+    "label": "Trim Edit",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": "Shift+T"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.applyVideoTransition",
+    "journal": true,
+    "label": "Apply Video Transition",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"clip\":id?,\"effect\":\"cross_dissolve|Cross Dissolve|…\"?,\"frames\":i64?,\"edge\":\"in\"|\"out\"?,\"params\":{param:value}?,\"reverse\":bool?}",
+    "shortcut": "Cmd+D"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.applyAudioTransition",
+    "journal": true,
+    "label": "Apply Audio Transition",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"clip\":id?,\"effect\":\"constant_power|Constant Power|…\"?,\"frames\":i64?,\"edge\":\"in\"|\"out\"?,\"params\":{param:value}?,\"reverse\":bool?}",
+    "shortcut": "Cmd+Shift+D"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.applyDefaultTransition",
+    "journal": true,
+    "label": "Apply Default Transitions to Selection",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.lift",
+    "journal": true,
+    "label": "Lift",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": ";"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.extract",
+    "journal": true,
+    "label": "Extract",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{}",
+    "shortcut": "'"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.closeGap",
+    "journal": true,
+    "label": "Close Gap",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"track\":\"V1\"|id?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.goToNextGap",
+    "journal": true,
+    "label": "Next in Sequence",
+    "menu": [
+      "Sequence",
+      "Go to Gap"
+    ],
+    "params": "{}",
+    "shortcut": "Shift+;"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.goToPrevGap",
+    "journal": true,
+    "label": "Previous in Sequence",
+    "menu": [
+      "Sequence",
+      "Go to Gap"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+;"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.goToNextGapInTrack",
+    "journal": true,
+    "label": "Next in Track",
+    "menu": [
+      "Sequence",
+      "Go to Gap"
+    ],
+    "params": "{\"track\":\"V1\"|id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.goToPrevGapInTrack",
+    "journal": true,
+    "label": "Previous in Track",
+    "menu": [
+      "Sequence",
+      "Go to Gap"
+    ],
+    "params": "{\"track\":\"V1\"|id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.snap",
+    "journal": true,
+    "label": "Snap in Timeline",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"on\":bool?}",
+    "shortcut": "S"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.linkedSelection",
+    "journal": true,
+    "label": "Linked Selection",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.selectionFollowsPlayhead",
+    "journal": true,
+    "label": "Selection Follows Playhead",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.showThroughEdits",
+    "journal": true,
+    "label": "Show Through Edits",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.normalizeMixTrack",
+    "journal": true,
+    "label": "Normalize Mix Track…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"db\":f64=0}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.makeSubsequence",
+    "journal": true,
+    "label": "Make Subsequence",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"name\":str?}",
+    "shortcut": "Shift+U"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.transcribe",
+    "journal": true,
+    "label": "Transcribe Sequence…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"track\":\"mix\"|\"A1\"|id?,\"language\":\"en|auto\"?,\"diarize\":bool?,\"maxSpeakers\":n?,\"model\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.simplify",
+    "journal": true,
+    "label": "Simplify Sequence…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"name\":str?,\"removeDisabled\":bool=true,\"removeEmptyTracks\":bool=true,\"closeGaps\":bool=false,\"moveClipsDown\":bool=false,\"removeVideoEffects\":bool=false,\"removeAudioEffects\":bool=false,\"removeText\":bool=false,\"keep\":\"both|video|audio\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.addTracks",
+    "journal": true,
+    "label": "Add Tracks…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"video\":n=1,\"audio\":n=0,\"submix\":n=0,\"videoAfter\":\"first\"|\"V2\"|n?,\"audioAfter\":\"first\"|\"A2\"|n?,\"submixAfter\":\"first\"|\"S1\"|n?,\"audioType\":\"standard|5.1|adaptive|mono\"?,\"submixType\":\"stereo|5.1|adaptive|mono\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.deleteTracks",
+    "journal": true,
+    "label": "Delete Tracks…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"video\":\"empty\"|\"V2\"|id?,\"audio\":\"empty\"|\"A2\"|id?,\"captions\":\"empty\"|\"C2\"|id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.colorSettings",
+    "journal": true,
+    "label": "Color Management…",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"workingSpace\":\"rec709\"|\"rec2100-pq\"|\"rec2100-hlg\"?,\"wideGamut\":bool?,\"autoToneMap\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.addSubmix",
+    "journal": true,
+    "label": "Add Audio Submix Track",
+    "menu": [
+      "Sequence"
+    ],
+    "params": "{\"name\":str?,\"channels\":\"Mono|Stereo|5.1\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.setTransition",
+    "journal": true,
+    "label": "Edit Transition Settings",
+    "menu": [],
+    "params": "{\"transition\":id,\"params\":{param:value}?,\"reverse\":bool?,\"reset\":bool?,\"duration\":ticks?|\"frames\":n?,\"align\":\"center\"|\"start\"|\"end\"?|\"start\":ticks?,\"merge\":bool?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.removeTransition",
+    "journal": true,
+    "label": "Clear Transition",
+    "menu": [],
+    "params": "{\"transitions\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.showDuplicateFrameMarkers",
+    "journal": true,
+    "label": "Show Duplicate Frame Markers",
+    "menu": [],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.duplicateFrames",
+    "journal": false,
+    "label": "List Duplicate Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.joinThroughEdits",
+    "journal": true,
+    "label": "Join Through Edits",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"cut\":[id,id]?,\"all\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.throughEdits",
+    "journal": false,
+    "label": "List Through Edits",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.nestSequences",
+    "journal": true,
+    "label": "Insert and overwrite sequences as nests or individual clips",
+    "menu": [],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.deleteTrack",
+    "journal": true,
+    "label": "Delete Track",
+    "menu": [],
+    "params": "{\"track\":\"V3\"|id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.renderBar",
+    "journal": false,
+    "label": "Render Bar",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.workAreaBar",
+    "journal": true,
+    "label": "Work Area Bar",
+    "menu": [],
+    "params": "{\"show\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.setWorkAreaIn",
+    "journal": true,
+    "label": "Set Work Area Bar In Point",
+    "menu": [],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.setWorkAreaOut",
+    "journal": true,
+    "label": "Set Work Area Bar Out Point",
+    "menu": [],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.setWorkArea",
+    "journal": true,
+    "label": "Set Work Area",
+    "menu": [],
+    "params": "{\"start\":ticks,\"end\":ticks}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.markIn",
+    "journal": true,
+    "label": "Mark In",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?,\"target\":\"program|source\"}",
+    "shortcut": "I"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.markOut",
+    "journal": true,
+    "label": "Mark Out",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?,\"target\":\"program|source\"}",
+    "shortcut": "O"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.markClip",
+    "journal": true,
+    "label": "Mark Clip",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{}",
+    "shortcut": "X"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.markSelection",
+    "journal": true,
+    "label": "Mark Selection",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{}",
+    "shortcut": "/"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.markSplitVideoIn",
+    "journal": true,
+    "label": "Video In",
+    "menu": [
+      "Markers",
+      "Mark Split"
+    ],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?,\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.markSplitVideoOut",
+    "journal": true,
+    "label": "Video Out",
+    "menu": [
+      "Markers",
+      "Mark Split"
+    ],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?,\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.markSplitAudioIn",
+    "journal": true,
+    "label": "Audio In",
+    "menu": [
+      "Markers",
+      "Mark Split"
+    ],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?,\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.markSplitAudioOut",
+    "journal": true,
+    "label": "Audio Out",
+    "menu": [
+      "Markers",
+      "Mark Split"
+    ],
+    "params": "{\"time\":ticks?,\"frame\":i64?,\"seconds\":f64?,\"timecode\":str?,\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.goToIn",
+    "journal": true,
+    "label": "Go to In",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Shift+I"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.goToOut",
+    "journal": true,
+    "label": "Go to Out",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Shift+O"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.goToSplitVideoIn",
+    "journal": true,
+    "label": "Video In",
+    "menu": [
+      "Markers",
+      "Go to Split"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.goToSplitVideoOut",
+    "journal": true,
+    "label": "Video Out",
+    "menu": [
+      "Markers",
+      "Go to Split"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.goToSplitAudioIn",
+    "journal": true,
+    "label": "Audio In",
+    "menu": [
+      "Markers",
+      "Go to Split"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.goToSplitAudioOut",
+    "journal": true,
+    "label": "Audio Out",
+    "menu": [
+      "Markers",
+      "Go to Split"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.clearIn",
+    "journal": true,
+    "label": "Clear In",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Cmd+Shift+I"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.clearOut",
+    "journal": true,
+    "label": "Clear Out",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Cmd+Shift+O"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.clearInOut",
+    "journal": true,
+    "label": "Clear In and Out",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Cmd+Shift+X"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.add",
+    "journal": true,
+    "label": "Add Marker",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\",\"time\":ticks?,\"name\":str?,\"comment\":str?,\"color\":label?,\"durationFrames\":i64?}",
+    "shortcut": "M"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.addRange",
+    "journal": true,
+    "label": "Add Range Marker",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"time\":ticks?,\"durationFrames\":i64=1s,\"duration\":ticks?,\"name\":str?,\"comment\":str?,\"color\":label?}",
+    "shortcut": "Ctrl+Shift+M"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.addRangeInOut",
+    "journal": true,
+    "label": "Add Range Marker to In and Out",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"name\":str?,\"comment\":str?,\"color\":label?}",
+    "shortcut": "Ctrl+M"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.goNext",
+    "journal": true,
+    "label": "Go to Next Marker",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Shift+M"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.goPrev",
+    "journal": true,
+    "label": "Go to Previous Marker",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Cmd+Shift+M"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.clearCurrent",
+    "journal": true,
+    "label": "Clear Selected Marker",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Cmd+Alt+M"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.exportCsv",
+    "journal": true,
+    "label": "Export Markers as CSV…",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"path\":str} (all markers in the active sequence)",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.clearAll",
+    "journal": true,
+    "label": "Clear Markers",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"target\":\"program|source\"}",
+    "shortcut": "Cmd+Alt+Shift+M"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.showAllMarkerColors",
+    "journal": true,
+    "label": "Show All Marker Colors",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.filterColors",
+    "journal": true,
+    "label": "Marker Colour Filter",
+    "menu": [],
+    "params": "{\"hidden\":[label]}|{\"color\":label,\"visible\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.edit",
+    "journal": true,
+    "label": "Edit Marker…",
+    "menu": [],
+    "params": "{\"target\":\"program|source\",\"marker\":id,\"name\":str?,\"comment\":str?,\"color\":label?,\"durationFrames\":i64?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.addChapter",
+    "journal": true,
+    "label": "Add Chapter Marker…",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"time\":ticks?,\"name\":str?,\"comment\":str?,\"color\":label?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "markers.addFlashCue",
+    "journal": true,
+    "label": "Add Flash Cue Marker…",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"time\":ticks?,\"name\":str?,\"comment\":str?,\"color\":label?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.rippleSequenceMarkers",
+    "journal": true,
+    "label": "Ripple Sequence Markers",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "markers.copyPasteIncludesSequenceMarkers",
+    "journal": true,
+    "label": "Copy Paste Includes Sequence Markers",
+    "menu": [
+      "Markers"
+    ],
+    "params": "{\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.set",
+    "journal": true,
+    "label": "Set Playhead",
+    "menu": [],
+    "params": "{\"time\":ticks|\"frame\":i64|\"seconds\":f64|\"timecode\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.step",
+    "journal": true,
+    "label": "Step Frames",
+    "menu": [],
+    "params": "{\"frames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.stepForward",
+    "journal": true,
+    "label": "Step Forward One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Right"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.stepBack",
+    "journal": true,
+    "label": "Step Back One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Left"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.stepForward5",
+    "journal": true,
+    "label": "Step Forward Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+Right"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.stepBack5",
+    "journal": true,
+    "label": "Step Back Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+Left"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.nextEdit",
+    "journal": true,
+    "label": "Go to Next Edit Point",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Down"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.prevEdit",
+    "journal": true,
+    "label": "Go to Previous Edit Point",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Up"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.start",
+    "journal": true,
+    "label": "Go to Sequence Start",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Home"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.end",
+    "journal": true,
+    "label": "Go to Sequence End",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "End"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "source.open",
+    "journal": true,
+    "label": "Open in Source Monitor",
+    "menu": [],
+    "params": "{\"item\":id?,\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "source.close",
+    "journal": true,
+    "label": "Close",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "source.closeAll",
+    "journal": true,
+    "label": "Close All",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "source.setPlayhead",
+    "journal": true,
+    "label": "Set Source Playhead",
+    "menu": [],
+    "params": "{\"time\":ticks|\"frame\":i64|\"seconds\":f64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "source.inspect",
+    "journal": false,
+    "label": "Inspect Source Monitor",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "source.insert",
+    "journal": true,
+    "label": "Insert",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{}",
+    "shortcut": ","
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "source.overwrite",
+    "journal": true,
+    "label": "Overwrite",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{}",
+    "shortcut": "."
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.replaceFromSource",
+    "journal": true,
+    "label": "From Source Monitor",
+    "menu": [
+      "Clip",
+      "Replace With Clip"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.replaceFromSourceMatchFrame",
+    "journal": true,
+    "label": "From Source Monitor, Match Frame",
+    "menu": [
+      "Clip",
+      "Replace With Clip"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.replaceFromBin",
+    "journal": true,
+    "label": "From Bin",
+    "menu": [
+      "Clip",
+      "Replace With Clip"
+    ],
+    "params": "{\"clips\":[id]?,\"item\":id?,\"keepSourceIn\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.restoreCaptionsFromSource",
+    "journal": true,
+    "label": "Restore Captions from Source Clip",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.updateMetadata",
+    "journal": true,
+    "label": "Update Metadata…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.generateAudioWaveform",
+    "journal": false,
+    "label": "Generate Audio Waveform",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.automateToSequence",
+    "journal": true,
+    "label": "Automate to Sequence…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"items\":[id]?,\"ordering\":\"sort|selection\",\"placement\":\"sequentially|unnumberedMarkers\",\"method\":\"insert|overwrite\",\"overlapFrames\":n=30,\"stillFrames\":n?,\"videoTransition\":bool=true,\"audioTransition\":bool=true,\"ignoreAudio\":bool=false,\"ignoreVideo\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.place",
+    "journal": true,
+    "label": "Place Clip",
+    "menu": [],
+    "params": "{\"item\":id|\"items\":[id] (back to back, one undo step),\"track\":\"V1\"|id|\"A1\" (sound only)|\"new\" (a video track after the last)?,\"audioTrack\":\"A1\"|id|\"new\"?,\"time\":ticks|\"frame\":i64|\"seconds\":f64,\"insert\":bool,\"sourceIn\":ticks?,\"duration\":ticks?,\"video\":bool=true,\"audio\":bool=true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.select",
+    "journal": true,
+    "label": "Select Clips",
+    "menu": [],
+    "params": "{\"clips\":[id],\"transitions\":[id]?,\"add\":bool,\"toggle\":bool,\"linked\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.selectGap",
+    "journal": true,
+    "label": "Select Gap",
+    "menu": [],
+    "params": "{\"track\":\"V1\"|id,\"time\":ticks|\"frame\":n|\"seconds\":f}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.move",
+    "journal": true,
+    "label": "Move Clips",
+    "menu": [],
+    "params": "{\"moves\":[{\"clip\":id,\"track\":id|\"V2\"|\"new\" (after the last of its kind),\"time\":ticks}],\"insert\":bool,\"linked\":bool?,\"copy\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.trim",
+    "journal": true,
+    "label": "Trim Edit",
+    "menu": [],
+    "params": "{\"clip\":id,\"edge\":\"in|out\",\"mode\":\"regular|ripple\",\"delta\":ticks|\"deltaFrames\":i64,\"linked\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.selectEditPoint",
+    "journal": true,
+    "label": "Select Edit Point",
+    "menu": [],
+    "params": "{\"clip\":id,\"edge\":\"in|out\",\"kind\":\"trim|ripple|roll\",\"add\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.selectNearest",
+    "journal": true,
+    "label": "Select Nearest Edit Point",
+    "menu": [],
+    "params": "{\"kind\":\"rippleIn|rippleOut|roll|trimIn|trimOut\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.clear",
+    "journal": true,
+    "label": "Clear Edit Point Selection",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.toggleType",
+    "journal": true,
+    "label": "Toggle Trim Type",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Ctrl+T"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.backward",
+    "journal": true,
+    "label": "Trim Backward",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Left"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.forward",
+    "journal": true,
+    "label": "Trim Forward",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Right"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.backwardMany",
+    "journal": true,
+    "label": "Trim Backward Many",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Shift+Left"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.forwardMany",
+    "journal": true,
+    "label": "Trim Forward Many",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Shift+Right"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.shuttle",
+    "journal": true,
+    "label": "Dynamic Trim (Shuttle)",
+    "menu": [],
+    "params": "{\"direction\":\"forward|reverse\",\"slow\":bool?,\"clock\":seconds}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.shuttleStop",
+    "journal": true,
+    "label": "Dynamic Trim Stop",
+    "menu": [],
+    "params": "{\"clock\":seconds?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.cancelDynamic",
+    "journal": true,
+    "label": "Cancel Dynamic Trim",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.playAround",
+    "journal": true,
+    "label": "Play Around Edit",
+    "menu": [],
+    "params": "{\"clock\":seconds,\"loop\":bool=true,\"toggle\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.tick",
+    "journal": false,
+    "label": "Advance Trim Playback",
+    "menu": [],
+    "params": "{\"clock\":seconds}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "trim.monitor",
+    "journal": false,
+    "label": "Trim Monitor State",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.nudge",
+    "journal": true,
+    "label": "Trim by Frames",
+    "menu": [],
+    "params": "{\"frames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.extendToPlayhead",
+    "journal": true,
+    "label": "Extend Selected Edit to Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "E"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.ripplePrevious",
+    "journal": true,
+    "label": "Ripple Trim Previous Edit to Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Q"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.rippleNext",
+    "journal": true,
+    "label": "Ripple Trim Next Edit to Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "W"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.previous",
+    "journal": true,
+    "label": "Trim Previous Edit to Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Q"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.next",
+    "journal": true,
+    "label": "Trim Next Edit to Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+W"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.roll",
+    "journal": true,
+    "label": "Rolling Edit",
+    "menu": [],
+    "params": "{\"left\":id,\"right\":id,\"delta\":ticks|\"deltaFrames\":i64,\"followLinks\"?:bool}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slip",
+    "journal": true,
+    "label": "Slip",
+    "menu": [],
+    "params": "{\"clip\":id,\"delta\":ticks|\"deltaFrames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slide",
+    "journal": true,
+    "label": "Slide",
+    "menu": [],
+    "params": "{\"clip\":id,\"delta\":ticks|\"deltaFrames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.rateStretch",
+    "journal": true,
+    "label": "Rate Stretch",
+    "menu": [],
+    "params": "{\"clip\":id,\"edge\":\"in|out\",\"delta\":ticks,\"linked\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.razor",
+    "journal": true,
+    "label": "Razor",
+    "menu": [],
+    "params": "{\"time\":ticks,\"track\":\"V1\"|id?,\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.setTrack",
+    "journal": true,
+    "label": "Track Settings",
+    "menu": [],
+    "params": "{\"track\":\"V1\"|id,\"locked\":bool?,\"syncLock\":bool?,\"enabled\":bool?,\"muted\":bool?,\"solo\":bool?,\"name\":str?,\"volumeDb\":f64?,\"pan\":f64?,\"label\":\"Violet|Iris|…\"|\"\"|null?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.setTargeting",
+    "journal": true,
+    "label": "Track Targeting",
+    "menu": [],
+    "params": "{\"track\":\"V1\"|id,\"targeted\":bool?,\"sourcePatch\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.apply",
+    "journal": true,
+    "label": "Apply Effect",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"effect\":\"gaussian_blur|Gaussian Blur|…\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.remove",
+    "journal": true,
+    "label": "Remove Effect",
+    "menu": [],
+    "params": "{\"clip\":id,\"index\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.select",
+    "journal": false,
+    "label": "Select Effect",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":index|id}|{\"none\":true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.setParam",
+    "journal": true,
+    "label": "Set Effect Parameter",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":\"motion\"|index,\"param\":str,\"mask\":n?,\"value\":num|[x,y]|\"#rrggbb\"|bool|path|\"option name\" (a choice takes its index or its name),\"time\":ticks? (where the keyframe goes when the parameter is animated, kept there even outside the clip; default: the playhead, pinned to the clip; a parameter that is not animated gets a new static value whatever the time),\"keyframe\":bool? (true: write a keyframe at `time` and animate the parameter),\"merge\":bool|key?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.toggleAnimation",
+    "journal": true,
+    "label": "Toggle Animation",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str,\"mask\":n?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.toggleEnabled",
+    "journal": true,
+    "label": "Toggle Effect",
+    "menu": [],
+    "params": "{\"clip\":id,\"index\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.reset",
+    "journal": true,
+    "label": "Reset Effect",
+    "menu": [],
+    "params": "{\"clip\":id,\"index\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.resetParam",
+    "journal": true,
+    "label": "Reset Parameter",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.addKeyframe",
+    "journal": true,
+    "label": "Add/Remove Keyframe",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str,\"mask\":n?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.deleteKeyframe",
+    "journal": true,
+    "label": "Delete Keyframe",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str,\"mediaTime\":ticks}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.moveKeyframe",
+    "journal": true,
+    "label": "Move Keyframe",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str,\"mediaTime\":ticks,\"to\":ticks,\"value\":any?,\"merge\":bool?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.moveKeyframes",
+    "journal": true,
+    "label": "Move Keyframes",
+    "menu": [],
+    "params": "{\"keyframes\":[{\"clip\":id,\"effect\":index,\"param\":str,\"mask\":n?,\"time\":mediaTicks}],\"delta\":timelineTicks}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.setInterpolation",
+    "journal": true,
+    "label": "Keyframe Interpolation",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str,\"mediaTime\":ticks,\"interpolation\":\"linear|bezier|autoBezier|continuousBezier|hold|easeIn|easeOut\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "effects.setKeyframe",
+    "journal": true,
+    "label": "Edit Keyframe",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":str|index,\"param\":str,\"mediaTime\":ticks,\"value\":any?,\"inInfluence\":0..1?,\"outInfluence\":0..1?,\"merge\":bool?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.select",
+    "journal": true,
+    "label": "Select Project Items",
+    "menu": [],
+    "params": "{\"items\":[id]}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "project.delete",
+    "journal": true,
+    "label": "Clear",
+    "menu": [],
+    "params": "{\"items\":[id]?}",
+    "shortcut": "Delete"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.moveToBin",
+    "journal": true,
+    "label": "Move to Bin",
+    "menu": [],
+    "params": "{\"items\":[id|binId]?,\"bin\":binId|null}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.setMarks",
+    "journal": true,
+    "label": "Set Source In/Out",
+    "menu": [],
+    "params": "{\"item\":id,\"in\":ticks?|null,\"out\":ticks?|null}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "command.list",
+    "journal": false,
+    "label": "List Commands",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.inspect",
+    "journal": false,
+    "label": "Inspect Project",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "sequence.inspect",
+    "journal": false,
+    "label": "Inspect Sequence",
+    "menu": [],
+    "params": "{\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "state.inspect",
+    "journal": false,
+    "label": "Inspect Editor State",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "effects.list",
+    "journal": false,
+    "label": "List Effects",
+    "menu": [],
+    "params": "{\"kind\":\"Video\"|\"Audio\"|\"VideoTransition\"|\"AudioTransition\"?,\"folder\":\"Video Transitions/Wipe\"?,\"detail\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "history.list",
+    "journal": false,
+    "label": "List History",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.newTrack",
+    "journal": true,
+    "label": "Add New Caption Track…",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{\"format\":\"Subtitle|CEA-608|CEA-708|Teletext\",\"name\":str?,\"language\":str?}",
+    "shortcut": "Cmd+Alt+A"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.deleteTrack",
+    "journal": true,
+    "label": "Delete Caption Track",
+    "menu": [],
+    "params": "{\"track\":id|\"C1\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.setTrack",
+    "journal": true,
+    "label": "Caption Track Settings",
+    "menu": [],
+    "params": "{\"track\":id|\"C1\",\"name\":str?,\"format\":str?,\"language\":str?,\"enabled\":bool?,\"locked\":bool?,\"syncLock\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.setStyle",
+    "journal": true,
+    "label": "Caption Track Style",
+    "menu": [],
+    "params": "{\"track\":id|\"C1\",\"font\":str?,\"size\":f32?,\"color\":\"#rrggbb[aa]\"?,\"background\":bool?,\"backgroundColor\":\"#rrggbbaa\"?,\"align\":\"left|center|right\"?,\"anchor\":\"top|middle|bottom\"?,\"margin\":0..0.45 (fraction of frame height)?,\"lineSpacing\":f32?,\"outline\":f32?,\"outlineColor\":str?,\"reset\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.add",
+    "journal": true,
+    "label": "Add Caption at Playhead",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{\"track\":id|\"C1\"?,\"text\":str?,\"time\":ticks?,\"seconds\":f64?,\"durationSeconds\":f64=3}",
+    "shortcut": "Cmd+Alt+C"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.split",
+    "journal": true,
+    "label": "Split Caption",
+    "menu": [],
+    "params": "{\"caption\":id?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.merge",
+    "journal": true,
+    "label": "Merge Captions",
+    "menu": [],
+    "params": "{\"captions\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.setText",
+    "journal": true,
+    "label": "Edit Caption Text",
+    "menu": [],
+    "params": "{\"caption\":id?,\"text\":str?,\"speaker\":str|null?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.setTimes",
+    "journal": true,
+    "label": "Set Caption In/Out",
+    "menu": [],
+    "params": "{\"caption\":id?,\"startTime|startFrame|startSeconds|startTimecode\":…,\"endTime|endFrame|endSeconds|endTimecode\":…}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.trim",
+    "journal": true,
+    "label": "Trim Caption",
+    "menu": [],
+    "params": "{\"caption\":id,\"edge\":\"in|out\",\"delta\":ticks|\"deltaFrames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.move",
+    "journal": true,
+    "label": "Move Captions",
+    "menu": [],
+    "params": "{\"captions\":[id]?,\"delta\":ticks|\"deltaFrames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.duplicate",
+    "journal": true,
+    "label": "Duplicate Captions",
+    "menu": [],
+    "params": "{\"captions\":[id]?,\"delta\":ticks|\"deltaFrames\":i64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.delete",
+    "journal": true,
+    "label": "Delete Captions",
+    "menu": [],
+    "params": "{\"captions\":[id]?,\"ripple\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.select",
+    "journal": true,
+    "label": "Select Captions",
+    "menu": [],
+    "params": "{\"captions\":[id],\"add\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.goTo",
+    "journal": true,
+    "label": "Go to Caption",
+    "menu": [],
+    "params": "{\"caption\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.next",
+    "journal": true,
+    "label": "Go to Next Caption Segment",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+Down"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.previous",
+    "journal": true,
+    "label": "Go to Previous Caption Segment",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+Up"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.showAll",
+    "journal": true,
+    "label": "Show All Caption Tracks",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.showActiveOnly",
+    "journal": true,
+    "label": "Show Active Caption Tracks Only",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{\"track\":id|\"C1\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.hideAll",
+    "journal": true,
+    "label": "Hide All Caption Tracks",
+    "menu": [
+      "Sequence",
+      "Captions"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "captions.import",
+    "journal": true,
+    "label": "Import Captions…",
+    "menu": [],
+    "params": "{\"path\":str,\"name\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "captions.export",
+    "journal": true,
+    "label": "Captions…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "{\"path\":str,\"format\":\"srt|vtt|scc|mcc|stl|ttml|dfxp\"? (default: from the extension),\"track\":id|\"C1\"?,\"dropFrame\":bool=true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "captions.list",
+    "journal": false,
+    "label": "List Captions",
+    "menu": [],
+    "params": "{\"track\":id|\"C1\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "prefs.schema",
+    "journal": false,
+    "label": "Settings Schema",
+    "menu": [],
+    "params": "{\"category\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaCache.info",
+    "journal": false,
+    "label": "Media Cache Info",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaCache.clean",
+    "journal": true,
+    "label": "Delete Media Cache Files",
+    "menu": [],
+    "params": "{\"all\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "labels.presets",
+    "journal": false,
+    "label": "Label Color Presets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "labels.importPreset",
+    "journal": true,
+    "label": "Import Label Color Preset",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "labels.exportPreset",
+    "journal": true,
+    "label": "Export Label Color Preset",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "labels.deletePreset",
+    "journal": true,
+    "label": "Delete Label Color Preset",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mixer.inspect",
+    "journal": false,
+    "label": "Inspect Audio Track Mixer",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.setStrip",
+    "journal": true,
+    "label": "Track Mixer Settings",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"name\":str?,\"volumeDb\":f64?,\"pan\":f64?,\"muted\":bool?,\"solo\":bool?,\"recordArm\":bool?,\"soloSafe\":bool?,\"mode\":\"Off|Read|Latch|Touch|Write\"?,\"output\":\"Mix\"|\"S1\"?,\"inputMap\":\"Stereo|Left|Right|Swap|Mono\"?,\"channels\":\"Mono|Stereo|5.1\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.setValue",
+    "journal": true,
+    "label": "Set Mixer Control",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":\"volume|pan|mute|send.<i>.level|fx.<slot>.<param>\",\"value\":f64,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.touch",
+    "journal": false,
+    "label": "Touch Mixer Control",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":\"volume|pan|mute|send.<i>.level|fx.<slot>.<param>\",\"value\":f64,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.release",
+    "journal": true,
+    "label": "Release Mixer Control",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":str?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.recordStart",
+    "journal": false,
+    "label": "Start Automation Pass",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.recordStop",
+    "journal": true,
+    "label": "Write Automation",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clipMixer.set",
+    "journal": true,
+    "label": "Audio Clip Mixer Adjust",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":\"volume\"|\"panner\",\"param\":\"level\"|\"balance\",\"value\":f64,\"keyframe\":bool?,\"time\":ticks?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clipMixer.setMode",
+    "journal": false,
+    "label": "Audio Clip Mixer Automation Mode",
+    "menu": [],
+    "params": "{\"track\":\"A1\"|id,\"mode\":\"Off|Read|Latch|Touch|Write\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clipMixer.touch",
+    "journal": false,
+    "label": "Touch Clip Mixer Control",
+    "menu": [],
+    "params": "{\"track\":\"A1\"|id,\"lane\":\"volume|pan\",\"value\":f64,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clipMixer.release",
+    "journal": true,
+    "label": "Release Clip Mixer Control",
+    "menu": [],
+    "params": "{\"track\":\"A1\"|id,\"lane\":\"volume|pan\",\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "effects.setDefaultTransition",
+    "journal": true,
+    "label": "Set Selected as Default Transition",
+    "menu": [],
+    "params": "{\"effect\":\"constant_power|constant_gain|exponential_fade|<video transition>\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.deleteSubmix",
+    "journal": true,
+    "label": "Delete Submix Track",
+    "menu": [],
+    "params": "{\"strip\":\"S1\"|id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.addInsert",
+    "journal": true,
+    "label": "Add Track Effect",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"effect\":str,\"slot\":n?,\"postFader\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.removeInsert",
+    "journal": true,
+    "label": "Remove Track Effect",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"slot\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.setInsert",
+    "journal": true,
+    "label": "Track Effect Settings",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"slot\":n,\"enabled\":bool?,\"postFader\":bool?,\"params\":{id:value}?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.addSend",
+    "journal": true,
+    "label": "Add Send",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|id,\"target\":\"S1\"|id,\"levelDb\":f64?,\"preFader\":bool?,\"pan\":f64?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.setSend",
+    "journal": true,
+    "label": "Send Settings",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|id,\"send\":n,\"levelDb\":f64?,\"pan\":f64?,\"preFader\":bool?,\"muted\":bool?,\"target\":\"S1\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.removeSend",
+    "journal": true,
+    "label": "Remove Send",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|id,\"send\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.setKeyframe",
+    "journal": true,
+    "label": "Add Track Keyframe",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":str?,\"time\":ticks?,\"value\":f64}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.deleteKeyframe",
+    "journal": true,
+    "label": "Delete Track Keyframe",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":str?,\"time\":ticks}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.moveKeyframe",
+    "journal": true,
+    "label": "Move Track Keyframe",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":str?,\"time\":ticks,\"newTime\":ticks?,\"value\":f64?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.clearLane",
+    "journal": true,
+    "label": "Clear Track Keyframes",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "mixer.writeAutomation",
+    "journal": true,
+    "label": "Write Automation Points",
+    "menu": [],
+    "params": "{\"strip\":\"A1\"|\"S1\"|\"Mix\"|id,\"lane\":str?,\"points\":[[ticks,value]],\"tolerance\":f64?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.synchronize",
+    "journal": true,
+    "label": "Synchronize…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"method\":\"in|out|timecode|marker|audio\",\"clips\":[id]?,\"reference\":clip?,\"track\":\"V1\"|\"A1\"?,\"ignoreHours\":bool?,\"marker\":str?,\"offset\":frames?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.mergeClips",
+    "journal": true,
+    "label": "Merge Clips…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"items\":[id]?,\"method\":\"in|out|timecode|marker|audio\",\"name\":str?,\"removeVideoAudio\":bool?,\"ignoreHours\":bool?,\"marker\":str?,\"offset\":frames?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.createMulticam",
+    "journal": true,
+    "label": "Create Multi-Camera Source Sequence…",
+    "menu": [
+      "Clip"
+    ],
+    "params": "{\"items\":[id]?,\"name\":str?,\"method\":\"in|out|timecode|marker|audio\",\"ignoreHours\":bool?,\"marker\":str?,\"offset\":frames?,\"audio\":\"camera1|all|switch\",\"cameraNames\":\"clip|track|metadata\",\"processedBin\":bool?,\"reference\":item?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.multicamEnable",
+    "journal": true,
+    "label": "Enable",
+    "menu": [
+      "Clip",
+      "Multi-Camera"
+    ],
+    "params": "{\"clips\":[id]?,\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.multicamFlatten",
+    "journal": true,
+    "label": "Flatten",
+    "menu": [
+      "Clip",
+      "Multi-Camera"
+    ],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.switchAngle",
+    "journal": true,
+    "label": "Switch Multi-Camera Angle",
+    "menu": [],
+    "params": "{\"camera\":1..16 (shown order)|\"angle\":0-based,\"clips\":[id]?,\"time\":ticks?,\"videoOnly\":bool?,\"audioOnly\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.recordStart",
+    "journal": false,
+    "label": "Start Multi-Camera Recording",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cut",
+    "journal": true,
+    "label": "Cut to Camera",
+    "menu": [],
+    "params": "{\"camera\":1..16|\"angle\":0-based,\"time\":ticks?,\"videoOnly\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.recordStop",
+    "journal": true,
+    "label": "Stop Multi-Camera Recording",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.audioFollowsVideo",
+    "journal": true,
+    "label": "Multi-Camera Audio Follows Video",
+    "menu": [],
+    "params": "{\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.editCameras",
+    "journal": true,
+    "label": "Edit Cameras…",
+    "menu": [],
+    "params": "{\"sequence\":id?,\"cameras\":[{\"angle\":0-based,\"name\":str?,\"enabled\":bool?}]?,\"audio\":\"camera1|all|switch\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera",
+    "journal": true,
+    "label": "Cut to Camera",
+    "menu": [],
+    "params": "{\"camera\":1..16|\"angle\":0-based,\"time\":ticks?,\"videoOnly\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.gridLayout",
+    "journal": true,
+    "label": "Multi-Camera Layout",
+    "menu": [],
+    "params": "{\"layout\":\"auto|2x2|3x3|4x4\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.page",
+    "journal": true,
+    "label": "Multi-Camera Page",
+    "menu": [],
+    "params": "{\"page\":0-based|\"next\"|\"prev\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.nextPage",
+    "journal": true,
+    "label": "Next Multi-Camera Page",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.prevPage",
+    "journal": true,
+    "label": "Previous Multi-Camera Page",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.selectionTopDown",
+    "journal": true,
+    "label": "Multi-Camera Selection Top Down",
+    "menu": [],
+    "params": "{\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.showPreviewMonitor",
+    "journal": true,
+    "label": "Show Multi-Camera Preview Monitor",
+    "menu": [],
+    "params": "{\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.autoAdjustQuality",
+    "journal": true,
+    "label": "Auto-Adjust Multi-Camera Playback Quality",
+    "menu": [],
+    "params": "{\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.transmitView",
+    "journal": true,
+    "label": "Transmit Multi-Camera View",
+    "menu": [],
+    "params": "{\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.grid",
+    "journal": false,
+    "label": "Multi-Camera Grid",
+    "menu": [],
+    "params": "{\"time\":ticks?,\"playing\":bool?,\"cellPixels\":f32?,\"playbackScale\":f32?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "multicam.inspect",
+    "journal": false,
+    "label": "Inspect Multi-Camera",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera1",
+    "journal": true,
+    "label": "Select Camera 1",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "1"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera1",
+    "journal": true,
+    "label": "Cut to Camera 1",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+1"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera2",
+    "journal": true,
+    "label": "Select Camera 2",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "2"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera2",
+    "journal": true,
+    "label": "Cut to Camera 2",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+2"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera3",
+    "journal": true,
+    "label": "Select Camera 3",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "3"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera3",
+    "journal": true,
+    "label": "Cut to Camera 3",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+3"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera4",
+    "journal": true,
+    "label": "Select Camera 4",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "4"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera4",
+    "journal": true,
+    "label": "Cut to Camera 4",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+4"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera5",
+    "journal": true,
+    "label": "Select Camera 5",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "5"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera5",
+    "journal": true,
+    "label": "Cut to Camera 5",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+5"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera6",
+    "journal": true,
+    "label": "Select Camera 6",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "6"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera6",
+    "journal": true,
+    "label": "Cut to Camera 6",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+6"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera7",
+    "journal": true,
+    "label": "Select Camera 7",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "7"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera7",
+    "journal": true,
+    "label": "Cut to Camera 7",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+7"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera8",
+    "journal": true,
+    "label": "Select Camera 8",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "8"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera8",
+    "journal": true,
+    "label": "Cut to Camera 8",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+8"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.selectCamera9",
+    "journal": true,
+    "label": "Select Camera 9",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "9"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "multicam.cutToCamera9",
+    "journal": true,
+    "label": "Cut to Camera 9",
+    "menu": [],
+    "params": "{\"videoOnly\":bool?}",
+    "shortcut": "Ctrl+9"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "essentialSound.inspect",
+    "journal": false,
+    "label": "Inspect Essential Sound",
+    "menu": [],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.setType",
+    "journal": true,
+    "label": "Set Audio Type",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"type\":\"dialogue|music|sfx|ambience\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.clearType",
+    "journal": true,
+    "label": "Clear Audio Type",
+    "menu": [],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.set",
+    "journal": true,
+    "label": "Essential Sound Setting",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"key\":\"repair.noise.on|repair.noise.amount|repair.humHz|clarity.eqPreset|creative.reverbPreset|ducking.reduceDb|volume.levelDb|mute|…\",\"value\":any,\"values\":{key:value}?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.applyPreset",
+    "journal": true,
+    "label": "Apply Sound Preset",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"preset\":str,\"type\":\"dialogue|music|sfx|ambience\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.savePreset",
+    "journal": true,
+    "label": "Save Sound Preset",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "essentialSound.deletePreset",
+    "journal": true,
+    "label": "Delete Sound Preset",
+    "menu": [],
+    "params": "{\"name\":str,\"type\":\"dialogue|music|sfx|ambience\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.autoMatch",
+    "journal": true,
+    "label": "Auto-Match Loudness",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"target\":lufs?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "essentialSound.generateDucking",
+    "journal": true,
+    "label": "Generate Ducking Keyframes",
+    "menu": [],
+    "params": "{\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "color.spaces",
+    "journal": false,
+    "label": "List Colour Spaces",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "lumetri.presets",
+    "journal": false,
+    "label": "List Lumetri Presets",
+    "menu": [],
+    "params": "{\"folder\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "lumetri.applyPreset",
+    "journal": true,
+    "label": "Apply Lumetri Preset",
+    "menu": [],
+    "params": "{\"name\":str,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "lumetri.presetThumbnails",
+    "journal": false,
+    "label": "Lumetri Preset Thumbnails",
+    "menu": [],
+    "params": "{\"folder\":str?,\"names\":[str]?,\"width\":n=160,\"columns\":n=4,\"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.colorInfo",
+    "journal": false,
+    "label": "Media Colour Info",
+    "menu": [],
+    "params": "{\"item\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "lut.import",
+    "journal": true,
+    "label": "Import LUT…",
+    "menu": [],
+    "params": "{\"path\":str,\"name\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "lut.list",
+    "journal": false,
+    "label": "List LUTs",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "lut.remove",
+    "journal": true,
+    "label": "Remove LUT",
+    "menu": [],
+    "params": "{\"id\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "lut.export",
+    "journal": false,
+    "label": "Export LUT",
+    "menu": [],
+    "params": "{\"lut\":\"lib:<id>\"|\"builtin:<id>\",\"path\":str,\"format\":\"cube\"|\"3dl\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "lumetri.setInputLut",
+    "journal": true,
+    "label": "Set Input LUT",
+    "menu": [],
+    "params": "{\"clip\":id?,\"lut\":\"lib:<id>\"|\"builtin:<id>\"|\"\"?,\"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "lumetri.setLook",
+    "journal": true,
+    "label": "Set Creative Look",
+    "menu": [],
+    "params": "{\"clip\":id?,\"lut\":\"lib:<id>\"|\"builtin:<id>\"|\"\"?,\"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "lumetri.applyMatch",
+    "journal": true,
+    "label": "Apply Match",
+    "menu": [],
+    "params": "{\"clip\":id?,\"referenceTime\":ticks?|\"referenceFrame\":n?|\"referenceTimecode\":str?,\"faceDetection\":bool=true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "lumetri.setSection",
+    "journal": true,
+    "label": "Toggle Lumetri Section",
+    "menu": [],
+    "params": "{\"clip\":id?,\"section\":\"basic\"|\"creative\"|\"curves\"|\"wheels\"|\"hsl\"|\"vignette\",\"on\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newText",
+    "journal": true,
+    "label": "Text",
+    "menu": [
+      "Graphics and Titles",
+      "New Layer"
+    ],
+    "params": "{\"text\":str=\"New Text\",\"position\":[x,y]? (point text: its alignment point on the first baseline; with `box`: the box's top-left corner),\"box\":[w,h]? (paragraph text wrapped in a box this size),\"clip\":id?,\"newClip\":bool?,\"vertical\":bool=false,\"size\":px=100,\"font\":str?,\"fontStyle\":str?,\"seconds\":f64=5,\"track\":index?,\"time\":ticks?}",
+    "shortcut": "Cmd+T"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newShape",
+    "journal": true,
+    "label": "Shape",
+    "menu": [],
+    "params": "{\"shape\":\"rectangle|ellipse|polygon|path\",\"position\":[x,y]? (the shape's centre),\"size\":[w,h]=[400,200],\"points\":[[x,y],…]?,\"clip\":id? (add the shape to this graphic),\"seconds\":f64=5,\"track\":index?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.setText",
+    "journal": true,
+    "label": "Edit Text",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n|name?,\"text\":str,\"merge\":bool? (coalesce with the previous Edit Text undo step)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.set",
+    "journal": true,
+    "label": "Set Graphic Properties",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n|name?,\"props\":{\"font\":\"Inter\",\"font_style\":\"Bold\",\"size\":120,\"align\":\"center\",\"tracking\":50,\"leading\":0,\"fill_color\":\"#ffcc00\",\"stroke\":true,\"stroke_width\":6,\"background\":true,\"shadow\":true,\"position\":[x,y],\"scale\":100,\"rotation\":0,\"opacity\":100,…},\"time\":ticks?,\"merge\":bool?,\"begin\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.setTextType",
+    "journal": true,
+    "label": "Text Layer Type",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n|name?,\"type\":\"point|paragraph\" (point: no box, handles scale the text; paragraph: the text wraps in a box that handles resize)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.selectLayer",
+    "journal": true,
+    "label": "Select Graphic Layer",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layers\":[n]}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.deleteLayer",
+    "journal": true,
+    "label": "Delete Graphic Layer",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.arrangeLayer",
+    "journal": true,
+    "label": "Arrange Graphic Layer",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n?,\"to\":\"front|back|forward|backward\"|index}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.align",
+    "journal": true,
+    "label": "Align Layers",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layers\":[n]?,\"align\":\"left|hcenter|right|top|vcenter|bottom\",\"to\":\"frame|group|selection\"=\"frame\" (frame: each layer; group: the layers' union; one layer always aligns to the frame)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.distribute",
+    "journal": true,
+    "label": "Distribute Layers",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layers\":[n] (3 or more)?,\"axis\":\"horizontal|vertical\",\"space\":bool=false (equal gaps instead of equal centre spacing)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.list",
+    "journal": false,
+    "label": "List Graphic Layers",
+    "menu": [],
+    "params": "{\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "fonts.list",
+    "journal": false,
+    "label": "List Fonts",
+    "menu": [],
+    "params": "{\"system\":bool=true (scan the system font folders)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newVerticalText",
+    "journal": true,
+    "label": "Vertical Text",
+    "menu": [
+      "Graphics and Titles",
+      "New Layer"
+    ],
+    "params": "{\"text\":str=\"New Text\",\"position\":[x,y]?,\"clip\":id?,\"size\":px=100,\"seconds\":f64=5,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newRectangle",
+    "journal": true,
+    "label": "Rectangle",
+    "menu": [
+      "Graphics and Titles",
+      "New Layer"
+    ],
+    "params": "{\"position\":[x,y]?,\"size\":[w,h]=[400,200],\"clip\":id?,\"seconds\":f64=5,\"track\":index?,\"time\":ticks?}",
+    "shortcut": "Cmd+Alt+R"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newEllipse",
+    "journal": true,
+    "label": "Ellipse",
+    "menu": [
+      "Graphics and Titles",
+      "New Layer"
+    ],
+    "params": "{\"position\":[x,y]?,\"size\":[w,h]=[400,200],\"clip\":id?,\"seconds\":f64=5,\"track\":index?,\"time\":ticks?}",
+    "shortcut": "Cmd+Alt+E"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newPolygon",
+    "journal": true,
+    "label": "Polygon",
+    "menu": [
+      "Graphics and Titles",
+      "New Layer"
+    ],
+    "params": "{\"position\":[x,y]?,\"size\":[w,h]=[300,300],\"sides\":n=6,\"clip\":id?,\"seconds\":f64=5,\"track\":index?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.newFromFile",
+    "journal": true,
+    "label": "From file…",
+    "menu": [
+      "Graphics and Titles",
+      "New Layer"
+    ],
+    "params": "{\"path\":str,\"time\":ticks?,\"track\":index?} (imports the image or video and places it above the clips at the playhead)",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignFrame.left",
+    "journal": true,
+    "label": "Left",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignFrame.hcenter",
+    "journal": true,
+    "label": "Center Horizontally",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignFrame.right",
+    "journal": true,
+    "label": "Right",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignFrame.top",
+    "journal": true,
+    "label": "Top",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignFrame.vcenter",
+    "journal": true,
+    "label": "Center Vertically",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignFrame.bottom",
+    "journal": true,
+    "label": "Bottom",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignGroup.left",
+    "journal": true,
+    "label": "Left",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame as Group"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignGroup.hcenter",
+    "journal": true,
+    "label": "Center Horizontally",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame as Group"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignGroup.right",
+    "journal": true,
+    "label": "Right",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame as Group"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignGroup.top",
+    "journal": true,
+    "label": "Top",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame as Group"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignGroup.vcenter",
+    "journal": true,
+    "label": "Center Vertically",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame as Group"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignGroup.bottom",
+    "journal": true,
+    "label": "Bottom",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Video Frame as Group"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignSelection.left",
+    "journal": true,
+    "label": "Left",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Selection"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignSelection.hcenter",
+    "journal": true,
+    "label": "Center Horizontally",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Selection"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignSelection.right",
+    "journal": true,
+    "label": "Right",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Selection"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignSelection.top",
+    "journal": true,
+    "label": "Top",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Selection"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignSelection.vcenter",
+    "journal": true,
+    "label": "Center Vertically",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Selection"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignSelection.bottom",
+    "journal": true,
+    "label": "Bottom",
+    "menu": [
+      "Graphics and Titles",
+      "Align to Selection"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.distributeVertically",
+    "journal": true,
+    "label": "Distribute Vertically",
+    "menu": [
+      "Graphics and Titles",
+      "Distribute"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.distributeSpaceVertically",
+    "journal": true,
+    "label": "Distribute Space Vertically",
+    "menu": [
+      "Graphics and Titles",
+      "Distribute"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.distributeHorizontally",
+    "journal": true,
+    "label": "Distribute Horizontally",
+    "menu": [
+      "Graphics and Titles",
+      "Distribute"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.distributeSpaceHorizontally",
+    "journal": true,
+    "label": "Distribute Space Horizontally",
+    "menu": [
+      "Graphics and Titles",
+      "Distribute"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers; selected video clips move by Motion Position)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.bringToFront",
+    "journal": true,
+    "label": "Bring to Front",
+    "menu": [
+      "Graphics and Titles",
+      "Arrange"
+    ],
+    "params": "{\"clip\":id?,\"layer\":n?}",
+    "shortcut": "Cmd+Shift+]"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.bringForward",
+    "journal": true,
+    "label": "Bring Forward",
+    "menu": [
+      "Graphics and Titles",
+      "Arrange"
+    ],
+    "params": "{\"clip\":id?,\"layer\":n?}",
+    "shortcut": "Cmd+]"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.sendBackward",
+    "journal": true,
+    "label": "Send Backward",
+    "menu": [
+      "Graphics and Titles",
+      "Arrange"
+    ],
+    "params": "{\"clip\":id?,\"layer\":n?}",
+    "shortcut": "Cmd+["
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.sendToBack",
+    "journal": true,
+    "label": "Send to Back",
+    "menu": [
+      "Graphics and Titles",
+      "Arrange"
+    ],
+    "params": "{\"clip\":id?,\"layer\":n?}",
+    "shortcut": "Cmd+Shift+["
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.selectNextGraphic",
+    "journal": true,
+    "label": "Select Next Graphic",
+    "menu": [
+      "Graphics and Titles",
+      "Select"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.selectPreviousGraphic",
+    "journal": true,
+    "label": "Select Previous Graphic",
+    "menu": [
+      "Graphics and Titles",
+      "Select"
+    ],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.selectNextLayer",
+    "journal": true,
+    "label": "Select Next Layer",
+    "menu": [
+      "Graphics and Titles",
+      "Select"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+]"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.selectPreviousLayer",
+    "journal": true,
+    "label": "Select Previous Layer",
+    "menu": [
+      "Graphics and Titles",
+      "Select"
+    ],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+["
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.resetAllParameters",
+    "journal": true,
+    "label": "Reset All Parameters",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"clip\":id?,\"layers\":[n]? (default: the selected layers, else all)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.resetDuration",
+    "journal": true,
+    "label": "Reset Duration",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"clip\":id?,\"seconds\":f64=5 (the default graphic duration; limited by the next clip on the track)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.template.list",
+    "journal": false,
+    "label": "List Graphics Templates",
+    "menu": [],
+    "params": "{\"query\":str? (search names, categories, descriptions, tags),\"category\":str?,\"source\":\"builtin|user\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.template.apply",
+    "journal": true,
+    "label": "Apply Graphics Template",
+    "menu": [],
+    "params": "{\"template\":id|name|path,\"values\":{control id or name: value}?,\"time\":ticks?,\"track\":index?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.template.export",
+    "journal": true,
+    "label": "Export As Motion Graphics Template…",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"clip\":id?,\"name\":str,\"category\":str=\"My Templates\",\"description\":str?,\"controls\":[{\"layer\":n|name,\"param\":\"text|fill_color|size|font|position|enabled|…\",\"name\":str?,\"kind\":\"text|color|slider|checkbox|font|position\"?,\"min\":f64?,\"max\":f64?,\"id\":str?}]? (default: each text layer's text),\"path\":str? (default: the user templates folder),\"embedFonts\":bool=false,\"fontLicense\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.exportGraphicsTemplate",
+    "journal": true,
+    "label": "Motion Graphics Template…",
+    "menu": [
+      "File",
+      "Export"
+    ],
+    "params": "as graphics.template.export",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.template.install",
+    "journal": true,
+    "label": "Install Motion Graphics Template…",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"path\":str (a .fcgt file; Adobe .mogrt files are refused)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.template.remove",
+    "journal": true,
+    "label": "Remove Graphics Template",
+    "menu": [],
+    "params": "{\"template\":id|name (a user template)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.template.set",
+    "journal": true,
+    "label": "Set Template Property",
+    "menu": [],
+    "params": "{\"clip\":id?,\"control\":id|name,\"value\":any} or {\"clip\":id?,\"values\":{control: value}}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.template.controls",
+    "journal": false,
+    "label": "List Template Properties",
+    "menu": [],
+    "params": "{\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.template.thumbnail",
+    "journal": false,
+    "label": "Graphics Template Thumbnail",
+    "menu": [],
+    "params": "{\"template\":id|name|path,\"width\":px=320,\"path\":str? (write a PNG there; else returned as pngBase64)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.setRoll",
+    "journal": true,
+    "label": "Roll/Crawl Options",
+    "menu": [],
+    "params": "{\"clip\":id?,\"mode\":\"off|roll|crawlLeft|crawlRight\"?,\"startOffScreen\":bool?,\"endOffScreen\":bool?,\"prerollFrames\":n?,\"easeInFrames\":n?,\"easeOutFrames\":n?,\"postrollFrames\":n? (or …Seconds, or ticks as preroll/easeIn/easeOut/postroll)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.setResponsiveTime",
+    "journal": true,
+    "label": "Responsive Design - Time",
+    "menu": [],
+    "params": "{\"clip\":id?,\"introFrames\":n?,\"outroFrames\":n? (or introSeconds / outroSeconds, or ticks as intro / outro)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.pin",
+    "journal": true,
+    "label": "Responsive Design - Position",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n|name?,\"to\":\"frame\"|\"none\"|layer index|layer name,\"edges\":[\"left\",\"top\",\"right\",\"bottom\"]|\"all\"=\"all\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.setCharStyle",
+    "journal": true,
+    "label": "Character Style",
+    "menu": [],
+    "params": "{\"clip\":id?,\"layer\":n|name?,\"start\":char=0,\"end\":char=len,\"style\":{\"font\":str,\"fontStyle\":str,\"size\":px,\"color\":\"#rrggbb\",\"bold\":bool,\"italic\":bool,\"underline\":bool,\"tracking\":n,\"baselineShift\":px,\"caps\":\"normal|all caps|small caps\"},\"clear\":bool? (remove styles from the range),\"merge\":bool?,\"begin\":bool? (start a new undo gesture)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.upgradeCaption",
+    "journal": true,
+    "label": "Upgrade Caption to Graphic",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"captions\":[id]? (default: the selected captions, else the one under the playhead)}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.upgradeToSourceGraphic",
+    "journal": true,
+    "label": "Upgrade to Source Graphic",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.replaceFonts",
+    "journal": true,
+    "label": "Replace Fonts in Projects…",
+    "menu": [
+      "Graphics and Titles"
+    ],
+    "params": "{\"from\":family|{\"family\",\"style\"?},\"to\":family|{\"family\",\"style\"?},\"toStyle\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "graphics.fonts.used",
+    "journal": false,
+    "label": "List Fonts Used",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.list",
+    "journal": false,
+    "label": "List Keyboard Shortcuts",
+    "menu": [],
+    "params": "{\"query\":str?,\"panel\":str?,\"assigned\":bool?,\"platform\":\"mac|windows|linux\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.get",
+    "journal": false,
+    "label": "Get Shortcuts of a Command",
+    "menu": [],
+    "params": "{\"command\":id,\"platform\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.set",
+    "journal": true,
+    "label": "Assign Shortcut",
+    "menu": [],
+    "params": "{\"command\":id,\"keys\":\"Cmd+Shift+K\",\"panel\":str?,\"add\":bool?,\"keepConflicts\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.clear",
+    "journal": true,
+    "label": "Clear Shortcut",
+    "menu": [],
+    "params": "{\"command\":id,\"keys\":str?,\"panel\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.undo",
+    "journal": true,
+    "label": "Undo Shortcut Change",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.redo",
+    "journal": true,
+    "label": "Redo Shortcut Change",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.conflicts",
+    "journal": false,
+    "label": "Shortcut Conflicts",
+    "menu": [],
+    "params": "{\"platform\":\"mac|windows|linux\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.forKey",
+    "journal": false,
+    "label": "Shortcuts on a Key",
+    "menu": [],
+    "params": "{\"key\":\"K\",\"platform\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.resolve",
+    "journal": false,
+    "label": "Resolve Shortcut",
+    "menu": [],
+    "params": "{\"keys\":str,\"panel\":str?,\"platform\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.presets",
+    "journal": false,
+    "label": "Keyboard Shortcut Presets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.loadPreset",
+    "journal": true,
+    "label": "Load Shortcut Preset",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.savePreset",
+    "journal": true,
+    "label": "Save Shortcut Preset As",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.deletePreset",
+    "journal": true,
+    "label": "Delete Shortcut Preset",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.export",
+    "journal": true,
+    "label": "Export Keyboard Shortcuts",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.import",
+    "journal": true,
+    "label": "Import Keyboard Shortcuts",
+    "menu": [],
+    "params": "{\"path\":str,\"activate\":bool=true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "shortcuts.audit",
+    "journal": false,
+    "label": "Shortcut Audit",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.findMissing",
+    "journal": false,
+    "label": "Find Missing Media",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.status",
+    "journal": false,
+    "label": "Media Status",
+    "menu": [],
+    "params": "{\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.linkMedia",
+    "journal": false,
+    "label": "Link Media…",
+    "menu": [
+      "File"
+    ],
+    "params": "{}  (opens the Link Media dialog; agents use media.relink / media.autoRelink)",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.relink",
+    "journal": true,
+    "label": "Relink Media",
+    "menu": [],
+    "params": "{\"item\":id,\"path\":str,\"force\":bool=false,\"relinkOthers\":bool=true,\"alignTimecode\":bool=false,\"match\":{\"fileName\":bool,\"extension\":bool,\"clipId\":bool,\"duration\":bool,\"mediaStart\":bool,\"metadata\":bool}?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.refreshChanged",
+    "journal": true,
+    "label": "Refresh Changed Media",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.replaceFootage",
+    "journal": true,
+    "label": "Replace Footage…",
+    "menu": [],
+    "params": "{\"item\":id,\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.autoRelink",
+    "journal": true,
+    "label": "Relink Moved Media",
+    "menu": [],
+    "params": "{\"from\":str,\"to\":str}|{\"folder\":str} + match options",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.search",
+    "journal": false,
+    "label": "Search for Media",
+    "menu": [],
+    "params": "{\"folder\":str,\"item\":id?,\"exactName\":bool=true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "media.makeOffline",
+    "journal": true,
+    "label": "Make Offline…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"items\":[id]?,\"deleteFiles\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.importFromMediaBrowser",
+    "journal": true,
+    "label": "Import from Media Browser",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"paths\":[str]?,\"imageSequence\":bool?}",
+    "shortcut": "Cmd+Alt+I"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.import",
+    "journal": true,
+    "label": "Import…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"paths\":[str],\"bin\":binId?,\"imageSequence\":bool?,\"replace\":bool?}",
+    "shortcut": "Cmd+I"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.importImageSequence",
+    "journal": true,
+    "label": "Import Image Sequence…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"path\":str,\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.offlineAll",
+    "journal": false,
+    "label": "Offline All",
+    "menu": [],
+    "params": "{}  (leave every missing file offline and close the Link Media dialog)",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "media.createProxies",
+    "journal": true,
+    "label": "Create Proxies…",
+    "menu": [
+      "Clip",
+      "Proxy"
+    ],
+    "params": "{\"items\":[id]?,\"preset\":\"prores_proxy_quarter|prores_proxy_half|prores_lt_half|h264_quarter|h264_half\",\"destination\":str?,\"attach\":bool=true,\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "media.attachProxies",
+    "journal": true,
+    "label": "Attach Proxies…",
+    "menu": [
+      "Clip",
+      "Proxy"
+    ],
+    "params": "{\"item\":id,\"path\":str}|{\"items\":[id],\"paths\":[str]},\"force\":bool=false",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "media.detachProxies",
+    "journal": true,
+    "label": "Detach Proxies",
+    "menu": [
+      "Clip",
+      "Proxy"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "media.reconnectFullRes",
+    "journal": true,
+    "label": "Reconnect Full Resolution Media…",
+    "menu": [
+      "Clip",
+      "Proxy"
+    ],
+    "params": "{\"item\":id,\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.toggleProxies",
+    "journal": false,
+    "label": "Toggle Proxies",
+    "menu": [
+      "View"
+    ],
+    "params": "{\"enabled\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "media.proxyPresets",
+    "journal": false,
+    "label": "Proxy Presets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.mediaPropertiesFile",
+    "journal": false,
+    "label": "File…",
+    "menu": [
+      "File",
+      "Get Media File Properties for"
+    ],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.mediaProperties",
+    "journal": false,
+    "label": "Selection…",
+    "menu": [
+      "File",
+      "Get Media File Properties for"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": "Cmd+Shift+H"
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.projectSettings.general",
+    "journal": true,
+    "label": "General…",
+    "menu": [
+      "File",
+      "Project Settings"
+    ],
+    "params": "{\"renderer\":\"gpu|software\"?,\"videoDisplay\":\"timecode|feet35|feet16|frames\"?,\"audioDisplay\":\"samples|milliseconds\"?,\"captureFormat\":\"DV|HDV\"?,\"titleSafe\":[h,v]?,\"actionSafe\":[h,v]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.projectSettings.scratchDisks",
+    "journal": true,
+    "label": "Scratch Disks…",
+    "menu": [
+      "File",
+      "Project Settings"
+    ],
+    "params": "{\"captured\":path|null?,\"videoPreviews\":path|null?,\"audioPreviews\":path|null?,\"autoSave\":path|null?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.ingestSettings",
+    "journal": true,
+    "label": "Ingest Settings…",
+    "menu": [
+      "File",
+      "Project Settings"
+    ],
+    "params": "{\"enabled\":bool?,\"action\":\"copy|transcode|createProxies|copyAndCreateProxies\"?,\"destination\":str?,\"preset\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.projectManager",
+    "journal": false,
+    "label": "Project Manager…",
+    "menu": [
+      "File"
+    ],
+    "params": "{\"destination\":str,\"mode\":\"collect|consolidate\",\"sequences\":[id]?,\"excludeUnused\":bool=true,\"handles\":frames=30,\"preset\":\"prores_lt|prores_hq|h264|…\",\"includeProxies\":bool,\"includePreviews\":bool=false,\"projectName\":str?,\"dryRun\":bool=false,\"overwrite\":bool=false,\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.add",
+    "journal": true,
+    "label": "Create Mask",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?=\"opacity\",\"shape\":\"ellipse\"|\"polygon\"|\"rectangle\"|\"bezier\",\"path\":[[x,y]…]|{vertices}?,\"center\":[x,y]?,\"size\":[w,h]?,\"cornerRadius\":px?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.remove",
+    "journal": true,
+    "label": "Delete Mask",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.set",
+    "journal": true,
+    "label": "Change Mask",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"name\":str?,\"inverted\":bool?,\"mode\":\"none|add|subtract|intersect|lighten|darken|difference\"?,\"trackMethod\":\"position|positionRotation|positionScaleRotation\"?,\"feather\":px?,\"opacity\":pct?,\"expansion\":px?,\"path\":path?,\"time\":ticks?,\"merge\":key?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.moveVertex",
+    "journal": true,
+    "label": "Move Mask Vertex",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"vertex\":n|\"vertices\":[n],\"handle\":\"point\"|\"in\"|\"out\"?,\"to\":[x,y]?|\"delta\":[dx,dy]?,\"breakHandles\":bool?,\"merge\":key?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.translate",
+    "journal": true,
+    "label": "Move Mask",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"delta\":[dx,dy],\"merge\":key?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.addVertex",
+    "journal": true,
+    "label": "Add Mask Vertex",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"after\":n,\"at\":[x,y]}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.removeVertex",
+    "journal": true,
+    "label": "Delete Mask Vertex",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"vertex\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.track",
+    "journal": true,
+    "label": "Track Selected Mask",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"direction\":\"forward\"|\"backward\"?,\"frames\":n?,\"method\":\"position|positionRotation|positionScaleRotation\"?,\"wait\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.toggleVertexSmooth",
+    "journal": true,
+    "label": "Convert Mask Vertex",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"vertex\":n}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.roundCorners",
+    "journal": true,
+    "label": "Round Mask Corners",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effect\":index|id?,\"mask\":n?,\"radius\":px,\"vertices\":[n]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.select",
+    "journal": false,
+    "label": "Select Mask",
+    "menu": [],
+    "params": "{\"clip\":id,\"effect\":index|id,\"mask\":n}|{\"none\":true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "masks.list",
+    "journal": false,
+    "label": "List Masks",
+    "menu": [],
+    "params": "{\"clip\":id?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "presets.list",
+    "journal": false,
+    "label": "List Effect Presets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "presets.save",
+    "journal": true,
+    "label": "Save Preset",
+    "menu": [],
+    "params": "{\"clip\":id?,\"effects\":[index]?,\"name\":str,\"description\":str?,\"keyframes\":\"scale\"|\"anchorIn\"|\"anchorOut\"|\"none\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "presets.apply",
+    "journal": true,
+    "label": "Apply Preset",
+    "menu": [],
+    "params": "{\"preset\":str,\"clips\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "presets.delete",
+    "journal": true,
+    "label": "Delete Preset",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "presets.rename",
+    "journal": true,
+    "label": "Rename Preset",
+    "menu": [],
+    "params": "{\"name\":str,\"to\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "presets.export",
+    "journal": false,
+    "label": "Export Presets",
+    "menu": [],
+    "params": "{\"path\":str,\"names\":[str]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "presets.import",
+    "journal": true,
+    "label": "Import Presets",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.list",
+    "journal": false,
+    "label": "List Export Presets",
+    "menu": [],
+    "params": "{\"query\":str?,\"category\":str?,\"format\":str?,\"favorites\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.get",
+    "journal": false,
+    "label": "Get Export Preset",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.save",
+    "journal": true,
+    "label": "Save Export Preset",
+    "menu": [],
+    "params": "{\"name\":str,\"from\":str?,\"settings\":ExportSettings?,\"category\":str?,\"description\":str?,\"overwrite\":bool=true, …flat overrides}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.delete",
+    "journal": true,
+    "label": "Delete Export Preset",
+    "menu": [],
+    "params": "{\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.favorite",
+    "journal": true,
+    "label": "Favorite Export Preset",
+    "menu": [],
+    "params": "{\"name\":str,\"favorite\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.import",
+    "journal": true,
+    "label": "Import Export Presets",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.presets.export",
+    "journal": false,
+    "label": "Export Export Presets",
+    "menu": [],
+    "params": "{\"path\":str,\"names\":[str]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.formats",
+    "journal": false,
+    "label": "List Export Formats",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "export.resolve",
+    "journal": false,
+    "label": "Resolve Export Settings",
+    "menu": [],
+    "params": "{…settings params, \"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "export.queue.add",
+    "journal": true,
+    "label": "Send to Export Queue",
+    "menu": [],
+    "params": "{…settings params,\"path\":str|dir?,\"sequences\":[id]?,\"ranges\":[range]?,\"start\":bool?,\"wait\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.list",
+    "journal": false,
+    "label": "List Export Queue",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.start",
+    "journal": true,
+    "label": "Start Export Queue",
+    "menu": [],
+    "params": "{\"wait\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.stop",
+    "journal": true,
+    "label": "Stop Export Queue",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.cancel",
+    "journal": true,
+    "label": "Cancel Queued Export",
+    "menu": [],
+    "params": "{\"id\":id?,\"wait\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.retry",
+    "journal": true,
+    "label": "Retry Queued Export",
+    "menu": [],
+    "params": "{\"id\":id,\"start\":bool?,\"wait\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.remove",
+    "journal": true,
+    "label": "Remove Queued Export",
+    "menu": [],
+    "params": "{\"id\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.move",
+    "journal": true,
+    "label": "Reorder Queued Export",
+    "menu": [],
+    "params": "{\"id\":id,\"to\":index?,\"by\":int?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "export.queue.clear",
+    "journal": true,
+    "label": "Clear Finished Exports",
+    "menu": [],
+    "params": "{\"all\":bool=false}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "export.quick",
+    "journal": true,
+    "label": "Quick Export",
+    "menu": [],
+    "params": "{\"preset\":str?,\"path\":str?,\"wait\":bool?, …settings params}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "transcript.generate",
+    "journal": true,
+    "label": "Transcribe…",
+    "menu": [
+      "Sequence",
+      "Transcript"
+    ],
+    "params": "{\"items\":[id]?,\"model\":\"whisper-base\"?,\"language\":\"en|auto\"?,\"diarize\":bool?,\"maxSpeakers\":n?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "transcript.set",
+    "journal": true,
+    "label": "Import Transcript",
+    "menu": [],
+    "params": "{\"item\":id,\"transcript\":{\"language\":str,\"speakers\":[{\"name\":str}],\"words\":[{\"text\":str,\"start\":tick,\"end\":tick,\"speaker\":n?}]}}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.delete",
+    "journal": true,
+    "label": "Delete Transcript",
+    "menu": [
+      "Sequence",
+      "Transcript"
+    ],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "transcript.inspect",
+    "journal": false,
+    "label": "Inspect Transcript",
+    "menu": [],
+    "params": "{\"paragraphGapSeconds\":f?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "transcript.search",
+    "journal": false,
+    "label": "Search Transcript",
+    "menu": [],
+    "params": "{\"query\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "transcript.models",
+    "journal": false,
+    "label": "List Speech Models",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.downloadModel",
+    "journal": true,
+    "label": "Download Speech Model",
+    "menu": [],
+    "params": "{\"model\":\"whisper-base\"?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.select",
+    "journal": true,
+    "label": "Mark Selected Text",
+    "menu": [],
+    "params": "{\"from\":word,\"to\":word?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.extract",
+    "journal": true,
+    "label": "Extract Selected Text",
+    "menu": [],
+    "params": "{\"from\":word,\"to\":word?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.lift",
+    "journal": true,
+    "label": "Lift Selected Text",
+    "menu": [],
+    "params": "{\"from\":word,\"to\":word?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.renameSpeaker",
+    "journal": true,
+    "label": "Rename Speaker…",
+    "menu": [],
+    "params": "{\"speaker\":\"Speaker 1\"|index,\"name\":str,\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.removePauses",
+    "journal": true,
+    "label": "Remove Pauses",
+    "menu": [
+      "Sequence",
+      "Transcript"
+    ],
+    "params": "{\"minSeconds\":f?,\"keepSeconds\":f?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.removeFillers",
+    "journal": true,
+    "label": "Remove Filler Words",
+    "menu": [
+      "Sequence",
+      "Transcript"
+    ],
+    "params": "{\"fillers\":[str]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "transcript.createCaptions",
+    "journal": true,
+    "label": "Create Captions from Transcript…",
+    "menu": [
+      "Sequence",
+      "Transcript"
+    ],
+    "params": "{\"maxChars\":n?,\"lines\":1|2?,\"minSeconds\":f?,\"maxSeconds\":f?,\"gapFrames\":n?,\"format\":str?,\"name\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "events.list",
+    "journal": false,
+    "label": "List Events",
+    "menu": [],
+    "params": "{\"level\":\"info|warning|error\"?,\"since\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "events.clear",
+    "journal": true,
+    "label": "Clear All Events",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "metadata.get",
+    "journal": false,
+    "label": "Get Metadata",
+    "menu": [],
+    "params": "{\"item\":id?,\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "metadata.set",
+    "journal": true,
+    "label": "Edit Metadata",
+    "menu": [],
+    "params": "{\"item\":id?,\"clip\":id?,\"field\":\"Name|Label|Description|Scene|Shot|Log Note|Comment|Tape Name|Client|Camera Angle|…\",\"value\":str} | {\"item\":id?,\"fields\":{name:str}}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.notes",
+    "journal": false,
+    "label": "Get Project Notes",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.setNotes",
+    "journal": true,
+    "label": "Edit Project Notes",
+    "menu": [],
+    "params": "{\"text\":str,\"merge\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "scopes.read",
+    "journal": false,
+    "label": "Read Lumetri Scopes",
+    "menu": [],
+    "params": "{\"scopes\":[\"waveform\",\"parade\",\"histogram\",\"vectorscopeYuv\",\"vectorscopeHls\"]?,\"waveformType\":\"rgb|luma|yc|ycNoChroma\"?,\"paradeType\":\"rgb|yuv|rgbWhite\"?,\"colorSpace\":\"auto|601|709|2100\"?,\"clamp\":bool=true,\"columns\":n=8,\"peaks\":n=8,\"bins\":bool=true,\"scale\":0.5,\"time\":ticks?|\"frame\"|\"seconds\"|\"timecode\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.remix.enable",
+    "journal": true,
+    "label": "Enable Remix",
+    "menu": [
+      "Clip",
+      "Remix"
+    ],
+    "params": "{\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.remix.properties",
+    "journal": true,
+    "label": "Remix Properties…",
+    "menu": [
+      "Clip",
+      "Remix"
+    ],
+    "params": "{\"clip\":id?,\"duration\":ticks?,\"seconds\":f64?,\"frame\":n?,\"timecode\":str?,\"segments\":0..100?,\"variations\":0..100?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.remix.revert",
+    "journal": true,
+    "label": "Revert Remix",
+    "menu": [
+      "Clip",
+      "Remix"
+    ],
+    "params": "{\"clip\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.remix",
+    "journal": true,
+    "label": "Remix",
+    "menu": [],
+    "params": "{\"clip\":id?,\"duration\":ticks?,\"seconds\":f64?,\"frame\":n?,\"timecode\":str?,\"segments\":0..100?,\"variations\":0..100?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "audio.voiceover.settings",
+    "journal": true,
+    "label": "Voice-Over Record Settings",
+    "menu": [],
+    "params": "{\"source\":str?,\"inputChannel\":n?,\"name\":str?,\"countdownSoundCues\":bool?,\"prerollSeconds\":f64?,\"postrollSeconds\":f64?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "audio.voiceover.start",
+    "journal": true,
+    "label": "Start Voice-over Recording",
+    "menu": [],
+    "params": "{\"track\":\"A1\"|id?,\"time\":ticks?,\"preroll\":seconds?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "audio.voiceover.sync",
+    "journal": true,
+    "label": "Sync Voice-over Capture",
+    "menu": [],
+    "params": "{\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "audio.voiceover.stop",
+    "journal": true,
+    "label": "Stop Voice-over Recording",
+    "menu": [],
+    "params": "{\"time\":ticks?,\"dir\":str?,\"discard\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "tts.voices",
+    "journal": false,
+    "label": "List Narration Voices",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "tts.preview",
+    "journal": false,
+    "label": "Preview Narration",
+    "menu": [],
+    "params": "{\"text\":str?,\"voice\":str?,\"pitch\":\"default\"?,\"pace\":f64?,\"sample\":bool?,\"clip\":id?,\"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "tts.create",
+    "journal": true,
+    "label": "New Narration",
+    "menu": [],
+    "params": "{\"text\":str,\"voice\":str?,\"pitch\":\"extraLow|low|default|high|extraHigh\"?,\"pace\":0.5..2?,\"time\":ticks?,\"track\":\"A1\"|id?,\"dir\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "tts.edit",
+    "journal": true,
+    "label": "Edit Narration",
+    "menu": [],
+    "params": "{\"clip\":id?,\"text\":str?,\"voice\":str?,\"pitch\":str?,\"pace\":f64?,\"dir\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "tts.inspect",
+    "journal": false,
+    "label": "Inspect Narration",
+    "menu": [],
+    "params": "{\"clip\":id?,\"item\":id?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "tts.render",
+    "journal": false,
+    "label": "Synthesize Narration",
+    "menu": [],
+    "params": "{\"text\":str?,\"voice\":str?,\"pitch\":str?,\"pace\":f64?,\"sample\":bool?,\"clip\":id?,\"wait\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "tts.downloadVoices",
+    "journal": false,
+    "label": "Download Natural Voices",
+    "menu": [],
+    "params": "{\"wait\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.nextEditAnyTrack",
+    "journal": true,
+    "label": "Go to Next Edit Point on Any Track",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+Down"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.prevEditAnyTrack",
+    "journal": true,
+    "label": "Go to Previous Edit Point on Any Track",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+Up"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.selectedClipStart",
+    "journal": true,
+    "label": "Go to Selected Clip Start",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+Home"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "playhead.selectedClipEnd",
+    "journal": true,
+    "label": "Go to Selected Clip End",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+End"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "sequence.revealNested",
+    "journal": true,
+    "label": "Reveal Nested Sequence",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+F"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.selectClipAtPlayhead",
+    "journal": true,
+    "label": "Select Clip at Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "D"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.selectNextClip",
+    "journal": true,
+    "label": "Select Next Clip",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Down"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.selectPrevClip",
+    "journal": true,
+    "label": "Select Previous Clip",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Up"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.extendPreviousEdit",
+    "journal": true,
+    "label": "Extend Previous Edit To Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+Q"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "trim.extendNextEdit",
+    "journal": true,
+    "label": "Extend Next Edit To Playhead",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+W"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.nudgeLeft",
+    "journal": true,
+    "label": "Nudge Clip Selection Left One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.nudgeRight",
+    "journal": true,
+    "label": "Nudge Clip Selection Right One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.nudgeLeft5",
+    "journal": true,
+    "label": "Nudge Clip Selection Left Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.nudgeRight5",
+    "journal": true,
+    "label": "Nudge Clip Selection Right Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.nudgeUp",
+    "journal": true,
+    "label": "Nudge Clip Selection Up",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.nudgeDown",
+    "journal": true,
+    "label": "Nudge Clip Selection Down",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slipLeft",
+    "journal": true,
+    "label": "Slip Clip Selection Left One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slipRight",
+    "journal": true,
+    "label": "Slip Clip Selection Right One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slipLeft5",
+    "journal": true,
+    "label": "Slip Clip Selection Left Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slipRight5",
+    "journal": true,
+    "label": "Slip Clip Selection Right Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slideLeft",
+    "journal": true,
+    "label": "Slide Clip Selection Left One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slideRight",
+    "journal": true,
+    "label": "Slide Clip Selection Right One Frame",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slideLeft5",
+    "journal": true,
+    "label": "Slide Clip Selection Left Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.slideRight5",
+    "journal": true,
+    "label": "Slide Clip Selection Right Five Frames",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleAllVideoTargets",
+    "journal": true,
+    "label": "Toggle All Video Targets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+0"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleAllAudioTargets",
+    "journal": true,
+    "label": "Toggle All Audio Targets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+9"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleAllSourceVideo",
+    "journal": true,
+    "label": "Toggle All Source Video",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+0"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleAllSourceAudio",
+    "journal": true,
+    "label": "Toggle All Source Audio",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+9"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.moveVideoTargetsUp",
+    "journal": true,
+    "label": "Move All Video Targets Up",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.moveVideoTargetsDown",
+    "journal": true,
+    "label": "Move All Video Targets Down",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.moveAudioTargetsUp",
+    "journal": true,
+    "label": "Move All Audio Targets Up",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.moveAudioTargetsDown",
+    "journal": true,
+    "label": "Move All Audio Targets Down",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleMuteTargetedAudio",
+    "journal": true,
+    "label": "Toggle Mute for All Targeted Audio Tracks",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleSoloTargetedAudio",
+    "journal": true,
+    "label": "Toggle Solo for All Targeted Audio Tracks",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleOutputTargetedVideo",
+    "journal": true,
+    "label": "Toggle Track Output for All Targeted Video Tracks",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.volumeUp",
+    "journal": true,
+    "label": "Increase Clip Volume",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "]"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.volumeDown",
+    "journal": true,
+    "label": "Decrease Clip Volume",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "["
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.volumeUpMany",
+    "journal": true,
+    "label": "Increase Clip Volume Many",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+]"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.volumeDownMany",
+    "journal": true,
+    "label": "Decrease Clip Volume Many",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+["
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.nudgeVolumeUp1",
+    "journal": true,
+    "label": "Nudge Volume +1dB",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.nudgeVolumeUp3",
+    "journal": true,
+    "label": "Nudge Volume +3dB",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.nudgeVolumeDown1",
+    "journal": true,
+    "label": "Nudge Volume -1dB",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.nudgeVolumeDown3",
+    "journal": true,
+    "label": "Nudge Volume -3dB",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "audio.toggleScrubbing",
+    "journal": true,
+    "label": "Toggle Audio During Scrubbing",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Shift+S"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.fontSizeUp",
+    "journal": true,
+    "label": "Increase Font Size by One Unit",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+Right"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.fontSizeDown",
+    "journal": true,
+    "label": "Decrease Font Size by One Unit",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+Left"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.fontSizeUp5",
+    "journal": true,
+    "label": "Increase Font Size by Five Units",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+Shift+Right"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.fontSizeDown5",
+    "journal": true,
+    "label": "Decrease Font Size by Five Units",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Alt+Shift+Left"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.leadingUp",
+    "journal": true,
+    "label": "Increase Leading by One Unit",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Up"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.leadingDown",
+    "journal": true,
+    "label": "Decrease Leading by One Unit",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Down"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.leadingUp5",
+    "journal": true,
+    "label": "Increase Leading by Five Units",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Shift+Up"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.leadingDown5",
+    "journal": true,
+    "label": "Decrease Leading by Five Units",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Alt+Shift+Down"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignTextLeft",
+    "journal": true,
+    "label": "Left align text",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+L"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignTextCenter",
+    "journal": true,
+    "label": "Center align text",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+C"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.alignTextRight",
+    "journal": true,
+    "label": "Right align text",
+    "menu": [],
+    "params": "{}",
+    "shortcut": "Cmd+Shift+R"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeLeft",
+    "journal": true,
+    "label": "Nudge Selected Object to left by one",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeRight",
+    "journal": true,
+    "label": "Nudge Selected Object to right by one",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeUp",
+    "journal": true,
+    "label": "Nudge Selected Object up by one",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeDown",
+    "journal": true,
+    "label": "Nudge Selected Object down by one",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeLeft5",
+    "journal": true,
+    "label": "Nudge Selected Object to left by five",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeRight5",
+    "journal": true,
+    "label": "Nudge Selected Object to right by five",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeUp5",
+    "journal": true,
+    "label": "Nudge Selected Object up by five",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "graphics.nudgeDown5",
+    "journal": true,
+    "label": "Nudge Selected Object down by five",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.exportFrame",
+    "journal": true,
+    "label": "Export Frame",
+    "menu": [],
+    "params": "{\"path\":str?,\"format\":\"png|jpeg|tiff|bmp\"?,\"depth\":8|16?,\"import\":bool?,\"target\":\"source|program\"?,\"item\":id?,\"sequence\":id?,\"time\":ticks?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.setPosterFrame",
+    "journal": true,
+    "label": "Set Poster Frame",
+    "menu": [],
+    "params": "{\"item\":id?,\"time\":ticks?}",
+    "shortcut": "Cmd+P"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.clearPosterFrame",
+    "journal": true,
+    "label": "Clear Poster Frame",
+    "menu": [],
+    "params": "{\"item\":id?}",
+    "shortcut": "Alt+P"
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV1",
+    "journal": true,
+    "label": "Toggle Target Video 1",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV2",
+    "journal": true,
+    "label": "Toggle Target Video 2",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV3",
+    "journal": true,
+    "label": "Toggle Target Video 3",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV4",
+    "journal": true,
+    "label": "Toggle Target Video 4",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV5",
+    "journal": true,
+    "label": "Toggle Target Video 5",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV6",
+    "journal": true,
+    "label": "Toggle Target Video 6",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV7",
+    "journal": true,
+    "label": "Toggle Target Video 7",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetV8",
+    "journal": true,
+    "label": "Toggle Target Video 8",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA1",
+    "journal": true,
+    "label": "Toggle Target Audio 1",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA2",
+    "journal": true,
+    "label": "Toggle Target Audio 2",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA3",
+    "journal": true,
+    "label": "Toggle Target Audio 3",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA4",
+    "journal": true,
+    "label": "Toggle Target Audio 4",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA5",
+    "journal": true,
+    "label": "Toggle Target Audio 5",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA6",
+    "journal": true,
+    "label": "Toggle Target Audio 6",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA7",
+    "journal": true,
+    "label": "Toggle Target Audio 7",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "timeline.toggleTargetA8",
+    "journal": true,
+    "label": "Toggle Target Audio 8",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.view.get",
+    "journal": false,
+    "label": "Project Panel View",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.view.set",
+    "journal": true,
+    "label": "Set Project Panel View",
+    "menu": [],
+    "params": "{\"view\":\"list|icon|freeform\"?,\"iconSize\":f32?,\"fontSize\":\"small|medium|large|extraLarge\"?,\"previewArea\":bool?,\"thumbnails\":bool?,\"thumbnailsShowEffects\":bool?,\"hoverScrub\":bool?,\"thumbnailControlsAllDevices\":bool?,\"iconSort\":column|{\"column\":str,\"descending\":bool}?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.columns.list",
+    "journal": false,
+    "label": "List Project Columns",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.columns.set",
+    "journal": true,
+    "label": "Metadata Display",
+    "menu": [],
+    "params": "{\"columns\":[name|{\"name\":str,\"width\":f32}]}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.columns.resize",
+    "journal": true,
+    "label": "Resize Column",
+    "menu": [],
+    "params": "{\"column\":str,\"width\":f32}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.sort",
+    "journal": true,
+    "label": "Sort Project Items",
+    "menu": [],
+    "params": "{\"column\":str,\"descending\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.items",
+    "journal": false,
+    "label": "List Project Panel Rows",
+    "menu": [],
+    "params": "{\"bin\":binId?,\"recursive\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.viewPreset.list",
+    "journal": false,
+    "label": "List View Presets",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "project.viewPreset.save",
+    "journal": true,
+    "label": "Save Current View Preset",
+    "menu": [],
+    "params": "{\"slot\":1..10?,\"name\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.viewPreset.saveAs",
+    "journal": true,
+    "label": "Save As New View Preset",
+    "menu": [],
+    "params": "{\"name\":str?,\"slot\":1..10?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "project.viewPreset.restore",
+    "journal": true,
+    "label": "Restore View Preset",
+    "menu": [],
+    "params": "{\"slot\":1..10}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "project.viewPreset.rename",
+    "journal": true,
+    "label": "Rename View Preset",
+    "menu": [],
+    "params": "{\"slot\":1..10,\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "project.viewPreset.delete",
+    "journal": true,
+    "label": "Delete View Preset",
+    "menu": [],
+    "params": "{\"slot\":1..10}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.layout",
+    "journal": false,
+    "label": "Freeform Layout",
+    "menu": [],
+    "params": "{\"bin\":binId?,\"width\":f32?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.move",
+    "journal": true,
+    "label": "Move Clip Cards",
+    "menu": [],
+    "params": "{\"items\":[id]?,\"x\":f32,\"y\":f32,\"snap\":bool?} | {\"positions\":{\"<id>\":[x,y]}}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.resize",
+    "journal": true,
+    "label": "Clip Size",
+    "menu": [],
+    "params": "{\"items\":[id]?,\"size\":f32?,\"step\":1|-1?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.alignToGrid",
+    "journal": true,
+    "label": "Align to Grid",
+    "menu": [],
+    "params": "{\"bin\":binId?,\"grid\":f32?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.reset",
+    "journal": true,
+    "label": "Reset to Grid",
+    "menu": [],
+    "params": "{\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.stack",
+    "journal": true,
+    "label": "Stack Clips",
+    "menu": [],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.unstack",
+    "journal": true,
+    "label": "Unstack Clips",
+    "menu": [],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.saveArrangement",
+    "journal": true,
+    "label": "Save Arrangement",
+    "menu": [],
+    "params": "{\"name\":str,\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.restoreArrangement",
+    "journal": true,
+    "label": "Restore Arrangement",
+    "menu": [],
+    "params": "{\"name\":str,\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.deleteArrangement",
+    "journal": true,
+    "label": "Delete Arrangement",
+    "menu": [],
+    "params": "{\"name\":str,\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.arrangements",
+    "journal": false,
+    "label": "List Arrangements",
+    "menu": [],
+    "params": "{\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.freeform.options",
+    "journal": true,
+    "label": "Freeform View Options…",
+    "menu": [],
+    "params": "{\"grid\":f32?,\"snap\":bool?,\"showNames\":bool?,\"showDurations\":bool?,\"cardSize\":f32?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.renameBin",
+    "journal": true,
+    "label": "Rename Bin",
+    "menu": [],
+    "params": "{\"bin\":binId,\"name\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.selectAll",
+    "journal": true,
+    "label": "Select All Project Items",
+    "menu": [],
+    "params": "{\"bin\":binId?,\"expanded\":[binId]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.deselectAll",
+    "journal": true,
+    "label": "Deselect All Project Items",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.roots",
+    "journal": false,
+    "label": "Media Browser Locations",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.list",
+    "journal": false,
+    "label": "List Directory",
+    "menu": [],
+    "params": "{\"path\":str?,\"fileTypes\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.navigate",
+    "journal": true,
+    "label": "Go to Directory",
+    "menu": [],
+    "params": "{\"path\":str} | {\"back\":true} | {\"forward\":true} | {\"up\":true}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.select",
+    "journal": true,
+    "label": "Select Files",
+    "menu": [],
+    "params": "{\"paths\":[str]}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.favorite",
+    "journal": true,
+    "label": "Add to Favorites",
+    "menu": [],
+    "params": "{\"path\":str?,\"remove\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.clearRecent",
+    "journal": true,
+    "label": "Clear Recent Directories",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.settings",
+    "journal": true,
+    "label": "Media Browser Settings",
+    "menu": [],
+    "params": "{\"fileTypes\":\"all|video|audio|image|project|caption|<ext>\"?,\"view\":\"list|thumbnails\"?,\"columns\":[str]?,\"importAsImageSequence\":bool?,\"hoverScrub\":bool?,\"thumbnailSize\":f32?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.import",
+    "journal": true,
+    "label": "Import",
+    "menu": [],
+    "params": "{\"paths\":[str]?,\"bin\":binId?,\"imageSequence\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.openInSource",
+    "journal": true,
+    "label": "Open In Source Monitor",
+    "menu": [],
+    "params": "{\"path\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "mediaBrowser.probe",
+    "journal": false,
+    "label": "Media File Properties",
+    "menu": [],
+    "params": "{\"path\":str}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "edit.pasteMedia",
+    "journal": true,
+    "label": "Paste Media",
+    "menu": [],
+    "params": "{\"paths\":[str],\"insert\":bool?,\"place\":bool=true,\"bin\":binId?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "clip.setTimeInterpolation",
+    "journal": true,
+    "label": "Set Time Interpolation",
+    "menu": [],
+    "params": "{\"clips\":[id]?,\"mode\":\"frameSampling|frameBlending|opticalFlow\"}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.searchBinItems",
+    "journal": false,
+    "label": "Search Bin Contents",
+    "menu": [],
+    "params": "{\"bin\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.editSearchBin",
+    "journal": true,
+    "label": "Edit Search Bin",
+    "menu": [],
+    "params": "{\"bin\":id,\"name\":str?,\"column\":str?,\"operator\":str?,\"text\":str?,\"rows\":[..]?,\"matchAll\":bool?,\"caseSensitive\":bool?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "project.deleteSearchBin",
+    "journal": true,
+    "label": "Delete Search Bin",
+    "menu": [],
+    "params": "{\"bin\":id}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.templates",
+    "journal": false,
+    "label": "List Project Templates",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "file.newProjectFromTemplate",
+    "journal": true,
+    "label": "New Project from Template",
+    "menu": [],
+    "params": "{\"template\":name|path,\"name\":str?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": false,
+    "id": "file.reveal",
+    "journal": false,
+    "label": "Reveal in Finder",
+    "menu": [],
+    "params": "{\"items\":[id]?}",
+    "shortcut": null
+  },
+  {
+    "enabledInEmptyHostSession": true,
+    "id": "help.systemReport",
+    "journal": false,
+    "label": "System Compatibility Report",
+    "menu": [],
+    "params": "{}",
+    "shortcut": null
+  }
+]

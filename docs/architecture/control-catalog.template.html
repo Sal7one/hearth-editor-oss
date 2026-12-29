@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth editor controls</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #110e0c;
+      --surface: #1a1613;
+      --surface-raised: #231e1a;
+      --line: #3f3630;
+      --text: #f7efe7;
+      --soft: #cfc2b5;
+      --muted: #ad9d8f;
+      --photo: #f5c04e;
+      --video: #aeb8ff;
+      --focus: #ff9972;
+      --available: #82dabc;
+      font-family: system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #faf4ec;
+        --surface: #fffaf4;
+        --surface-raised: #f3e7db;
+        --line: #d8c8b9;
+        --text: #221913;
+        --soft: #514338;
+        --muted: #6a5a4d;
+        --photo: #795300;
+        --video: #404b9a;
+        --focus: #a53c0d;
+        --available: #21614f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-underline-offset: .2em; }
+    :is(a, button, input, select, summary):focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .shell { max-width: 1500px; padding: 40px clamp(16px, 4vw, 64px) 64px; margin: 0 auto; }
+    .hero { display: grid; gap: 12px; border-block-end: 1px solid var(--line); padding-block-end: 30px; }
+    .brand { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--focus); }
+    h1 { margin: 0; font-size: clamp(34px, 5vw, 62px); letter-spacing: -.065em; line-height: 1; }
+    .hero p { margin: 0; max-width: 78ch; color: var(--soft); line-height: 1.55; }
+    .proof { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+    .proof code { color: var(--soft); }
+    .flow { margin: 22px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .flow summary { padding: 14px 16px; cursor: pointer; font-weight: 650; }
+    .flow-body { padding: 0 16px 16px; }
+    iframe { display: block; width: 100%; height: min(76vh, 780px); border: 1px solid var(--line); border-radius: 10px; }
+    .main-bar {
+      position: sticky; z-index: 2; top: 0; padding: 16px 0;
+      background: var(--bg); border-block-end: 1px solid var(--line);
+    }
+    .tabs, .results { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .results { justify-content: space-between; }
+    button, input, select { font: inherit; }
+    [hidden] { display: none !important; }
+    button { cursor: pointer; color: inherit; }
+    .tabs button, .clear {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 8px 15px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--surface); font-weight: 650;
+    }
+    .tabs button[aria-pressed="true"] { border-color: var(--active-editor); color: var(--active-editor); background: var(--surface-raised); }
+    .tabs button[data-editor="photo"] { --active-editor: var(--photo); }
+    .tabs button[data-editor="video"] { --active-editor: var(--video); }
+    .tabs button[data-editor="all"] { --active-editor: var(--text); }
+    .controls {
+      display: grid; grid-template-columns: minmax(170px, 1.6fr) minmax(135px, .7fr) minmax(120px, .7fr) minmax(140px, .8fr);
+      gap: 12px; margin: 14px 0 12px;
+    }
+    .controls label { display: grid; min-width: 0; gap: 6px; color: var(--soft); font-size: 13px; font-weight: 600; }
+    .controls :is(input, select) {
+      width: 100%; min-height: 42px; padding: 8px 10px; background: var(--surface);
+      color: var(--text); border: 1px solid var(--line); border-radius: 8px; font-size: 14px;
+    }
+    .results { font-size: 13px; color: var(--soft); }
+    .clear { min-height: 36px; padding: 5px 12px; font-size: 13px; }
+    table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; margin: 0 auto; text-align: start; }
+    caption { text-align: start; color: var(--soft); padding: 14px 0; font-size: 14px; }
+    thead { text-align: start; }
+    th, td { text-align: start; overflow-wrap: anywhere; vertical-align: top; }
+    thead th { background: var(--surface-raised); border-block-end: 1px solid var(--line); font-size: 13px; padding: 13px 10px; }
+    thead th:first-child { width: 17%; border-radius: 9px 0 0 0; }
+    thead th:nth-child(2) { width: 18%; }
+    thead th:nth-child(3) { width: 16%; }
+    thead th:nth-child(4) { width: 18%; }
+    thead th:nth-child(5) { width: 12%; }
+    thead th:last-child { border-radius: 0 9px 0 0; }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    tbody :is(th, td) { border-block-end: 1px solid var(--line); padding: 12px 10px; font-size: 13px; line-height: 1.45; }
+    tbody th { font-weight: 650; }
+    tbody td { color: var(--soft); }
+    tbody code { color: var(--text); }
+    .area { display: block; margin-block-end: 3px; font-weight: 500; font-size: 11px; color: var(--muted); }
+    .editor-photo { color: var(--photo); }
+    .editor-video { color: var(--video); }
+    td.offered { color: var(--available); }
+    a.pinned {
+      display: inline-block; padding-inline: 4px; border-radius: 3px;
+      color: var(--muted); font-family: ui-monospace, monospace; font-size: 10px; text-decoration: none;
+    }
+    a.pinned:hover { color: var(--text); background: var(--surface-raised); }
+    .locations { margin-top: 7px; }
+    .locations summary { cursor: pointer; color: var(--muted); }
+    .locations ul { padding-inline-start: 16px; font-size: 11px; }
+    .locations li { margin-block: 4px; }
+    #empty { color: var(--soft); padding: 32px 12px; text-align: center; }
+    .pager { display: flex; gap: 10px; align-items: center; justify-content: center; padding-block: 20px; }
+    .pager button:disabled { opacity: .45; cursor: default; }
+    .sources { border-block-start: 1px solid var(--line); padding-block-start: 15px; color: var(--soft); font-size: 13px; }
+    .sources summary { cursor: pointer; padding: 8px 0; }
+    .sources li { margin-block: 8px; }
+    @media (max-width: 880px) {
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-bar { position: static; }
+      thead {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+      }
+      table, tbody { display: block; }
+      tbody tr {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px;
+        border: 1px solid var(--line); border-radius: 12px; margin: 0 0 12px;
+      }
+      tbody :is(th, td) { display: block; border: 0; padding: 6px 8px; }
+      tbody th { grid-column: 1 / -1; font-size: 16px; padding-block-end: 10px; }
+      td::before { display: block; color: var(--muted); font-size: 11px; font-weight: 600; content: attr(data-label); }
+      tbody td:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 435px) {
+      .shell { padding-block-start: 28px; }
+      tbody tr { grid-template-columns: minmax(0, 1fr); }
+      tbody td:last-child { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <span class="brand">Hearth</span>
+    <h1>Editor controls</h1>
+    <p>Find a photo or video control to trace its Kotlin handler, native command, and Craft implementation. Check the Decision column to see which edits the local assistant can offer.</p>
+    <div class="proof"><span>Working-tree source audit</span><code title="Base Git revision" id="revision">@@HEAD@@</code></div>
+  </header>
+
+  <details class="flow">
+    <summary>Follow a control through preview and Apply</summary>
+    <div class="flow-body">
+      <div class="tabs" aria-label="Sequence diagrams">
+        <button type="button" data-diagram="photo" aria-pressed="true">Photo · Brightness</button>
+        <button type="button" data-diagram="video" aria-pressed="false">Video · Split</button>
+      </div>
+      <div id="diagram-slot" style="margin-top: 12px"></div>
+      <template id="photo-diagram"><iframe sandbox="allow-scripts allow-downloads" title="Photo Brightness sequence" srcdoc="@@PHOTO_DIAGRAM@@"></iframe></template>
+      <template id="video-diagram"><iframe sandbox="allow-scripts allow-downloads" title="Video Split sequence" srcdoc="@@VIDEO_DIAGRAM@@"></iframe></template>
+    </div>
+  </details>
+
+  <section class="main-bar" aria-label="Filter the control catalog">
+    <div class="tabs" id="editors" aria-label="Editor">
+      <button type="button" data-editor="all" aria-pressed="true">All editors</button>
+      <button type="button" data-editor="photo" aria-pressed="false">PhotoCraft</button>
+      <button type="button" data-editor="video" aria-pressed="false">FilmCraft</button>
+    </div>
+    <div class="controls">
+      <label>Search controls <input type="search" id="search" placeholder="e.g. blur, timeline.razor, video.rs" autocomplete="off"></label>
+      <label>Inventory <select id="inventory"><option value="controls">Dedicated controls</option><option value="registry">Browse registry</option><option value="all">Both inventories</option></select></label>
+      <label>Area <select id="area"><option value="">All areas</option></select></label>
+      <label>Local assistant <select id="decision"><option value="all">Any decision status</option><option value="offered">Can be offered</option><option value="manual">Other controls</option></select></label>
+    </div>
+    <div class="results">
+      <span id="matches" role="status" aria-live="polite"></span>
+      <button type="button" class="clear" id="reset">Reset filters</button>
+    </div>
+  </section>
+
+  <table id="controls">
+    <caption id="inventory-cap"></caption>
+    <thead>
+      <tr>
+        <th scope="col">Control</th><th scope="col">Kotlin route</th><th scope="col">Native command</th>
+        <th scope="col">Rust implementation</th><th scope="col">Decision</th><th scope="col">Scope and limits</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <noscript><p>Turn on JavaScript to browse the embedded tables.</p></noscript>
+  <p id="empty" hidden>No matching controls. Change the search or switch inventories.</p>
+  <nav class="pager" id="pagination" aria-label="Catalog pages" hidden>
+    <button type="button" class="clear" id="previous">Previous</button>
+    <span id="page-count"></span>
+    <button type="button" class="clear" id="next">Next</button>
+  </nav>
+  <details class="sources">
+    <summary>Source maps and evidence</summary>
+    <ul>
+      <li><a href="@@PHOTO_CONTROLS_SOURCE@@">Photo dedicated control map</a></li>
+      <li><a href="@@PHOTO_REGISTRY_SOURCE@@">Photo Browse registry map</a></li>
+      <li><a href="@@VIDEO_CONTROLS_SOURCE@@">Video dedicated controls and Browse registry map</a></li>
+    </ul>
+    <p>Local links open from a checkout. If you downloaded this page, use the copyable Source locations or the pinned upstream links. The captured registry may list commands that the current app or document disables. The diagrams and tables trace source behavior.</p>
+  </details>
+</main>
+<script id="catalog" type="application/json">@@CATALOG@@</script>
+<script>
+  const data = JSON.parse(document.getElementById("catalog").textContent);
+  const byId = (id) => document.getElementById(id);
+  const editorButtons = [...document.querySelectorAll("[data-editor]")];
+  const diagramButtons = [...document.querySelectorAll("[data-diagram]")];
+  const inventory = byId("inventory");
+  const decision = byId("decision");
+  const area = byId("area");
+  const search = byId("search");
+  const number = new Intl.NumberFormat("en");
+  const pageSize = 60;
+  let editor = "all";
+  let page = 0;
+
+  const visibleInventories = () => data.rows.filter((row) =>
+    (editor === "all" || row.editor === editor) &&
+    (inventory.value === "all" || row.inventory === inventory.value)
+  );
+
+  function rebuildAreas() {
+    const selected = area.value;
+    const areas = [...new Set(visibleInventories().map((row) => row.area))].sort();
+    area.replaceChildren(new Option("All areas", ""), ...areas.map((item) => new Option(item, item)));
+    area.value = areas.includes(selected) ? selected : "";
+  }
+
+  function render() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const pool = visibleInventories();
+    const matches = pool.filter((row) =>
+      (!area.value || row.area === area.value) &&
+      (decision.value === "all" || row.decision === (decision.value === "offered")) &&
+      terms.every((term) => row.search.includes(term))
+    );
+    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(page, pages - 1);
+    const first = page * pageSize;
+    const last = Math.min(first + pageSize, matches.length);
+    const labels = ["Kotlin route", "Native command", "Rust implementation", "Decision", "Scope and limits"];
+    byId("rows").innerHTML = matches.slice(first, last).map((row) => {
+      const [areaName, control, ...cells] = row.cells;
+      const kind = row.editor === "photo" ? "Photo" : "Video";
+      const values = cells.map((value, index) => {
+        const sources = index === 4 && row.references
+          ? `<details class="locations"><summary>Source locations</summary><ul>${row.references}</ul></details>`
+          : "";
+        return `<td data-label="${labels[index]}"${index === 3 && row.decision ? ' class="offered"' : ""}>${value}${sources}</td>`;
+      }).join("");
+      return `<tr><th scope="row"><span class="area editor-${row.editor}">${kind} · ${areaName}</span>${control}</th>${values}</tr>`;
+    }).join("");
+    byId("matches").textContent = `${number.format(matches.length)} of ${number.format(pool.length)} rows`;
+    byId("inventory-cap").textContent = inventory.value === "registry"
+      ? "Captured Browse entries. Session and bridge guards determine which commands can run."
+      : inventory.value === "all"
+      ? "Dedicated Hearth controls and captured Browse entries"
+      : "Dedicated Hearth controls, including parameter and gesture variants";
+    byId("pagination").hidden = pages <= 1;
+    byId("page-count").textContent = `Page ${page + 1} of ${pages}`;
+    byId("previous").disabled = page === 0;
+    byId("next").disabled = page + 1 >= pages;
+    byId("empty").hidden = matches.length > 0;
+  }
+
+  function filterChanged() {
+    page = 0;
+    rebuildAreas();
+    render();
+  }
+
+  function setEditor(next) {
+    editor = next;
+    editorButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.editor === editor)));
+    filterChanged();
+  }
+
+  editorButtons.forEach((button) => button.addEventListener("click", () => setEditor(button.dataset.editor)));
+  [inventory, decision, area].forEach((field) => field.addEventListener("change", filterChanged));
+  search.addEventListener("input", () => { page = 0; render(); });
+  byId("reset").addEventListener("click", () => {
+    search.value = "";
+    inventory.value = "controls";
+    decision.value = "all";
+    area.value = "";
+    setEditor("all");
+  });
+
+  function turnPage(offset) {
+    page += offset;
+    render();
+    document.querySelector("caption").scrollIntoView({ block: "center" });
+  }
+
+  byId("previous").addEventListener("click", () => turnPage(-1));
+  byId("next").addEventListener("click", () => turnPage(1));
+
+  function showDiagram(name) {
+    byId("diagram-slot").replaceChildren(byId(name + "-diagram").content.cloneNode(true));
+    diagramButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.diagram === name)));
+  }
+
+  diagramButtons.forEach((button) => button.addEventListener("click", () => showDiagram(button.dataset.diagram)));
+  document.querySelector(".flow").addEventListener("toggle", (event) => {
+    if (event.target.open && !byId("diagram-slot").firstElementChild) showDiagram("photo");
+  });
+  const revision = byId("revision");
+  revision.title = "Base Git revision " + revision.textContent;
+  revision.textContent = "Base " + revision.textContent.slice(0, 12);
+  filterChanged();
+</script>
+</body>
+</html>

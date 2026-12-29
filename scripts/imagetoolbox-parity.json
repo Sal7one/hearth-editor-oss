@@ -1,0 +1,536 @@
+{
+  "modules": {
+    "main": [
+      "⏳ Partial",
+      "B0",
+      "feature-home/",
+      "Project navigation exists; tool recents/favorites and customizable utility dashboard are missing."
+    ],
+    "root": [
+      "⏳ Partial",
+      "B0",
+      "core-navigation/",
+      "Owned routes exist; this is application infrastructure, not a processing feature."
+    ],
+    "single-edit": [
+      "⏳ Partial",
+      "B0",
+      "feature-photo/",
+      "Saved geometry, tones, layers and export exist; broader tools and complete phone profiles remain."
+    ],
+    "resize-convert": [
+      "⏳ Partial",
+      "B1",
+      "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+      "Single-image resize/convert only; no bounded multi-image recipe executor."
+    ],
+    "weight-resize": [
+      "⏳ Missing",
+      "B1",
+      "",
+      "No final-byte target compressor or impossible-target outcome; estimator is not a guarantee."
+    ],
+    "limits-resize": [
+      "⏳ Partial",
+      "B1",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/ResizeDraft.kt",
+      "One image with bounded dimensions; batch limits and reusable policies remain."
+    ],
+    "crop": [
+      "⏳ Partial",
+      "B0",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoCropScreen.kt",
+      "Rectangle/ratios/rotation paths; perspective correction, arbitrary shape crop and saved custom ratios remain."
+    ],
+    "filters": [
+      "⏳ Partial",
+      "B0",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoAdjustmentDraft.kt",
+      "Ten neutral partial adjustments plus B&W and layer filters; hundreds of algorithms, reorderable recipes and LUTs remain."
+    ],
+    "draw": [
+      "⏳ Partial",
+      "B2",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayerPanel.kt",
+      "Saved raster paint/layer paths; flood fill, healing, warp, brush families, shape/arrow workflow and broad device proof remain."
+    ],
+    "erase-background": [
+      "⏳ Partial",
+      "B4",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayerPanel.kt",
+      "Manual layer mask path only; no automatic segmentation or base-photo remover workflow."
+    ],
+    "image-preview": [
+      "⏳ Partial",
+      "B0",
+      "app/src/main/java/com/sal7one/heartheditor/PhotoPipeline.kt",
+      "Bounded imported-image preview; no dedicated RAW/PSD/DjVu/general image viewer."
+    ],
+    "compare": [
+      "⏳ Partial",
+      "B2",
+      "feature-compare/",
+      "Side-by-side/top-bottom/opacity/alignment/rulers/calibrated units; no SSIM/PSNR/diff engine, slide/toggle modes or report export."
+    ],
+    "load-net-image": [
+      "⏳ Missing",
+      "B5",
+      "feature-intake/",
+      "Intake pages exist but no live acquisition worker; links do not become core assets."
+    ],
+    "pick-color": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No image-coordinate eyedropper or copied color result; choosing a layer color is not sampling."
+    ],
+    "palette-tools": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No extracted palettes or palette-file interoperability."
+    ],
+    "palette-pdf": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No palette-document exporter."
+    ],
+    "delete-exif": [
+      "⏳ Partial",
+      "B1",
+      "app/src/main/java/com/sal7one/heartheditor/PhotoExportMetadata.kt",
+      "Export metadata/GPS policy exists; no dedicated batch stripping workflow or full metadata-device acceptance."
+    ],
+    "edit-exif": [
+      "⏳ Partial",
+      "B1",
+      "app/src/main/java/com/sal7one/heartheditor/PhotoExportMetadata.kt",
+      "No source-tag viewer/editor; export policy is not arbitrary EXIF editing."
+    ],
+    "image-stitch": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No vertical/horizontal join, spacing/alignment/fading or saved stitching recipe."
+    ],
+    "image-stacking": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No dedicated statistical/opacity stacking utility; editable layers are a different workflow."
+    ],
+    "image-splitting": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No grid/row/column output-set planner and multi-file publisher."
+    ],
+    "collage-maker": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No collage-layout tool; general photo layers do not provide a collage workflow."
+    ],
+    "watermarking": [
+      "⏳ Partial",
+      "B2",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayersScreen.kt",
+      "Text/image layers are reusable primitives; no repeat/stamp/timestamp/steganographic/batch watermark workflow."
+    ],
+    "markup-layers": [
+      "⏳ Partial",
+      "B2",
+      "editor-core/src/commonMain/kotlin/dev/hearth/editor/core/PhotoLayer.kt",
+      "Independent image/text/paint layers, order, opacity and masks in source; comprehensive tapped composition journeys remain."
+    ],
+    "image-cutting": [
+      "⏳ Partial",
+      "B2",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoCropScreen.kt",
+      "Single-image crop only; no repeatable multi-selection batch cutting utility."
+    ],
+    "gradient-maker": [
+      "⏳ Missing",
+      "B2",
+      "",
+      "No editable gradient generator or gradient overlay tool."
+    ],
+    "mesh-gradients": [
+      "⏳ Missing",
+      "B4",
+      "",
+      "No mesh gradient control points or renderer."
+    ],
+    "color-tools": [
+      "⏳ Partial",
+      "B4",
+      "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoToneControls.kt",
+      "Bounded hue/saturation only; no mixing/harmonies/color-space converter/wheels/scopes."
+    ],
+    "curves": [
+      "⏳ Missing",
+      "B4",
+      "",
+      "No saved channel curves, histogram/waveform/vectorscope or color wheels."
+    ],
+    "noise-generation": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No procedural noise generator."
+    ],
+    "texture-generation": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No preset texture generator."
+    ],
+    "fractal-generation": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No 2D/3D fractal generator."
+    ],
+    "photomosaic": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No tile-library photomosaic planner or renderer."
+    ],
+    "multi-frame-fusion": [
+      "⏳ Missing",
+      "B4",
+      "",
+      "No aligned multi-frame fusion, denoise or HDR stack backend."
+    ],
+    "compression-lab": [
+      "⏳ Missing",
+      "B1",
+      "",
+      "No multi-codec measured quality/size candidate comparison; reuse bounded current encoders first."
+    ],
+    "gif-tools": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No active animation-frame extraction/assembly/conversion; inherited FFmpeg operation alone is not an app consumer."
+    ],
+    "apng-tools": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No APNG decode/encode/merge tool."
+    ],
+    "webp-tools": [
+      "⏳ Partial",
+      "B3",
+      "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+      "Static lossy/lossless output exists; no animation conversion or frame tools."
+    ],
+    "jxl-tools": [
+      "⏳ Missing",
+      "B4",
+      "",
+      "No JXL/JPEG transcoder or animated JXL backend."
+    ],
+    "format-conversion": [
+      "⏳ Partial",
+      "B1",
+      "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+      "Static JPEG/PNG/WebP outputs only; AVIF/HEIF/JXL/TIFF/ICO and alternate encoders remain."
+    ],
+    "svg-maker": [
+      "⏳ Missing",
+      "B4",
+      "",
+      "No raster-to-vector tracing tool; SVG icon assets are not tracing."
+    ],
+    "pdf-tools": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No image-to-PDF or PDF manipulation consumer."
+    ],
+    "document-scanner": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No camera/page-boundary/perspective scanner or searchable-PDF journey."
+    ],
+    "recognize-text": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No active image OCR consumer; old Hearth wrappers are references only."
+    ],
+    "scan-qr-code": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "No scan/create/parse barcode workflow or verified result."
+    ],
+    "ai-tools": [
+      "⏳ Partial",
+      "B4",
+      "core-ai-models/",
+      "Optional editing-plan ranking is different from segmentation/upscale/denoise/depth image processing; D1 Android unavailable, Gemma phone inference unmeasured."
+    ],
+    "ascii-art": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No ASCII conversion/export utility."
+    ],
+    "base64-tools": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No user-facing encode/decode workflow; project serialization is not a toolbox consumer."
+    ],
+    "checksum-tools": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "Internal SHA/CRC validation exists; no arbitrary-file checksum comparison screen."
+    ],
+    "cipher": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No user-facing encryption/decryption utility."
+    ],
+    "archive-tools": [
+      "⏳ Missing",
+      "B3",
+      "",
+      "Hearth project ZIP is a constrained project format, not a general archive manager."
+    ],
+    "batch-rename": [
+      "⏳ Missing",
+      "B1",
+      "",
+      "No selected-file naming preview/executor; do not rename or delete originals without a concrete user flow."
+    ],
+    "duplicate-finder": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No exact or perceptual duplicate finder."
+    ],
+    "audio-cover-extractor": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "Video audio track editing exists, but no album-cover extraction tool."
+    ],
+    "wallpapers-export": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No installed-wallpaper extraction tool."
+    ],
+    "color-library": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No named-color library or searchable swatches."
+    ],
+    "shader-studio": [
+      "⏳ Missing",
+      "B4",
+      "",
+      "No editable GLSL shader/preset runtime; arbitrary code must not become a model command."
+    ],
+    "code-preview": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No syntax-highlighted source-code image exporter."
+    ],
+    "media-picker": [
+      "⏳ Partial",
+      "B1",
+      "app/src/main/java/com/sal7one/heartheditor/OsPickerLauncher.kt",
+      "System photo/file picker and share intake; no internal gallery, camera capture or select-folder batch flow."
+    ],
+    "quick-tiles": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No Android Quick Settings tool/capture tiles."
+    ],
+    "settings": [
+      "⏳ Partial",
+      "B0",
+      "core-model/src/commonMain/kotlin/dev/hearth/core/model/UserPreferences.kt",
+      "Language/reduced motion/autosave/grid preferences; upstream has many extra cosmetic/tool/storage policies."
+    ],
+    "help": [
+      "⏳ Missing",
+      "B0",
+      "",
+      "No searchable in-app task help tied to capability availability."
+    ],
+    "app-logs": [
+      "⏳ Partial",
+      "B0",
+      "feature-export/src/commonMain/kotlin/dev/hearth/feature/export/JobsScreen.kt",
+      "Export job events exist; no general logs viewer/export or app usage telemetry UI."
+    ],
+    "usage-statistics": [
+      "⏳ Missing",
+      "B5",
+      "",
+      "No user-facing usage statistics."
+    ],
+    "libraries-info": [
+      "⏳ Partial",
+      "B0",
+      "docs/oss-reuse.md",
+      "Repository provenance exists; no complete in-app license browser."
+    ],
+    "library-details": [
+      "⏳ Partial",
+      "B0",
+      "docs/oss-reuse.md",
+      "Repository reuse records exist; no per-library app detail page."
+    ],
+    "easter-egg": [
+      "⏳ Missing",
+      "Optional",
+      "",
+      "No equivalent; optional decoration, not an editing-priority gate."
+    ]
+  },
+  "routes": {
+    "LibraryDetails": "library-details",
+    "LibrariesInfo": "libraries-info",
+    "AppLogs": "app-logs",
+    "Help": "help",
+    "UsageStatistics": "usage-statistics",
+    "Settings": "settings",
+    "EasterEgg": "easter-egg",
+    "Main": "main",
+    "SingleEdit": "single-edit",
+    "ResizeAndConvert": "resize-convert",
+    "WeightResize": "weight-resize",
+    "Crop": "crop",
+    "Filter": "filters",
+    "Draw": "draw",
+    "Cipher": "cipher",
+    "EraseBackground": "erase-background",
+    "ImagePreview": "image-preview",
+    "ImageStitching": "image-stitch",
+    "LoadNetImage": "load-net-image",
+    "PickColorFromImage": "pick-color",
+    "PaletteTools": "palette-tools",
+    "DeleteExif": "delete-exif",
+    "Compare": "compare",
+    "LimitResize": "limits-resize",
+    "PdfTools": "pdf-tools",
+    "RecognizeText": "recognize-text",
+    "GradientMaker": "gradient-maker",
+    "Watermarking": "watermarking",
+    "GifTools": "gif-tools",
+    "ApngTools": "apng-tools",
+    "ArchiveTools": "archive-tools",
+    "JxlTools": "jxl-tools",
+    "SvgMaker": "svg-maker",
+    "FormatConversion": "format-conversion",
+    "DocumentScanner": "document-scanner",
+    "ScanQrCode": "scan-qr-code",
+    "ImageStacking": "image-stacking",
+    "ImageSplitting": "image-splitting",
+    "ColorTools": "color-tools",
+    "WebpTools": "webp-tools",
+    "NoiseGeneration": "noise-generation",
+    "CollageMaker": "collage-maker",
+    "MarkupLayers": "markup-layers",
+    "Base64Tools": "base64-tools",
+    "ChecksumTools": "checksum-tools",
+    "MeshGradients": "mesh-gradients",
+    "EditExif": "edit-exif",
+    "ImageCutter": "image-cutting",
+    "AudioCoverExtractor": "audio-cover-extractor",
+    "WallpapersExport": "wallpapers-export",
+    "AsciiArt": "ascii-art",
+    "AiTools": "ai-tools",
+    "ColorLibrary": "color-library",
+    "ShaderStudio": "shader-studio",
+    "TextureGeneration": "texture-generation",
+    "BatchRename": "batch-rename",
+    "DuplicateFinder": "duplicate-finder",
+    "Curves": "curves",
+    "Photomosaic": "photomosaic",
+    "MultiFrameFusion": "multi-frame-fusion",
+    "CompressionLab": "compression-lab",
+    "PalettePdfTool": "palette-pdf",
+    "CodePreview": "code-preview",
+    "Gallery": "media-picker",
+    "FractalGeneration": "fractal-generation"
+  },
+  "filter_analogues": {
+    "Exposure": "EXPOSURE",
+    "Contrast": "CONTRAST",
+    "HighlightsAndShadows": "HIGHLIGHTS + SHADOWS",
+    "Saturation": "SATURATION",
+    "Hue": "HUE",
+    "Sepia": "SEPIA",
+    "Negative": "INVERT",
+    "Grayscale": "GRAYSCALE",
+    "BlackAndWhite": "base B&W choice",
+    "GaussianBlur": "BLUR",
+    "Sharpen": "SHARPEN"
+  },
+  "readme_analogues": {
+    "saturation": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "contrast": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "exposure": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "hue": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "black and white": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "sharpen": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "highlights and shadows": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "sepia tone": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "color inversion": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "gaussian blur": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoFilterCatalog.kt",
+    "applying filter chains (500+ various filters)": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoAdjustmentDraft.kt",
+    "adding stickers and text (markup layers mode)": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayersScreen.kt",
+    "exif metadata editing/deleting": "app/src/main/java/com/sal7one/heartheditor/PhotoExportMetadata.kt",
+    "image resizing": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/ResizeDraft.kt",
+    "width changing": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/ResizeDraft.kt",
+    "height changing": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/ResizeDraft.kt",
+    "resize retaining aspect ratio": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/ResizeDraft.kt",
+    "quality compressing": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "regular crop": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoCropScreen.kt",
+    "crop by aspect ratio": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoCropRatioRail.kt",
+    "free rotation crop": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoStraightenControl.kt",
+    "comparing images": "feature-compare/",
+    "transparency": "feature-compare/",
+    "side by side": "feature-compare/",
+    "rotating": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoCropFooter.kt",
+    "flipping": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoCropFooter.kt",
+    "saving to any specific folder": "app/src/main/java/com/sal7one/heartheditor/OsPickerLauncher.kt",
+    "undo and redo history in editing tools": "editor-core/src/commonMain/kotlin/dev/hearth/editor/core/PhotoEditBatch.kt",
+    "in app language changing": "feature-settings/",
+    "tool search, favorites and recently used tools": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoToolsSheet.kt",
+    "jpeg": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "jpg": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "png lossless": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "webp": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "drawing on image/background": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayerPanel.kt",
+    "watermarking": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayersScreen.kt",
+    "pen": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayerPanel.kt",
+    "by drawing": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoLayerPanel.kt"
+  },
+  "settings_analogues": {
+    "screensSearchEnabled": "feature-photo/src/commonMain/kotlin/dev/hearth/feature/photo/PhotoToolsSheet.kt"
+  },
+  "formats_analogues": {
+    "JPG": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "JPEG": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "PNG Lossless": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "WEBP Lossless": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt",
+    "WEBP Lossy": "app/src/main/java/com/sal7one/heartheditor/PhotoExportEncoding.kt"
+  }
+}

@@ -1,0 +1,7 @@
+# Isolated host reference only; no Android runtime or APK dependency.
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.27.1
+sentence-transformers==6.3.0
+pillow==13.0.0
+soundfile==0.14.0

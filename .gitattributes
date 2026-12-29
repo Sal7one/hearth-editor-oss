@@ -1,0 +1,17 @@
+* text=auto
+*.bat text eol=crlf
+gradlew text eol=lf
+*.sh text eol=lf
+*.jar binary
+*.ttf binary
+*.wav binary
+*.mp4 binary
+*.jpg binary
+*.png binary
+# Preserve the exact upstream license texts and files covered by the source ledger.
+**/legacy/** -text -whitespace
+**/*OFL.txt -text -whitespace
+third_party/notices/** -text -whitespace
+
+# Empty trailing fields are meaningful in the engine inventory.
+docs/proof/engine-inventory.tsv whitespace=-blank-at-eol

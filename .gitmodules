@@ -1,0 +1,9 @@
+[submodule "craft-filmcraft"]
+	path = third_party/craft/filmcraft
+	url = https://github.com/artcraft-android/filmcraft-android.git
+[submodule "craft-photocraft"]
+	path = third_party/craft/photocraft
+	url = https://github.com/morte2437/photocraft-android.git
+[submodule "craft-android-suite"]
+	path = third_party/craft/artcraft-android
+	url = https://github.com/MostafaXS1/artcraft-android.git
