@@ -7,11 +7,14 @@ on:
     paths:
       - .gitmodules
       - third_party/craft/**
-      - backends/craft/**
+      - app/build.gradle.kts
+      - core-craft/build.gradle.kts
+      - backends/craft/sources.lock.json
+      - backends/craft/patches/**
       - backends/craft-native/**
       - scripts/craft-backends.py
       - scripts/build-craft-backends.py
-      - .github/workflows/android-source.yml
+      - scripts/prepare-d3-runtime-source.py
       - .github/workflows/build-android.yml
       - core-ai-models/src/main/cpp/**
       - core-ai-models/build.gradle.kts
@@ -19,11 +22,14 @@ on:
     paths:
       - .gitmodules
       - third_party/craft/**
-      - backends/craft/**
+      - app/build.gradle.kts
+      - core-craft/build.gradle.kts
+      - backends/craft/sources.lock.json
+      - backends/craft/patches/**
       - backends/craft-native/**
       - scripts/craft-backends.py
       - scripts/build-craft-backends.py
-      - .github/workflows/android-source.yml
+      - scripts/prepare-d3-runtime-source.py
       - .github/workflows/build-android.yml
       - core-ai-models/src/main/cpp/**
       - core-ai-models/build.gradle.kts
