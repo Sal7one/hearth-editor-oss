@@ -93,10 +93,12 @@ if(ANDROID AND ANDROID_ABI STREQUAL "arm64-v8a")
         FetchContent_Declare(
             hearth_vulkan_headers
             URL https://github.com/KhronosGroup/Vulkan-Headers/archive/d277a0a3cda9c682708c93279f0c72cd6b0ae3f3.tar.gz
+            URL_HASH SHA256=cda011ecf44c32e281f11662933a02b42d5e1277243ebb2f1ebef8ee35876aae
         )
         FetchContent_Declare(
             hearth_spirv_headers
             URL https://github.com/KhronosGroup/SPIRV-Headers/archive/f6f78c717057ac7f5f3ea021f3f962aaf9d4da7e.tar.gz
+            URL_HASH SHA256=310e2629c52ec63e37dcb01588283a685b639d4c01522bc91b282fd3b737c581
         )
         FetchContent_GetProperties(hearth_vulkan_headers)
         if(NOT hearth_vulkan_headers_POPULATED)
@@ -198,6 +200,7 @@ if(ANDROID AND ANDROID_ABI STREQUAL "arm64-v8a")
         FetchContent_Declare(
             hearth_opencl_headers
             URL https://github.com/KhronosGroup/OpenCL-Headers/archive/669be0b6da0d23988025586045d9514d5a893bcd.tar.gz
+            URL_HASH SHA256=10932a31d482566e15d4532e1530d7e0567f3f31ef8d1b6d5b6e40da9489f876
         )
         FetchContent_GetProperties(hearth_opencl_headers)
         if(NOT hearth_opencl_headers_POPULATED)

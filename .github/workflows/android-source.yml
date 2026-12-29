@@ -12,6 +12,9 @@ on:
       - scripts/craft-backends.py
       - scripts/build-craft-backends.py
       - .github/workflows/android-source.yml
+      - .github/workflows/build-android.yml
+      - core-ai-models/src/main/cpp/**
+      - core-ai-models/build.gradle.kts
   pull_request:
     paths:
       - .gitmodules
@@ -21,6 +24,9 @@ on:
       - scripts/craft-backends.py
       - scripts/build-craft-backends.py
       - .github/workflows/android-source.yml
+      - .github/workflows/build-android.yml
+      - core-ai-models/src/main/cpp/**
+      - core-ai-models/build.gradle.kts
 
 permissions:
   contents: read

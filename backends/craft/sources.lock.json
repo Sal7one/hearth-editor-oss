@@ -7,9 +7,9 @@
       "id": "filmcraft",
       "role": "video-engine",
       "path": "third_party/craft/filmcraft",
-      "url": "https://github.com/artcraft-android/filmcraft-android.git",
-      "revision": "d17a7bfd12b19faf4c3a30191c0dc0c037b2fe1c",
-      "capturedBranch": "hearth/upstream-20261126",
+      "url": "https://github.com/Sal7one/hearth-filmcraft.git",
+      "revision": "8dd696a105514b9000f1d5815e8a9bb86c4a3790",
+      "capturedBranch": "main",
       "rootLicense": "MIT OR Apache-2.0",
       "trackedFiles": 967,
       "filesSha256": {
@@ -35,20 +35,20 @@
         "revision": "9dcac6181758dd094680915cf374d275b4a6d01c",
         "mergedAt": "2026-11-26"
       },
-      "mergedCopy": {
-        "where": "authorized mirror configured through HEARTH_CRAFT_MIRROR",
-        "repository": "admin/hearth-filmcraft",
-        "branch": "main",
-        "note": "The port repository in url does not have these merge commits; fetch them from here."
-      }
+      "androidPort": {
+        "url": "https://github.com/artcraft-android/filmcraft-android.git",
+        "revision": "c41b58467edd28d098336286528159b24c5203b5"
+      },
+      "release012Revision": "d17a7bfd12b19faf4c3a30191c0dc0c037b2fe1c",
+      "provenance": "Reconstructed from the Android port and upstream sources. Matches the file count and every listed hash. Original merge object unavailable."
     },
     {
       "id": "photocraft",
       "role": "photo-engine",
       "path": "third_party/craft/photocraft",
-      "url": "https://github.com/morte2437/photocraft-android.git",
-      "revision": "3f7d1641261c80896bdcf745a546a08b8316bf6d",
-      "capturedBranch": "hearth/upstream-20261126",
+      "url": "https://github.com/Sal7one/hearth-photocraft.git",
+      "revision": "129f8c820dc4983df4e6df0bf23ee3f835e1344b",
+      "capturedBranch": "main",
       "rootLicense": "MIT OR Apache-2.0",
       "trackedFiles": 3488,
       "filesSha256": {
@@ -72,12 +72,12 @@
         "revision": "984c304b207532828392759716486ab2eae754a2",
         "mergedAt": "2026-11-26"
       },
-      "mergedCopy": {
-        "where": "authorized mirror configured through HEARTH_CRAFT_MIRROR",
-        "repository": "admin/hearth-photocraft",
-        "branch": "main",
-        "note": "The port repository in url does not have these merge commits; fetch them from here."
-      }
+      "androidPort": {
+        "url": "https://github.com/morte2437/photocraft-android.git",
+        "revision": "60fa59533e143aef37fac1011d6801c5f6b7e964"
+      },
+      "release012Revision": "3f7d1641261c80896bdcf745a546a08b8316bf6d",
+      "provenance": "Reconstructed from the Android port and upstream sources. Matches the file count and every listed hash. Original merge object unavailable."
     },
     {
       "id": "artcraft-android-suite",

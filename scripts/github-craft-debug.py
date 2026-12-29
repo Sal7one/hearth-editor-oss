@@ -155,6 +155,7 @@ def write_init(with_d3=False):
     WORK.mkdir(parents=True, exist_ok=True)
     init = WORK / ("check-d3.gradle" if with_d3 else "check.gradle")
     script = """gradle.beforeProject { p ->
+    if (p.path in [':app', ':core-craft']) p.ext.hearthPinnedCraft = true
     if (p.path == ':core-craft') {
         p.afterEvaluate {
             def github = p.rootProject.file('.gradle/github')

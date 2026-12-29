@@ -1,5 +1,6 @@
 // Opt-in for scripts/prepare-pinned-release.py only. Normal builds use sources.
 gradle.beforeProject { p ->
+    if (p.path in [':app', ':core-craft']) p.ext.hearthPinnedCraft = true
     def pinned = p.rootProject.file('.gradle/github')
     if (p.path == ':core-craft') {
         p.pluginManager.withPlugin('com.android.library') {

@@ -13,6 +13,7 @@ require(!d3Experimental || d3Prototype) { "D3 experimental inference requires he
 android {
     namespace = "dev.hearth.core.ai.models"
     compileSdk = 36
+    ndkVersion = "27.0.12077973"
     buildFeatures { buildConfig = true }
     defaultConfig {
         minSdk = 28
@@ -48,7 +49,12 @@ android {
             }
         }
     }
-    if (d3Prototype) externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt") } }
+    if (d3Prototype) externalNativeBuild {
+        cmake {
+            version = "3.22.1"
+            path = file("src/main/cpp/CMakeLists.txt")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

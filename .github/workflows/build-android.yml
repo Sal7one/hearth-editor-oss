@@ -20,7 +20,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: ${{ inputs.from_source && 240 || 60 }}
     outputs:
       sha256: ${{ steps.apk.outputs.sha256 }}
     env:
@@ -64,7 +64,9 @@ jobs:
       - name: Prepare locked native dependencies and D3 source
         if: inputs.from_source
         run: |
-          cargo fetch --locked --manifest-path backends/craft-native/Cargo.toml
+          df -h .
+          cargo fetch --locked --manifest-path backends/craft-native/Cargo.toml \
+            --target x86_64-unknown-linux-gnu --target aarch64-linux-android
           cargo install cargo-ndk --version 4.1.2 --locked
           python3 scripts/prepare-d3-runtime-source.py fetch "$RUNNER_TEMP/llama"
           python3 scripts/prepare-d3-runtime-source.py verify "$RUNNER_TEMP/llama"

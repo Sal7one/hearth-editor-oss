@@ -13,7 +13,9 @@ val craftLock = providers.fileContents(rootProject.layout.projectDirectory.file(
 val craftSources = (JsonSlurper().parseText(craftLock.get()) as Map<*, *>)["sources"] as List<*>
 fun craftRevision(id: String): String {
     val source = craftSources.filterIsInstance<Map<*, *>>().single { it["id"] == id }
-    val revision = source["revision"] as String
+    // Report the source revision of the library that actually shipped in this variant.
+    val key = if (project.extra.has("hearthPinnedCraft")) "release012Revision" else "revision"
+    val revision = source[key] as String
     require(revision.matches(Regex("[0-9a-f]{40}")))
     return "\"$revision\""
 }

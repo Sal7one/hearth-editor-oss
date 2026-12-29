@@ -4,7 +4,6 @@ import argparse
 import configparser
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -37,33 +36,10 @@ def fetch(source):
     if not incomplete_checkout(path):
         return
     check_gitlink(source)
-    update = ["git", "-C", str(ROOT), "submodule", "update", "--init", "--checkout", "--", source["path"]]
-    if subprocess.run(update).returncode == 0:
-        return
-    merged = source.get("mergedCopy")
-    if not merged:
-        raise ValueError(f"{source['id']}: could not fetch the pinned submodule from origin")
-    mirror = os.environ.get("HEARTH_CRAFT_MIRROR")
-    if not mirror:
-        raise ValueError(f"{source['id']}: set HEARTH_CRAFT_MIRROR to fetch the pinned merge commit")
-    if not (path / ".git").exists() or not incomplete_checkout(path):
-        raise ValueError(f"{source['id']}: could not initialize an empty submodule for mirror fetch")
-    if git(path, "remote", "get-url", "origin").removesuffix(".git") != source["url"].removesuffix(".git"):
-        raise ValueError(f"{source['id']}: unexpected origin; preserving checkout")
-    url = f"{mirror.rstrip('/')}/{merged['repository']}.git"
-    # A one-shot fetch keeps the mirror URL out of Git configuration and error output.
-    result = subprocess.run(
-        ["git", "-C", str(path), "fetch", "--no-tags", "--", url, f"refs/heads/{merged['branch']}"],
-        capture_output=True,
-    )
-    if result.returncode:
-        raise ValueError(f"{source['id']}: mirror fetch failed; check HEARTH_CRAFT_MIRROR and access")
-    revision = source["revision"]
-    if subprocess.run(
-        ["git", "-C", str(path), "cat-file", "-e", f"{revision}^{{commit}}"], capture_output=True,
-    ).returncode:
-        raise ValueError(f"{source['id']}: the fetched branch does not contain the pinned commit")
-    git(path, "checkout", "--detach", revision)
+    subprocess.run([
+        "git", "-C", str(ROOT), "submodule", "update", "--init", "--depth", "1",
+        "--checkout", "--", source["path"],
+    ], check=True)
 
 
 def verify(source, apply_missing_patch=False):
@@ -78,6 +54,8 @@ def verify(source, apply_missing_patch=False):
     check_gitlink(source)
     tracked = git(path, "ls-files", "-z").split("\0")
     tracked = [name for name in tracked if name]
+    if len(tracked) != source["trackedFiles"]:
+        raise ValueError(f"{source['id']}: tracked file count differs from source lock")
     missing = [name for name in tracked if not (path / name).exists()]
     if missing:
         raise ValueError(f"{source['id']}: incomplete checkout ({len(missing)} missing tracked paths)")
