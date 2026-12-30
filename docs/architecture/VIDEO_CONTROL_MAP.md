@@ -1,5 +1,7 @@
 # Video controls and FilmCraft implementations
 
+For the current command inventory, mobile picker and Workshop menu checks, see the [Craft capability audit](CRAFT_CAPABILITIES.md). The historical tables below describe earlier builds.
+
 ## Timeline Chat → Edit tools · 28 December 2026
 
 | Group | Native commands | Preview and eligibility |

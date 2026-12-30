@@ -61,12 +61,12 @@ internal fun craftToolsForPanel(state: CraftWorkspaceState): List<CraftTool> =
                     tool.id.contains("volume", true) ||
                     tool.id.contains("gain", true)
             CraftPanel.TEXT ->
-                if (state.photo) tool.category == "Type" || tool.id.startsWith("layer.new.type") || tool.id == "type.create"
+                if (state.photo) tool.category == "Type" || tool.id.startsWith("layer.new.type") || tool.id.startsWith("type.")
                 else
                     tool.category == "Graphics and Titles" ||
                         tool.id.startsWith("captions.") ||
                         tool.id.startsWith("transcript.")
-            CraftPanel.LAYERS -> tool.category == "Layer"
+            CraftPanel.LAYERS -> tool.category == "Layer" || (state.photo && tool.id.startsWith("layer."))
             CraftPanel.TIMELINE -> tool.category in setOf("Clip", "Sequence", "Markers")
             CraftPanel.TOOLS -> true
             CraftPanel.EXPORT -> false

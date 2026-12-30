@@ -13,7 +13,8 @@ fun selectExportableLayers(layers: List<CraftLayer>, visibleOnly: Boolean): List
             continue
         }
         if (visibleOnly && !layer.visible) continue
-        if (layer.type.equals("Adjustment", ignoreCase = true) || layer.id.toULongOrNull() == null) continue
+        // Both live adjustments and filters depend on the backdrop and have no standalone pixels.
+        if (layer.type.equals("Adjustment", true) || layer.type.equals("Filter", true) || layer.id.toULongOrNull() == null) continue
         result += layer
     }
     return result

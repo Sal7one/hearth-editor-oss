@@ -88,6 +88,8 @@ private val hiddenToolSuffixes = listOf(
  */
 internal fun craftIsUsefulMobileTool(tool: CraftTool): Boolean {
     val id = tool.id
+    if (id.startsWith("channel.load.slot") || id.startsWith("channel.target.slot") ||
+        id == "channel.toggleColors" || id == "view.showActiveLayerOnly") return true
     if (id in hiddenToolExact) return false
     if (hiddenToolPrefixes.any { id.startsWith(it) }) return false
     if (hiddenToolSuffixes.any { id.endsWith(it) }) return false
@@ -122,11 +124,13 @@ internal fun craftPickerTools(
     editedOnly: Boolean,
     includeDesktopUtility: Boolean = false,
 ): List<CraftTool> {
-    val search = query.trim()
+    val terms = query.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
     return tools.filter { tool ->
         (includeDesktopUtility || craftIsUsefulMobileTool(tool) || tool.id in stagedIds) &&
             (group == null || craftToolGroup(tool) == group) &&
             (!editedOnly || tool.id in stagedIds) &&
-            (search.isEmpty() || "${tool.title} ${tool.id} ${tool.path}".contains(search, true))
+            terms.all { term ->
+                tool.title.contains(term, true) || tool.id.contains(term, true) || tool.path.contains(term, true)
+            }
     }
 }

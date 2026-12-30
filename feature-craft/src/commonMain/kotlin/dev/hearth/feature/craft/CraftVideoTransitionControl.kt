@@ -111,6 +111,15 @@ internal fun CraftVideoTransitionControl(
                     CraftVideoTransitionFamily.DISSOLVE -> state.text("Dissolve", "تلاشي", "溶解")
                     CraftVideoTransitionFamily.WIPE -> state.text("Wipe", "مسح", "擦除")
                     CraftVideoTransitionFamily.SLIDE -> state.text("Slide", "انزلاق", "滑动")
+                    CraftVideoTransitionFamily.ANIMATION -> state.text("Animation", "حركة", "动画")
+                    CraftVideoTransitionFamily.GRUNGE -> state.text("Grunge & distort", "تشويش وتشويه", "颗粒和扭曲")
+                    CraftVideoTransitionFamily.IMMERSIVE -> state.text("VR", "واقع افتراضي", "全景")
+                    CraftVideoTransitionFamily.LIGHTS -> state.text("Light & blur", "إضاءة وضبابية", "光效和模糊")
+                    CraftVideoTransitionFamily.SMART -> state.text("Smart", "ذكي", "智能")
+                    CraftVideoTransitionFamily.TEXT -> state.text("Text", "نص", "文字")
+                    CraftVideoTransitionFamily.TRANSFORMERS -> state.text("Transform", "تحويل", "变换")
+                    CraftVideoTransitionFamily.LEGACY -> state.text("Legacy", "قديمة", "旧版")
+                    CraftVideoTransitionFamily.OBSOLETE -> state.text("Archive", "الأرشيف", "归档")
                 }
                 HearthChoiceChip(label, family == option.name, { family = option.name },
                     Modifier.hearthTag("craft.transition.family.${option.name.lowercase()}"))
@@ -133,6 +142,7 @@ internal fun CraftVideoTransitionControl(
                     CraftVideoTransitionEffect.IRIS_DIAMOND -> state.text("Diamond iris", "فتحة ماسية", "菱形光圈")
                     CraftVideoTransitionEffect.PUSH -> state.text("Push", "دفع", "推入")
                     CraftVideoTransitionEffect.SLIDE -> state.text("Slide", "انزلاق", "滑动")
+                    else -> effect.displayName
                 }
                 HearthChoiceChip(name, ownDraft && draft.effect == effect, {
                     stage(draft.withEffect(effect, draft.color ?: CraftVideoTransitionColor.valueOf(chosenColor)))

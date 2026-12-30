@@ -7,13 +7,29 @@ import kotlinx.serialization.json.*
 
 /** Durable cards store menu choices. Native commands and document identifiers stay on the device. */
 @Serializable
-data class WorkshopNativeChoice(val id: String, val label: String, val text: String? = null)
+data class WorkshopNativeChoice(
+    val id: String,
+    val label: String,
+    val text: String? = null,
+    val settings: JsonObject = JsonObject(emptyMap()),
+) {
+    val reviewLabel: String
+        get() = if (settings.isEmpty()) label else
+            "$label · " + settings.entries.joinToString { (key, value) -> "$key ${(value as? JsonPrimitive)?.content ?: value}" }
+}
 
 internal fun WorkshopCard.Native.validSelection() =
     target.length in 1..128 && choices.size in 1..4 &&
         choices.map { it.id }.distinct().size == choices.size &&
         choices.all {
             it.id.length in 1..124 && it.label.length in 1..160 &&
+                it.settings.size <= 24 && it.settings.all { (key, value) ->
+                    key.length in 1..48 && when (value) {
+                        is JsonArray -> value.validPoint()
+                        is JsonPrimitive -> value !is JsonNull && value.content.length in 1..64
+                        else -> false
+                    }
+                } &&
                 (it.text == null || (it.text.isNotBlank() && it.text.length <= 100 && it.text.none(Char::isISOControl)))
         }
 
@@ -28,7 +44,9 @@ class WorkshopNativeMenu private constructor(
 ) {
     private class Entry(
         val id: String, val group: String, val label: String, val family: String,
-        val title: Boolean, val alone: Boolean, val resolve: (String) -> CraftAgentStep,
+        val title: Boolean, val alone: Boolean, val controls: JsonObject = JsonObject(emptyMap()),
+        val requiresSettings: Boolean = false,
+        val resolve: (WorkshopNativeChoice) -> CraftAgentStep,
     )
 
     /** Local metadata. The provider only sees the public projection in list_edits. */
@@ -45,6 +63,8 @@ class WorkshopNativeMenu private constructor(
                     put("group", entry.group)
                     put("label", entry.label)
                     put("family", entry.family)
+                    if (entry.requiresSettings) put("requires_settings", true)
+                    if (entry.controls.isNotEmpty()) put("controls", entry.controls)
                     if (entry.title) put("requires_text", true)
                     if (entry.alone) put("standalone", true)
                 }
@@ -61,7 +81,11 @@ class WorkshopNativeMenu private constructor(
         }
         check(resolved.map { it.family }.distinct().size == resolved.size &&
             (resolved.size == 1 || resolved.none { it.alone })) { "Preview these changes separately." }
-        val steps = resolved.mapIndexed { index, entry -> entry.resolve(card.choices[index].text.orEmpty()) }
+        val steps = resolved.mapIndexed { index, entry ->
+            val choice = card.choices[index]
+            check(validControls(entry.controls, choice.settings)) { error }
+            entry.resolve(choice)
+        }
         if (timeline != null) check(CraftVideoTools.commands(steps, timeline).size in 1..128) {
             "These choices can't be combined. Preview them separately."
         }
@@ -69,6 +93,12 @@ class WorkshopNativeMenu private constructor(
     }
 
     companion object {
+        private fun liveEntries(toolbox: CraftAgentToolbox) = toolbox.registry.map { option ->
+            Entry(option.id, option.group, option.label, option.id, false, option.standalone, option.controls, option.requiresSettings) {
+                option.step(it.settings)
+            }
+        }
+
         fun video(target: String, toolbox: CraftAgentToolbox, timeline: CraftTimeline): WorkshopNativeMenu {
             val palette = CraftVideoPalette(timeline, toolbox)
             val choices = VideoEditGroup.entries.flatMap { group ->
@@ -82,8 +112,8 @@ class WorkshopNativeMenu private constructor(
                     Entry(option.id, group.name.lowercase(), option.label.take(160), family,
                         group == VideoEditGroup.TITLES, group == VideoEditGroup.SPEED ||
                             group == VideoEditGroup.TRIM || group == VideoEditGroup.TIMELINE ||
-                            option.toolId == CraftAudioCrossfades.TOOL) { text ->
-                        palette.step(group, option.id, text)
+                            option.toolId == CraftAudioCrossfades.TOOL) { choice ->
+                        palette.step(group, option.id, choice.text.orEmpty())
                     }
                 }
             }
@@ -91,7 +121,7 @@ class WorkshopNativeMenu private constructor(
             val recipes = if (clip == null || timeline.soundOnlySelection) emptySet() else
                 toolbox.tools.filter { it.ranged != null && (clip.gainTarget != null || it.id !in setOf("volume", "mute")) }
                     .mapTo(mutableSetOf()) { it.id }
-            return WorkshopNativeMenu(false, target, choices, recipes, timeline)
+            return WorkshopNativeMenu(false, target, choices + liveEntries(toolbox), recipes, timeline)
         }
 
         fun photo(target: String, toolbox: CraftAgentToolbox): WorkshopNativeMenu {
@@ -99,7 +129,7 @@ class WorkshopNativeMenu private constructor(
                 .map { it.wireId }.toSet()
             val choices = buildList {
                 for (tool in toolbox.tools) {
-                    if (tool.text || tool.targets.isNotEmpty() || tool.id == "vectorize") continue
+                    if (tool.id.startsWith("live_") || tool.text || tool.targets.isNotEmpty() || tool.id == "vectorize") continue
                     fun addOption(option: String, edits: List<CraftProposedEdit>) {
                         // Compound edits need the recipe editor so users cannot disable setup commands separately.
                         if (edits.size != 1 || edits.any { it.shared }) return
@@ -121,7 +151,7 @@ class WorkshopNativeMenu private constructor(
                     }
                 }
             }
-            return WorkshopNativeMenu(true, target, choices.distinctBy { it.id },
+            return WorkshopNativeMenu(true, target, (choices + liveEntries(toolbox)).distinctBy { it.id },
                 toolbox.tools.map { it.id }.intersect(recipes),
                 options = toolbox.tools.mapNotNull { tool ->
                     val param = tool.parameter as? CraftAgentParameter.Choice ?: return@mapNotNull null

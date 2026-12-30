@@ -22,7 +22,7 @@ photocraft-text = { path = "../../third_party/craft/photocraft/crates/text" }
 photocraft-automation = { path = "../../third_party/craft/photocraft/crates/automation" }
 photocraft-io = { path = "../../third_party/craft/photocraft/crates/io" }
 # PhotoCraft's codecs moved to craft-libs; same commit as PhotoCraft's own workspace pins.
-photocraft-codecs = { package = "craft-image-codecs", git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
+photocraft-codecs = { package = "craft-image-codecs", git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
 photocraft-ops = { path = "../../third_party/craft/photocraft/crates/ops" }
 filmcraft-engine = { path = "../../third_party/craft/filmcraft/crates/engine", features = ["whisper", "neural-voices"] }
 filmcraft-media = { path = "../../third_party/craft/filmcraft/crates/media" }
@@ -31,15 +31,15 @@ filmcraft-time = { path = "../../third_party/craft/filmcraft/crates/time" }
 # craft-pdf's vendored Hayro/Krilla/Vello trees. A dependency's [patch] section does not reach this workspace,
 # so these repeat PhotoCraft's own pins (same craft-libs revision as its craft-pdf).
 [patch.crates-io]
-hayro = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-vello_common = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
-vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "5d2c8bdcf48efc94ba0d07bc684ac13f4fcc9e5a" }
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+vello_common = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
+vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "a7a019e1a4b923a2cd3d75f367214e3d56f92c6f" }
 
 [profile.dev]
 debug = 0

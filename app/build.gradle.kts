@@ -6,6 +6,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 // Automation snapshots, batch recipes and command traces identify the verified engine revision.
@@ -83,8 +84,8 @@ android {
         applicationId = "com.sal7one.heartheditor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.1.3"
+        versionCode = 5
+        versionName = "0.1.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PHOTOCRAFT_REVISION", craftRevision("photocraft"))
         buildConfigField("String", "FILMCRAFT_REVISION", craftRevision("filmcraft"))

@@ -73,7 +73,7 @@ object CraftPhotoTools {
 
     private val registryPrefixes = listOf("image.adjustments.", "image.auto", "filter.")
     private val registryExcluded = setOf(
-        "filter.lastFilter", "filter.blur.average", "filter.video.ntscColors", "image.adjustments.colorLookup.list",
+        "filter.lastFilter", "filter.blur.average", "filter.distort.displace", "filter.video.ntscColors", "image.adjustments.colorLookup.list",
     )
     private val registryDescriptions = mapOf(
         "image.autoTone" to "Fix the tones automatically",
@@ -98,17 +98,39 @@ object CraftPhotoTools {
         workshopFormats: Boolean = false,
         localInstruction: String? = null,
     ): CraftAgentToolbox {
-        val all = tools(catalog, context, workshopFormats, localInstruction)
-        if (localInstruction == null || all.size <= 48) return CraftAgentToolbox(groups, all)
+        val curated = tools(catalog, context, workshopFormats, localInstruction)
+        val registry = CraftPhotoRegistryChoices.build(catalog, context)
+        val all = curated + registry.groupBy { it.group }.flatMap { (category, options) ->
+            val (group, description) = when (category) {
+                "filter_layers" -> DETAIL to "Add an editable blur, sharpen, noise or effects filter layer"
+                "adjustment_layers" -> LIGHT to "Add an editable light, color, clarity, grain or RAW adjustment layer"
+                "layer_styles" -> DESIGN to "Style the active layer with shadows, glow, strokes, bevels and overlays"
+                "layer_controls" -> DETAIL to "Edit active filters or adjustments"
+                "selection" -> CUTOUT to "Change the selection, select the sky or the focused area"
+                "adjustments" -> COLOR to "Adjust the photo's colors and tones"
+                "design" -> DESIGN to "Change dynamic text or round shape corners"
+                else -> STYLE to "Apply an artistic, distortion, lighting, blur, noise or sharpening filter"
+            }
+            options.filterNot { choice -> curated.any { choice.edit.commandId in it.commandIds } }
+                .decisionTools(group, category, description)
+        }
+        if (localInstruction == null || all.size <= 48) return CraftAgentToolbox(groups, all.take(96), registry)
         // D3 splits multi-part requests only for flat menus. Keep the curated tools,
         // then fill the remaining slots with the most relevant registry shortcuts.
         // Preserve execution order and give compose() exactly the same choices.
         val requested = terms(localInstruction)
         val retained = all.map { tool ->
-            val relevance = if (tool.id.startsWith("cmd.")) terms(tool.description).count(requested::contains) else Int.MAX_VALUE
+            val relevance = when {
+                tool.id.startsWith("cmd.") -> terms(tool.description).count(requested::contains)
+                tool.id.startsWith("live_") -> {
+                    val options = (tool.parameter as? CraftAgentParameter.Choice)?.options.orEmpty()
+                    (options.map { it.description } + tool.description).maxOf { terms(it).count(requested::contains) }
+                }
+                else -> Int.MAX_VALUE
+            }
             tool to relevance
         }.sortedByDescending { it.second }.take(48).mapTo(mutableSetOf()) { it.first }
-        return CraftAgentToolbox(groups, all.filter { it in retained })
+        return CraftAgentToolbox(groups, all.filter { it in retained }, registry)
     }
 
     private fun tools(
@@ -689,7 +711,10 @@ object CraftPhotoTools {
             "photo.crop.square", "photo.look.tealOrange", "photo.look.fadedFilm", "photo.look.warm", "photo.look.cool",
         )
         val requested = terms(instruction)
-        return (base + extras).map { candidate ->
+        val registry = CraftPhotoRegistryChoices.build(catalog, context)
+            .filterNot { it.requiresSettings || it.edit.commandId in presetCommands }
+            .map { CraftCandidate("photo.${it.id}", it.label, listOf(it.edit)) }
+        return (base + extras + registry).map { candidate ->
             val matches = terms(candidate.id + " " + candidate.description).count(requested::contains)
             val preferred = candidate.id in defaults || candidate.id.startsWith("photo.adjust.")
             candidate to (2 * matches + if (preferred) 1 else 0)

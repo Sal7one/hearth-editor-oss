@@ -37,12 +37,15 @@ private data class SelectToolSpec(val id: String, val en: String, val ar: String
 
 private val selectToolSpecs = listOf(
     SelectToolSpec("select.magicWand", "Magic Wand", "عصا سحرية", "魔棒"),
+    SelectToolSpec(PHOTO_SELECTION_BRUSH, "Brush", "فرشاة", "画笔"),
     SelectToolSpec("select.lasso", "Lasso", "تحديد حر", "套索"),
     SelectToolSpec("select.magneticLasso", "Magnetic", "مغناطيسي", "磁性套索"),
     SelectToolSpec("select.object", "Object", "تحديد كائن", "对象选择"),
     SelectToolSpec("select.rect", "Rect", "مستطيل", "矩形"),
     SelectToolSpec("select.ellipse", "Ellipse", "بيضاوي", "椭圆", ellipse = true),
 )
+
+internal fun photoSelectionPanelSupports(id: String): Boolean = selectToolSpecs.any { it.id == id }
 
 @Composable
 internal fun PhotoSelectionPanel(
@@ -51,7 +54,9 @@ internal fun PhotoSelectionPanel(
 ) {
     val allToolIds = remember(state.tools) { state.tools.map { it.id }.toSet() }
     val available = remember(state.tools) { state.tools.filter { it.enabled }.map { it.id }.toSet() }
-    var activeMode by rememberSaveable(state.projectId) { mutableStateOf("select.magicWand") }
+    var activeMode by rememberSaveable(state.projectId) {
+        mutableStateOf(state.selectedTool?.takeIf(::photoSelectionPanelSupports) ?: "select.magicWand")
+    }
     var featherPx by rememberSaveable(state.projectId) { mutableStateOf(6f) }
     val enabled = !state.busy && state.canvasGeometryStable
 
@@ -184,6 +189,10 @@ internal fun PhotoSelectionPanel(
                 enabled = enabled,
             )
         }
+    }
+
+    if (activeMode == PHOTO_SELECTION_BRUSH && PHOTO_SELECTION_BRUSH in available) {
+        PhotoSelectionBrushControls(state, enabled, onAction)
     }
 
     // 3. Magic Wand tolerance + Contiguous toggle

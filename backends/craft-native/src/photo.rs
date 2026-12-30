@@ -67,6 +67,7 @@ fn probe_decode_options() -> photocraft_codecs::DecodeOptions {
     }
 }
 
+#[cfg(test)]
 fn preflight_import_bytes(bytes: &[u8]) -> Result<Value> {
     let format = probe_format(bytes)?;
     let image = photocraft_codecs::decode_as_with(format, bytes, &probe_decode_options()).map_err(error)?;
@@ -131,7 +132,6 @@ fn fork_with_write(engine: &Headless, root: &Path, write: bool) -> Result<Headle
     draft.session.path_fill_clipboard = engine.session.path_fill_clipboard.clone();
     draft.session.path_stroke_clipboard = engine.session.path_stroke_clipboard.clone();
     draft.session.smart_links = engine.session.smart_links.clone();
-    draft.session.type_defaults = engine.session.type_defaults.clone();
     draft.session.quick_mask_options = engine.session.quick_mask_options;
     draft.session.prefs = engine.session.prefs.clone();
     draft.session.edit_state = engine.session.edit_state.clone();
@@ -370,8 +370,7 @@ impl PhotoSession {
             if !info.is_svg_layer || info.svg.is_empty() {
                 return Err(error("Select an SVG vector layer first, or use Vectorize to generate one."));
             }
-            std::fs::write(&target, info.svg.as_bytes()).map_err(error)?;
-            return Ok(json!({"format":"svg","bytes":info.svg.len(),"warnings":[]}).to_string());
+            return self.export_svg_file(path, info.svg);
         }
         let settings=photo_export_options::parse(&format,&options)?;
         let state=lock(&self.state);
@@ -404,13 +403,21 @@ impl PhotoSession {
                 let row = doc.layer_at_mut(&p).ok_or_else(|| error("Missing layer in export tree"))?;
                 row.visible = path.starts_with(&p);
                 if row.visible { row.clipped = false; }
-                if p == path && matches!(row.content, LayerContent::Group(_) | LayerContent::Adjustment(_)) {
+                if p == path && matches!(row.content, LayerContent::Group(_) | LayerContent::Adjustment(_) | LayerContent::Filter(_)) {
                     return Err(error("Choose a layer with its own artwork"));
                 }
             }
         }
-        if trim {
+        // A visible opaque background leaves no transparent margin to remove.
+        // Use the same eligibility test as PhotoCraft, after isolating the layer.
+        if trim && !photocraft_engine::image_cmds::trim_transparent_refused(&current(&draft)?.doc) {
+            let before_trim = current(&draft)?.revision;
             draft.command_run("image.trim", json!({"basedOn":"transparent"})).map_err(error)?;
+            // In 0.25 a completely empty image is the only successful no-op for this
+            // call. A full-size, nonempty result still commits a Trim history step.
+            if current(&draft)?.revision == before_trim {
+                return Err(error("There are no visible pixels to trim"));
+            }
         }
         let size = current(&draft)?.doc.size;
         let mut report = draft.save(None, Some(&target), Some(&format), &settings).map_err(error)?;
@@ -666,6 +673,12 @@ impl PhotoSession {
         let target = contained(&self.root, &path)?;
         require_export_target(&self.root, &target)?;
         let clean = photo_svg::sanitize_svg(&svg)?;
+        // Model output can stop mid-tag. Check the exact bytes we will publish with
+        // PhotoCraft's bounded XML reader before creating or truncating the file.
+        if !photocraft_io::svg::is_svg(clean.as_bytes()) {
+            return Err(error("The export must contain an SVG document."));
+        }
+        photocraft_io::svg::check_svg_xml(clean.as_bytes()).map_err(error)?;
         std::fs::write(&target, clean.as_bytes()).map_err(error)?;
         Ok(json!({"format":"svg","bytes":clean.len(),"warnings":[]}).to_string())
     }

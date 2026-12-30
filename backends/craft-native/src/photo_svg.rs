@@ -779,7 +779,7 @@ pub(crate) fn analyze_svg(svg: &str, complete: bool) -> ProcessedSvg {
                 // Ignore href="#id" references by checking preceding char isn't '=' after href
                 let prev = i.checked_sub(1).map(|p| bytes[p]).unwrap_or(b' ');
                 if matches!(prev, b'"' | b'\'' | b':' | b' ') {
-                    let context_start = i.saturating_sub(16);
+                    let context_start = lower.floor_char_boundary(i.saturating_sub(16));
                     let ctx = &lower[context_start..i];
                     if !ctx.contains("href=") && !ctx.contains("url(") {
                         if let Some(hex) = normalize_color_to_hex(&svg[i..j]) {
@@ -791,7 +791,7 @@ pub(crate) fn analyze_svg(svg: &str, complete: bool) -> ProcessedSvg {
             i = j;
             continue;
         }
-        if i + 4 < bytes.len() && lower[i..].starts_with("rgb(") {
+        if lower.as_bytes()[i..].starts_with(b"rgb(") {
             if let Some(rel_end) = svg[i..].find(')') {
                 if let Some(hex) = normalize_color_to_hex(&svg[i..=i + rel_end]) {
                     *counts.entry(hex).or_insert(0) += 1;
@@ -866,7 +866,7 @@ pub(crate) fn recolor_svg_inner(svg: &str, from_hex: &str, to_hex: &str) -> Resu
             let len = j - i - 1;
             if len == 3 || len == 6 {
                 let prev = i.checked_sub(1).map(|p| bytes[p]).unwrap_or(b' ');
-                let ctx = &lower[i.saturating_sub(16)..i];
+                let ctx = &lower[lower.floor_char_boundary(i.saturating_sub(16))..i];
                 if matches!(prev, b'"' | b'\'' | b':' | b' ')
                     && !ctx.contains("href=")
                     && !ctx.contains("url(")
@@ -881,7 +881,7 @@ pub(crate) fn recolor_svg_inner(svg: &str, from_hex: &str, to_hex: &str) -> Resu
             i = j;
             continue;
         }
-        if i + 4 < bytes.len() && lower[i..].starts_with("rgb(") {
+        if lower.as_bytes()[i..].starts_with(b"rgb(") {
             if let Some(rel_end) = svg[i..].find(')') {
                 let candidate = &svg[i..=i + rel_end];
                 if let Some(norm) = normalize_color_to_hex(candidate) {
@@ -1303,6 +1303,44 @@ mod tests {
             }
         }
         None
+    }
+
+    #[test]
+    fn svg_export_preserves_utf8_and_reopens_as_editable_artwork() {
+        let dir = TempDir::new().unwrap();
+        let root = dir.path().to_string_lossy().into_owned();
+        let session = PhotoSession::new(root.clone()).unwrap();
+        std::fs::create_dir(dir.path().join("exports")).unwrap();
+        let path = "exports/logo.svg";
+        // Looking back 16 bytes from the fill color lands in a multibyte character.
+        let svg = TWO_SHAPE_LOGO_SVG.replace(r#"height="44""#, r#"height="44" data-name="🖊🖊🖊文""#);
+        assert_eq!(analyze_svg(&svg, true).element_count, 2);
+        let recolored = recolor_svg_inner(&svg, "#ff0000", "#00ff00").unwrap();
+        let report: Value = serde_json::from_str(&session.export_svg_file(path.into(), recolored.svg.clone()).unwrap()).unwrap();
+        let bytes = std::fs::read(dir.path().join(path)).unwrap();
+        assert_eq!(report["format"], "svg");
+        assert_eq!(report["bytes"], bytes.len());
+        assert_eq!(bytes, recolored.svg.as_bytes());
+        assert!(recolored.svg.contains("#00ff00"));
+        drop(session);
+        let reopened = PhotoSession::new(root).unwrap();
+        let doc: Value = serde_json::from_str(&reopened.open(path.into()).unwrap()).unwrap();
+        let layers = doc["layers"].as_array().unwrap();
+        assert!(find_layer_by_name(layers, "Badge").is_some());
+        assert!(find_layer_by_name(layers, "Dot").is_some());
+    }
+
+    #[test]
+    fn malformed_svg_cannot_replace_a_previous_render() {
+        let dir = TempDir::new().unwrap();
+        let session = PhotoSession::new(dir.path().to_string_lossy().into_owned()).unwrap();
+        std::fs::create_dir(dir.path().join("exports")).unwrap();
+        let path = "exports/logo.svg";
+        session.export_svg_file(path.into(), TWO_SHAPE_LOGO_SVG.into()).unwrap();
+        for bad in ["", "<svg><path", "<svg><g></svg>", "<html></html>"] {
+            assert!(session.export_svg_file(path.into(), bad.into()).is_err());
+            assert_eq!(std::fs::read_to_string(dir.path().join(path)).unwrap(), TWO_SHAPE_LOGO_SVG);
+        }
     }
 
     #[test]

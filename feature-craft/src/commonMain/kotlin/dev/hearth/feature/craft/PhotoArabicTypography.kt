@@ -357,6 +357,8 @@ internal fun PhotoTypographyStudioPanel(
         singleLine = false,
     )
 
+    if (editingExisting) PhotoDynamicTypeActions(state, onAction)
+
     // 2. Studio sub-tabs: Font · Arabic · Curve · FX · Vector
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),

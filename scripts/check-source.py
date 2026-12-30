@@ -18,7 +18,7 @@ BLOCK = re.compile(
     r"logcat|hearthproj|gguf|safetensors|onnx|zip|tar|gz|7z)$", re.IGNORECASE)
 BINARY = re.compile(r"(?:app/src/main/assets/(?:brag/daybreak\.wav|engine-bench/(?:clip\.mp4|still\.jpg)|"
                     r"fonts/[^/]+\.ttf)|core-ui/(?:font-sources|src/commonMain/composeResources/font)/[^/]+\.ttf|"
-                    r"docs/images/(?:photocraft|filmcraft|timeline-chat)\.png|"
+                    r"docs/images/(?:photocraft|filmcraft|timeline-chat|home|agentic|svg-creator)\.png|"
                     r"tests/fixtures/(?:chart|portrait|landscape)\.png)")
 
 

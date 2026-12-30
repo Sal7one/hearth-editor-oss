@@ -26,9 +26,9 @@ An eligible single adjustment can generate one alternative per comparison. The o
 | Tools | Scope |
 | --- | --- |
 | `inspect_project`, `select_clip` | Read project facts and up to 40 track-relative clip references. One focus change per turn, alone or with discovery. Batched reads use the refreshed selection. |
-| `list_edits`, `list_presets`, `list_templates` | Discover compatible recipe fields, native groups and preset IDs, or built-in templates. |
+| `list_edits`, `list_presets`, `list_templates` | Discover compatible recipe fields, native groups, preset IDs, setting limits and built-in templates. |
 | `check_recipe`, `preview_recipe`, `preview_template` | Validate a recipe or offer an editable preview with up to eight distinct tools. Rendering still checks native commands. |
-| `preview_native` | Resolve up to four compatible choices from distinct families. Trim, speed, timeline operations and audio crossfades require separate reviews. |
+| `preview_native` | Resolve up to four compatible choices from distinct families. A choice marked `standalone` requires its own review. |
 | `continuous_speed_ramp` | Offer an editable copy using slow to fast, fast to slow, pulse or dip at 1–95% strength, default 75%. |
 | `reorder_effect` | Move an editable effect to a 1-based position on a copy. Fixed slots remain private and cannot be crossed. |
 | `review_playback` | Seek or play at an absolute sequence time in seconds, strictly before the end. |
@@ -36,6 +36,18 @@ An eligible single adjustment can generate one alternative per comparison. The o
 | `show_ui` | Offer choices or specialized cards, including launch titles. |
 
 [CloudWorkshopTurn](../../app/src/main/java/com/sal7one/heartheditor/CloudWorkshopTurn.kt) allows up to four completions with at most four calls per completion. The last round requests a final answer or offer. Compatible calls of the same preview type can merge into one recipe or one native selection. One edit can include one follow-up, either playback or export setup. The adapter accepts ordered calls or a single preview with a `then` field. Both actions must validate before a paired offer enters chat.
+
+### Discovery and settings in 0.1.4
+
+A request such as “Add an editable Gaussian blur layer with a 12 pixel radius” goes through the same tools as “Use a panel wipe from the east after this clip.” A provider can call `list_edits` to find the current groups, then `list_presets` to search for words such as `layer gaussian radius` or `panel wipe after`. A search covers labels, groups, IDs and control names. A page contains up to 60 matches. Follow `next_offset` when present.
+
+Each match includes a choice ID and a human-readable label. Some matches contain `controls`, an object keyed by setting name. Each value describes a bounded number, integer, boolean, finite list of strings or two-number pixel point. For a blur choice listing a radius control, the provider can pass `"settings": {"radius": 12}` alongside that choice's `id` inside `preview_native.choices`. Omitting settings uses the preset unless the match has `requires_settings`. A transition can expose its safe duration in frames, a reverse switch and effect-specific controls.
+
+- [PhotoCraft choices](../../core-automation/src/commonMain/kotlin/dev/hearth/core/automation/CraftPhotoRegistryChoices.kt) include editable filter and adjustment layers, retuning the current filter or adjustment, smart filter controls, layer styles and filtered gallery parameters. The adapter reads bounded top-level fields for reviewed command families. It skips file inputs, unsupported RAW controls and free-form values.
+- [FilmCraft choices](../../core-automation/src/commonMain/kotlin/dev/hearth/core/automation/CraftVideoRegistryChoices.kt) use the current effect catalog and inspected stacks. A new effect and its parameter setters form one review step. Existing effects are addressed by position, with keyed parameters excluded. Video transitions are available only at valid adjacent cuts next to the selected clip. Audio effects require a directly selected or safely linked sound clip. Audio auto-match also needs an assigned audio type and audible material.
+- The local D3 planner and EmbeddingGemma ranker receive bounded menus of preset edits. They cannot supply arbitrary settings through those menus. A native preview can still refuse an edit because of layer content, clip media or other state. A frame preview cannot demonstrate changes to loudness, track structure or markers.
+
+[WorkshopNativeMenu](../../core-automation/src/commonMain/kotlin/dev/hearth/core/automation/WorkshopNativeMenu.kt) checks the card against a fresh catalog and selection before resolving native targets. The card displays supplied settings. The model cannot replace a clip or layer ID, select an arbitrary command or bypass Apply.
 
 ### Approval and context
 

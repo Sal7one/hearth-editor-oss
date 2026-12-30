@@ -77,7 +77,7 @@ private val craftPhotoFontsRegistered = AtomicBoolean(false)
 // Experimental availability is not a claim of device or decoded-output verification.
 private const val CRAFT_GAIN_AUDITION_EXPERIMENTAL_AVAILABLE = true
 
-internal enum class CraftAuxiliaryImport { FONT, BRUSH_IMAGE, BRUSH_ABR }
+internal enum class CraftAuxiliaryImport { FONT, BRUSH_IMAGE, BRUSH_ABR, SVG }
 
 internal data class CraftAuxiliaryRequest(
     val kind: CraftAuxiliaryImport,
@@ -657,7 +657,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
     internal fun canRankLooks(backend: CraftAssistantBackend) = assistantDecision.backendAvailable(backend)
 
     private suspend fun decisionEffects(native: CraftEngine): String? = try {
-        native.execute("effects.list", buildJsonObject { put("kind", "Video"); put("detail", true) }.toString())
+        native.execute("effects.list", buildJsonObject { put("detail", true) }.toString())
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {
@@ -1326,7 +1326,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             val native = requireEngine()
             val timeline = CraftTimeline.parse(native.inspect(), followSelection = true)
                 ?: error("Select one editable picture clip in Cut first.")
-            val commands = native.commands().filter { it.journal && it.previewable }.map { it.id }.toSet()
+            val commands = native.commands().filter { it.enabled && it.journal && it.previewable }.map { it.id }.toSet()
             val effects = if (nativeChoices) decisionEffects(native) else null
             val toolbox = CraftVideoTools.toolbox(commands, timeline, effects) ?: error("No compatible edits for this selection.")
             val steps = compile(toolbox, timeline)
@@ -1371,7 +1371,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
         val native = requireEngine()
         val (inspection, commands) = native.transaction { native.inspect() to native.commands() }
         val timeline = CraftTimeline.parse(inspection, followSelection = true) ?: return null
-        val allowed = commands.filter { it.journal && it.previewable }.map { it.id }.toSet()
+        val allowed = commands.filter { it.enabled && it.journal && it.previewable }.map { it.id }.toSet()
         val tools = CraftVideoTools.toolbox(allowed, timeline, decisionEffects(native)) ?: return null
         return WorkshopNativeMenu.video(videoMenuKey(timeline), tools, timeline)
     }
@@ -1405,6 +1405,13 @@ internal class CraftViewModel(application: Application, private val saved: Saved
     private fun workshopContext(state: CraftWorkspaceState, menu: WorkshopNativeMenu?): JsonObject =
         buildJsonObject {
             putJsonObject("_tools") {
+                // Include catalog names and two availability bits only. Native parameters,
+                // disabled reasons, filenames and document identifiers stay in the editor.
+                if (state.tools.isNotEmpty()) putJsonObject("catalog") {
+                    state.tools.forEach { tool ->
+                        put(tool.id, (if (tool.enabled) 1 else 0) + (if (tool.previewable) 2 else 0))
+                    }
+                }
                 if (!state.photo) {
                     put("curveEligible", state.chatCurveEligible())
                     put("effects", state.chatEffects())
@@ -1714,7 +1721,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             val (inspection, commands) = native.transaction { native.inspect() to native.commands() }
             val timeline = CraftTimeline.parse(inspection, followSelection = true)
                 ?: error("Select one editable picture clip in Cut first.")
-            val toolbox = CraftVideoTools.toolbox(commands.filter { it.journal && it.previewable }.map { it.id }.toSet(),
+            val toolbox = CraftVideoTools.toolbox(commands.filter { it.enabled && it.journal && it.previewable }.map { it.id }.toSet(),
                 timeline, decisionEffects(native))
                 ?: error("The video engine offers no edit the assistant can plan.")
             val documentHash = assistantReviews.documentHash(item)
@@ -3113,6 +3120,14 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             loadBrushPresets()
             return
         }
+        if (action == CraftAction.ImportSvgForReview) {
+            val current = _state.value ?: return
+            if (current.photo && !current.busy && !current.svgStudio.running && current.svgStudio.processedSvg.isNullOrBlank()) {
+                if (current.draftCount == 0) _auxPicker.value = CraftAuxiliaryRequest(CraftAuxiliaryImport.SVG)
+                else edit { copy(notice = "Apply or discard your current edits first.") }
+            }
+            return
+        }
         if (action == CraftAction.ImportFont) {
             _auxPicker.value = CraftAuxiliaryRequest(CraftAuxiliaryImport.FONT)
             return
@@ -4046,6 +4061,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                             "path.set",
                             "select.magicWand",
                             "select.lasso",
+                            "select.brush",
                             "select.magneticLasso",
                             "select.object",
                             "filter.liquify",
@@ -4106,6 +4122,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                             "select.rect",
                             "select.magicWand",
                             "select.lasso",
+                            "select.brush",
                             "select.magneticLasso",
                             "select.object",
                             "select.subject",
@@ -4278,6 +4295,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             CraftAction.ImportBrushImage,
             CraftAction.ImportBrushAbr,
             is CraftAction.SampleColor,
+            CraftAction.ImportSvgForReview,
             CraftAction.OpenSvgServerSettings,
             CraftAction.OpenLayerGenSettings,
             is CraftAction.ConfigureLayerGen,
@@ -4813,8 +4831,10 @@ internal class CraftViewModel(application: Application, private val saved: Saved
         Json.parseToJsonElement(raw).jsonArray.mapNotNull { element ->
             val o = element.jsonObject
             val id = o["id"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+            if (!craftVideoGalleryEffect(id, o["kind"]?.jsonPrimitive?.contentOrNull)) return@mapNotNull null
             val name = o["name"]?.jsonPrimitive?.contentOrNull ?: id
-            val folder = o["folder"]?.jsonPrimitive?.contentOrNull
+            val folder = if (o["category"]?.jsonArray?.firstOrNull()?.jsonPrimitive?.contentOrNull == "Legacy") "Legacy"
+                else o["folder"]?.jsonPrimitive?.contentOrNull
                 ?: o["category"]?.jsonArray?.getOrNull(1)?.jsonPrimitive?.contentOrNull ?: "Other"
             // The first numeric setting, moved to where it shows: a quarter of the way up from a
             // default at the bottom of its range, a third of the way to the top from the middle.
@@ -4840,14 +4860,13 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             }
             CraftVideoLook(id, name, folder, parameter, value, craftVideoEffectRanges(o))
         }
-            // Visual looks first; keying, VR, timing and utility effects are not looks.
-            .filter { it.folder !in hiddenLookFolders && it.id !in setOf("time_remap", "motion", "opacity") }
+            .distinctBy { it.id }
             .sortedWith(compareBy({ lookFolderOrder.indexOf(it.folder).let { i -> if (i < 0) lookFolderOrder.size else i } }, { it.name }))
     }.getOrDefault(emptyList())
 
     private val lookFolderOrder = listOf("Image Control", "Color Correction", "Stylize", "Blur & Sharpen", "Lights & Glows",
-        "Noise & Grain", "Distort", "Transform", "Perspective", "Adjust", "Generate")
-    private val hiddenLookFolders = setOf("Keying", "Immersive Video", "Time", "Utility", "Obsolete", "Video")
+        "Noise & Grain", "Distort", "Transform", "Perspective", "Adjust", "Generate", "Keying",
+        "Immersive Video", "Time", "Utility", "Video", "Legacy", "Obsolete")
 
     /** Stage one look as a draft: the preview shows it and Apply or Cancel decides. */
     private fun stageVideoLook(id: String) {
@@ -7600,9 +7619,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                     trimmedExportNotice = "Processed ${report.succeeded} photos. Save the ZIP to keep the results."
                     buildJsonObject { put("format", "zip"); put("photos", report.succeeded) }
                 } else if (item.photo) {
-                    val previewSvg = _state.value?.svgStudio?.processedSvg
-                    val activeLayerSvg = _state.value?.svgStudio?.activeLayerSvg
-                    val activeSvg = _state.value?.svgStudio?.activeLayerIsSvg == true
+                    val svgStudio = _state.value?.svgStudio
                     val layerZip = format.equals("layers_zip", ignoreCase = true)
                     Json.parseToJsonElement(withContext(if (layerZip) currentCoroutineContext() else NonCancellable) {
                         if (layerZip) {
@@ -7627,14 +7644,10 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                             val count = zipResult.getOrThrow()
                             trimmedExportNotice = "Exported $count layers into ZIP archive."
                             """{"format":"zip","layers":$count,"warnings":[]}"""
-                        } else if (format.equals("svg_png", ignoreCase = true)) {
-                            val svgForPng =
-                                previewSvg?.takeIf { it.isNotBlank() }
-                                    ?: activeLayerSvg?.takeIf { it.isNotBlank() }
-                                    ?: error("Vectorize an image or select an SVG layer first.")
-                            native.exportSvgPngFile(output.absolutePath, svgForPng, maxSide = 2048)
-                        } else if (format.equals("svg", ignoreCase = true) && !previewSvg.isNullOrBlank() && !activeSvg) {
-                            native.exportSvgFile(output.absolutePath, previewSvg)
+                        } else if (format == "svg_png" || format == "svg") {
+                            val svg = craftCurrentSvg(svgStudio?.processedSvg, svgStudio?.activeLayerSvg)
+                            if (format == "svg") native.exportSvgFile(output.absolutePath, svg)
+                            else native.exportSvgPngFile(output.absolutePath, svg, maxSide = 2048)
                         } else if (trimTransparent) {
                             val report = native.exportPhotoSnapshot(
                                 output.absolutePath, format, options, requireNotNull(_state.value).revision.toULong(),
@@ -7691,14 +7704,15 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                 require(output.isFile && output.length() > 0) {
                     "The engine did not produce an export file"
                 }
+                if (item.photo && (format == "svg" || format == "svg_png")) {
+                    checkCraftSvgExport(extension, output.length(), result)
+                }
                 val publicationRecord =
                     CraftPublicationRecord(
                         item.id,
                         output.name,
                         mime,
-                        if (batch != null) "Hearth Photos.zip" else item.title.substringBeforeLast('.')
-                            .map { if (it.code < 32 || it.code == 127) ' ' else it }
-                            .joinToString("").trim().take(200).ifBlank { "Hearth export" } + ".$extension",
+                        if (batch != null) "Hearth Photos.zip" else craftExportName(item.title, extension),
                         CraftPublicationPhase.READY,
                     )
                 // Once rendering succeeds, retain the output even if recording recovery fails.
@@ -8805,6 +8819,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             val baseName = safeName.substringBeforeLast('.', safeName).ifBlank { "Custom" }
 
             when (kind) {
+                CraftAuxiliaryImport.SVG -> reviewImportedSvg(native, app, uri)
                 CraftAuxiliaryImport.FONT -> {
                     val result = withContext(Dispatchers.IO) {
                         runCatching {
@@ -8901,6 +8916,54 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                     }
                 }
             }
+        }
+    }
+
+    private suspend fun reviewImportedSvg(native: CraftEngine, app: Application, uri: Uri) {
+        val state = _state.value ?: return
+        if (engine !== native || state.busy || state.draftCount != 0 || state.svgStudio.running ||
+            !state.svgStudio.processedSvg.isNullOrBlank()) return
+        val original = state.committedImage ?: return
+        edit { copy(busy = true, error = null, notice = null) }
+        try {
+            val raw = withContext(Dispatchers.IO) {
+                readCraftSvg(readBoundedUriBytes(app, uri, 8 * 1024 * 1024))
+            }
+            // Artwork from disk is already in document coordinates. Never unpad it as model output.
+            val result = withContext(Dispatchers.Default) {
+                CraftEngine.processSvg(raw, "", false, false, 0, false)
+            }
+            require(result.complete && result.elementCount > 0u) { "No complete vector artwork in this file." }
+            val report = withContext(Dispatchers.Default) { CraftEngine.inspectSvgEditability(result.svg) }
+            val preview = native.previewSvgOverlay(result.svg, "", maxSide = 1080, isolated = true)
+            if (engine !== native || _state.value?.revision != state.revision) return
+            svgPreparedPngBytes = null
+            svgBeforeLayerBitmap = original
+            edit {
+                copy(
+                    draftBeforeImage = original,
+                    image = preview.asImageBitmap(),
+                    svgStudio = svgStudio.copy(
+                        rawSvg = raw, processedSvg = result.svg, geometryJson = "",
+                        elementCount = result.elementCount.toInt(), byteCount = result.byteCount.toInt(),
+                        stripBackground = false, simplifyPaths = false, isolatedGridPreview = true,
+                        complete = true, stopReason = "import", canContinue = false, streamedTokens = 0,
+                        linkedLayerId = null, linkedLayerName = null, linkedLayerPreexisting = false,
+                        recoveredFromDraft = false, selectedSwatchHex = null,
+                        palette = parseSvgPaletteJson(result.paletteJson),
+                        editabilityEditableShapes = report.editableShapes.toInt(),
+                        editabilityRasterizedLayers = report.rasterizedLayers.toInt(),
+                        editabilityGroupCount = report.groupCount.toInt(), editabilityWarnings = report.warnings,
+                        openPanelToken = svgStudio.openPanelToken + 1,
+                    ),
+                )
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (engine === native) edit { copy(error = e.message ?: "Could not open SVG.") }
+        } finally {
+            if (engine === native) edit { copy(busy = false) }
         }
     }
 

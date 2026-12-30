@@ -109,6 +109,7 @@ internal fun CraftPickerLauncher(model: CraftViewModel, legacy: EditorViewModel)
                 auxLaunchId = req.launchId
                 auxKind = req.kind.name
                 val types = when (req.kind) {
+                    CraftAuxiliaryImport.SVG -> arrayOf("image/svg+xml", "application/xml", "text/xml")
                     CraftAuxiliaryImport.FONT -> arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf", "application/octet-stream", "*/*")
                     CraftAuxiliaryImport.BRUSH_IMAGE -> arrayOf("image/*", "application/octet-stream")
                     CraftAuxiliaryImport.BRUSH_ABR -> arrayOf("application/octet-stream", "*/*")

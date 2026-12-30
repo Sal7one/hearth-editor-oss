@@ -52,6 +52,7 @@ private fun layerTypeAccent(type: String): Color = when {
     type.equals("Type", true) -> Color(0xFFF5B041)
     type.equals("Shape", true) -> Color(0xFF4E8CFF)
     type.equals("Adjustment", true) -> Color(0xFFA855F7)
+    type.equals("Filter", true) -> Color(0xFF38BDF8)
     type.equals("Group", true) -> Color(0xFF4FD1C5)
     type.equals("Smart Object", true) -> Color(0xFF34C759)
     else -> HearthColors.ember
@@ -96,7 +97,7 @@ internal fun CraftLayersPanel(
     }
     val layerTools = remember(state.tools, state.panel, state.photo) { craftToolsForPanel(state) }
     val enabledCmds = remember(state.tools) { state.tools.filter { it.enabled }.map { it.id }.toSet() }
-    val activeLayer = remember(state.layers) { state.layers.firstOrNull { it.selected } }
+    val activeLayer = remember(state.layers) { state.layers.activePhotoLayer() ?: state.layers.firstOrNull { it.selected } }
     val filtering = layerTypeFilter != PhotoLayerTypeFilter.ALL || layerSearchQuery.isNotBlank()
     val shownLayers = remember(state.layers, layerTypeFilter, layerSearchQuery) {
         filterVisiblePhotoLayers(state.layers, layerTypeFilter, layerSearchQuery)
@@ -144,6 +145,8 @@ internal fun CraftLayersPanel(
             )
         }
     }
+
+    if (state.photo && state.layers.isNotEmpty()) PhotoLiveLayerActions(state, layerTools, onAction)
 
     if (state.layers.isEmpty()) {
         Text(
@@ -804,6 +807,7 @@ private fun CraftLayerRow(
         layer.type.equals("Type", true) -> HearthIconName.Text
         layer.type.equals("Shape", true) -> HearthIconName.Shapes
         layer.type.equals("Adjustment", true) -> HearthIconName.Adjust
+        layer.type.equals("Filter", true) -> HearthIconName.Filter
         else -> HearthIconName.Layers
     }
 

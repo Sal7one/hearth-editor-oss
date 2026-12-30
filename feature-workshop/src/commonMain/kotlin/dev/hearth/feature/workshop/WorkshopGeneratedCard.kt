@@ -114,7 +114,7 @@ internal fun WorkshopGeneratedCard(
             }
             is WorkshopCard.Native -> {
                 card.choices.forEach { choice ->
-                    Text(listOfNotNull(choice.label, choice.text).joinToString(" · "),
+                    Text(listOfNotNull(choice.reviewLabel, choice.text).joinToString(" · "),
                         style = HearthType.body, color = HearthColors.textPrimary)
                 }
                 if (!reviewingLaunch) HearthButton(

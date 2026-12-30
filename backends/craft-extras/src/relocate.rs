@@ -15,6 +15,7 @@ pub(crate) fn apply(project: &mut Value, args: &Value) -> Result<(), String> {
     if source == destination {
         return Err("The edited copy needs its own folder".into());
     }
+    let portable = project["schema_version"].as_u64().is_some_and(|v| v >= 19);
     let items = project
         .pointer_mut("/project/items")
         .and_then(Value::as_object_mut)
@@ -45,8 +46,15 @@ pub(crate) fn apply(project: &mut Value, args: &Value) -> Result<(), String> {
             {
                 return Err("Relink the media in this project before making a copy".into());
             }
-            file["path"] = Value::String(destination.join(relative).to_string_lossy().into_owned());
+            let rebased = if portable { relative.to_owned() } else { destination.join(relative) };
+            file["path"] = Value::String(rebased.to_string_lossy().into_owned());
         }
+    }
+    // Schema 19 can fall back to the original absolute paths if a copy loses
+    // media. Only the copy's own files may be used. FilmCraft rebuilds its
+    // fallback map on the next save, after the staged folder is published.
+    if let Some(body) = project.get_mut("project").and_then(Value::as_object_mut) {
+        body.remove("saved_media_paths");
     }
     Ok(())
 }
@@ -81,6 +89,29 @@ mod tests {
             json!("/library/b/overlays/label.png");
         apply(&mut doc, &args()).unwrap();
         assert_eq!(doc, expected);
+    }
+
+    #[test]
+    fn v19_relocation_keeps_media_portable_and_drops_stale_absolute_fallbacks() {
+        let mut doc = json!({"schema_version":19,"project":{
+            "items":{"10":{"kind":{"Media":{
+                "media":{"File":{"path":"assets/scene.mp4"}},
+                "proxy":{"File":{"path":"/library/a/assets/proxy.mp4"}}
+            }}}},
+            "saved_media_paths":{
+                "10":{"media":"/library/a/assets/scene.mp4","proxy":"/library/a/assets/proxy.mp4"},
+                "99":{"media":"/old/removed.mp4"}
+            }
+        }});
+        apply(&mut doc, &args()).unwrap();
+        let media = &doc["project"]["items"]["10"]["kind"]["Media"];
+        assert_eq!(media["media"]["File"]["path"], "assets/scene.mp4");
+        assert_eq!(media["proxy"]["File"]["path"], "assets/proxy.mp4");
+        assert!(doc["project"].get("saved_media_paths").is_none());
+        // Staging and publication both run this transform.
+        let staged = doc.clone();
+        apply(&mut doc, &json!({"sourceRoot":"/library/b","destinationRoot":"/library/c"})).unwrap();
+        assert_eq!(doc, staged);
     }
 
     #[test]

@@ -281,16 +281,19 @@ object CraftVideoTransitions {
 
     /** Keep the actual preview inside the transition even when the playhead is on another shot. */
     fun previewTick(timeline: CraftTimeline, steps: List<CraftAgentStep>): Long? {
-        val step = steps.firstOrNull { it.toolId == "transition" || it.toolId == "fade_in" || it.toolId == "fade_out" }
+        val step = steps.firstOrNull {
+            it.toolId in setOf("transition", "fade_in", "fade_out") ||
+                it.toolId.startsWith("live.transition_") || it.toolId.startsWith("live_transitions_")
+        }
             ?: return null
         val edit = step.edits.firstOrNull { it.commandId == VIDEO } ?: return null
         val clip = timeline.clips.singleOrNull { it.id == edit.parameters.number("clip") } ?: return null
         val frames = edit.parameters.number("frames")?.takeIf { it in 2..120 } ?: return null
         val frame = timeline.ticksPerFrame
         val start = when (step.toolId) {
-            "transition" -> clip.start - (frames + 1) / 2 * frame
+            "fade_in" -> clip.start
             "fade_out" -> clip.start + clip.duration - frames * frame
-            else -> clip.start
+            else -> clip.start - (frames + 1) / 2 * frame
         }
         return start + ((frames - 1) / 2) * frame
     }

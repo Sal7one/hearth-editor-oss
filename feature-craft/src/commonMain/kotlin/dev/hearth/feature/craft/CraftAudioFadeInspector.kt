@@ -43,8 +43,9 @@ internal fun CraftAudioFadeInspector(
     val compatible = (state.draftCount == 0 && state.stagedTools.isEmpty()) || staged
     var chosenEdge by rememberSaveable(state.projectId, clip.id) { mutableStateOf(CraftAudioFadeEdge.IN.name) }
     var chosenFrames by rememberSaveable(state.projectId, clip.id) { mutableIntStateOf(12) }
+    var chosenCurve by rememberSaveable(state.projectId, clip.id) { mutableStateOf(CraftAudioFadeCurve.POWER) }
     val choices = remember(context) { AudioFadeChoices(context) }
-    val preference = CraftAudioFadeDraft(clip.id, CraftAudioFadeEdge.valueOf(chosenEdge), chosenFrames)
+    val preference = CraftAudioFadeDraft(clip.id, CraftAudioFadeEdge.valueOf(chosenEdge), chosenFrames, chosenCurve)
     val candidate = if (staged) draft!! else choices.choice(preference, fallback = true) ?: preference
     val edge = candidate.edge
     val frames = candidate.frames
@@ -59,7 +60,11 @@ internal fun CraftAudioFadeInspector(
             if (staged) {
                 if (craftAudioFadeValid(context, state.revision, state.clips, state.time, nextRaw))
                     onAction(CraftAction.Parameters(CRAFT_AUDIO_FADE_COMMAND, nextRaw))
-            } else { chosenEdge = next.edge.name; chosenFrames = next.frames }
+            } else {
+                chosenEdge = next.edge.name
+                chosenFrames = next.frames
+                chosenCurve = next.curve
+            }
         }
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -86,6 +91,17 @@ internal fun CraftAudioFadeInspector(
                 HearthChoiceChip(if (option == CraftAudioFadeEdge.IN) state.text("Fade in", "تلاشي للداخل", "淡入")
                     else state.text("Fade out", "تلاشي للخارج", "淡出"), edge == option,
                     { proposed?.let(::update) }, enabled = available && ready && proposed != null)
+            }
+        }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            CraftAudioFadeCurve.entries.forEach { curve ->
+                val label = when (curve) {
+                    CraftAudioFadeCurve.POWER -> state.text("Constant power", "قدرة ثابتة", "恒定功率")
+                    CraftAudioFadeCurve.GAIN -> state.text("Constant gain", "كسب ثابت", "恒定增益")
+                    CraftAudioFadeCurve.EXPONENTIAL -> state.text("Exponential", "تلاشٍ أُسّي", "指数淡化")
+                }
+                HearthChoiceChip(label, curve == candidate.curve, { update(candidate.copy(curve = curve)) },
+                    enabled = available && ready)
             }
         }
         val presets = choices.presets(edge, frames)

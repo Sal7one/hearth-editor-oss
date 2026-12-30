@@ -42,6 +42,7 @@ jobs:
         run: |
           python3 scripts/craft-backends.py fetch
           python3 scripts/craft-backends.py verify
+          python3 scripts/audit-craft-coverage.py
       - name: Free space for native builds on the disposable GitHub runner
         if: inputs.from_source && runner.environment == 'github-hosted'
         run: |

@@ -9,6 +9,7 @@ internal data class WorkshopToolResult(val output: JsonObject, val card: Worksho
 /** A per-turn snapshot. No broad filesystem, networking, arbitrary commands or write access. */
 internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) {
     private val snapshot = context["_tools"] as? JsonObject
+    private val catalog = snapshot?.get("catalog") as? JsonObject
     private val timeline = WorkshopTimelineOps.from(photo, context)
     private val project = buildJsonObject {
         publicWorkshopContext(context).forEach { (key, value) -> put(key, value) }
@@ -43,6 +44,13 @@ internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) 
             }
         }
         tool("inspect_project", "Check canvas, selection, playhead and editable ranges. No pixels or file names.")
+        if (!catalog.isNullOrEmpty()) {
+            tool("find_editor_tools", "Read-only search of All tools, including utilities and unavailable items. For edits use list_presets or list_edits. Search results cannot be executed.",
+                parameters(mapOf("query" to string(80), "offset" to buildJsonObject {
+                    put("type", "integer")
+                    put("minimum", 0)
+                }), "query"))
+        }
         if (timeline?.curveEligible == true) {
             tool(
                 "continuous_speed_ramp",
@@ -122,14 +130,30 @@ internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) 
         tool("check_recipe", "Validate settings, order, compatibility and timing before proposing a recipe.", recipe)
         tool("preview_recipe", "Offer one editable recipe for local preview. Use for standard edits.", recipe)
         if (choices.isNotEmpty()) {
-            tool("list_presets", "Get exact option IDs for preview_native. Optional group from list_edits or search by keyword.",
+            tool("list_presets", "Find live edits and controls for preview_native. Filter by group or keywords. Use next_offset for more.",
                 parameters(mapOf("group" to string(50), "query" to string(80), "offset" to buildJsonObject {
                     put("type", "integer"); put("minimum", 0)
                 })))
-            tool("preview_native", "Offer live edits by ID. Supply text only for titles. Use a standalone option by itself.",
+            tool("preview_native", "Offer live edits by ID. Optional settings must match listed controls. Supply text only when required. Use standalone choices alone.",
                 parameters(mapOf("title" to string(100), "choices" to buildJsonObject {
                     put("type", "array"); put("minItems", 1); put("maxItems", 4)
-                    put("items", parameters(mapOf("id" to string(124), "text" to string(100)), "id"))
+                    put("items", parameters(mapOf(
+                        "id" to string(124), "text" to string(100),
+                        "settings" to buildJsonObject {
+                            put("type", "object")
+                            put("description", "Use only controls returned by list_presets. Points are [x,y] in pixels. Omit to use the preset.")
+                            put("minProperties", 1)
+                            put("maxProperties", 24)
+                            putJsonObject("additionalProperties") {
+                                putJsonArray("anyOf") {
+                                    addJsonObject { put("type", "number") }
+                                    addJsonObject { put("type", "boolean") }
+                                    add(string(64))
+                                    add(pointControl)
+                                }
+                            }
+                        }
+                    ), "id"))
                 }), "title", "choices"))
         }
         tool(WorkshopCards.TOOL, "Offer a choice menu, starters or a specialized editing card.",
@@ -208,6 +232,7 @@ internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) 
                     }
                 }
             }
+            "find_editor_tools" -> searchCatalog(arguments)
             "list_presets" -> presets(arguments)
             "preview_native" -> nativeOffer(arguments)
             "preview_template" -> {
@@ -247,6 +272,35 @@ internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) 
         }
     }
 
+    private fun searchCatalog(args: JsonObject): WorkshopToolResult {
+        val terms = args.word("query", 80)?.lowercase()?.split(Regex("[^a-z0-9]+"))
+            ?.filter(String::isNotEmpty).orEmpty()
+        val offset = if ("offset" in args) args.integer("offset") else 0
+        val index = catalog ?: return errorResult("No catalog available.")
+        if (terms.isEmpty() || offset == null || offset !in 0..index.size) return errorResult("Check the search and offset.")
+        val safeId = Regex("[a-zA-Z0-9_.-]{1,124}")
+        val matches = index.keys.asSequence().filter { id ->
+            safeId.matches(id) && index.integer(id) in 0..3 && terms.all { id.contains(it, ignoreCase = true) }
+        }.sortedWith(compareByDescending<String> { (index.integer(it)!! and 1) != 0 }.thenBy { it }).toList()
+        val page = matches.drop(offset).take(24)
+        return information {
+            put("engine", if (photo) "PhotoCraft" else "FilmCraft")
+            put("total", matches.size)
+            put("usage", "All tools search only. Some results require Show unavailable or utilities. Use list_presets to check AI support.")
+            putJsonArray("results") {
+                page.forEach { id ->
+                    val flags = index.integer(id)!!
+                    addJsonObject {
+                        put("search", id)
+                        put("enabled", (flags and 1) != 0)
+                        put("engine_previewable", (flags and 2) != 0)
+                    }
+                }
+            }
+            if (offset + page.size < matches.size) put("next_offset", offset + page.size)
+        }
+    }
+
     private fun presets(args: JsonObject): WorkshopToolResult {
         val group = args.word("group", 50)
         val query = args.word("query", 80)
@@ -254,16 +308,26 @@ internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) 
             (args["offset"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull
         if (offset == null || offset !in 0..choices.size || ("group" in args && group == null) ||
             ("query" in args && query == null)) return errorResult("Invalid preset filter.")
-        val matching = choices.filter {
-            (group == null || group.equals(it.word("group", 50), true)) &&
-                (query == null || listOf("id", "label", "group").any { key ->
-                    it.getValue(key).jsonPrimitive.content.contains(query, ignoreCase = true)
-                })
+        val terms = query?.lowercase()?.split(Regex("[\\s_.-]+"))?.filter(String::isNotEmpty).orEmpty()
+        val matching = choices.filter { item ->
+            (group == null || group.equals(item.word("group", 50), true)) && (terms.isEmpty() || run {
+                val searchable = (listOf("id", "label", "group").map { item.getValue(it).jsonPrimitive.content } +
+                    (item["controls"] as? JsonObject)?.keys.orEmpty()).joinToString(" ").lowercase()
+                terms.all { it in searchable }
+            })
+        }
+        // Keep schema-rich results within a small tool response even for an unfiltered query.
+        val page = mutableListOf<JsonObject>()
+        var budget = 10_000
+        for (item in matching.drop(offset).take(60)) {
+            budget -= item.toString().length
+            if (budget < 0 && page.isNotEmpty()) break
+            page += item
         }
         return information {
             put("total", matching.size)
-            put("choices", JsonArray(matching.drop(offset).take(60)))
-            if (offset + 60 < matching.size) put("next_offset", offset + 60)
+            put("choices", JsonArray(page))
+            if (offset + page.size < matching.size) put("next_offset", offset + page.size)
         }
     }
 
@@ -279,9 +343,18 @@ internal class WorkshopToolset(private val photo: Boolean, context: JsonObject) 
             if (!families.add(item.getValue("family").jsonPrimitive.content) ||
                 (rows.size > 1 && "standalone" in item)) return invalid
             val needsText = "requires_text" in item
-            if (row.keys != (if (needsText) setOf("id", "text") else setOf("id"))) return invalid
+            if (row.keys - "settings" != (if (needsText) setOf("id", "text") else setOf("id"))) return invalid
+            if ("requires_settings" in item && "settings" !in row)
+                return errorResult("Choose at least one listed setting for $id.")
+            val settings = if ("settings" in row) {
+                val values = row["settings"] as? JsonObject ?: return invalid
+                val controls = item["controls"] as? JsonObject ?: return invalid
+                if (values.isEmpty() || !validControls(controls, values))
+                    return errorResult("Invalid settings. Use only the listed controls, types and limits for $id.")
+                values
+            } else JsonObject(emptyMap())
             WorkshopNativeChoice(id, item.getValue("label").jsonPrimitive.content,
-                if (needsText) row.word("text", 100) ?: return invalid else null)
+                if (needsText) row.word("text", 100) ?: return invalid else null, settings)
         }
         return offer(WorkshopCard.Native(args.word("title", 100) ?: return invalid, photo,
             snapshot?.word("target", 128) ?: return invalid, selected))

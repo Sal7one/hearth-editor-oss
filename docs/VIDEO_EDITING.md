@@ -79,6 +79,10 @@ Select a movie, move the playhead inside it and open **Speed** from the shortcut
 
 For **Stepped ramps**, start with an unlinked 1× movie at least 40 frames long without animation or transitions. There must be no later edits on any track. The accelerating preset uses 50%, 75%, 100%, 125% and 150% sections. Prefer a continuous curve when linked sound must follow the picture.
 
+## Explore the FilmCraft catalog
+
+Select the clip or cut first. The video effects picker lists 126 addable picture effects. Fixed clip properties and graphics use their own controls. The transition picker includes 112 transitions, with direction choices where supported. A transition still needs a suitable cut and enough media on both sides. Preview the change at the edit point. If the result looks wrong, discard the preview and adjust the clip handles first.
+
 ## Change the look and effect order
 
 1. Select the correct video clip and place the playhead over a frame with visible detail. Use **Look → Film → Presets** for film looks or **Look → Effects** to add creative effects. Check the target label. With no selection the gallery can target **All video clips**. Apply the preview before starting another edit.

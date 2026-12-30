@@ -110,11 +110,15 @@ class CraftAgentPlan(
  * the edits stay here and are looked up again from the model's answer, so a model can combine
  * and tune what is offered but cannot invent a command or a parameter.
  */
-class CraftAgentToolbox(groups: List<CraftAgentGroup>, tools: List<CraftAgentTool>) {
+class CraftAgentToolbox(
+    groups: List<CraftAgentGroup>,
+    tools: List<CraftAgentTool>,
+    internal val registry: List<CraftRegistryChoice> = emptyList(),
+) {
     /** In the order their edits are applied, whatever order the model names them in. */
     val tools: List<CraftAgentTool> = tools.toList()
     private val groups = groups.filter { group -> tools.any { it.group == group.id } }
-    val policy = CraftAutomationPolicy(tools.flatMap { it.commandIds }.toSet())
+    val policy = CraftAutomationPolicy(tools.flatMap { it.commandIds }.toSet() + registry.flatMap { it.commandIds })
 
     init {
         require(this.tools.isNotEmpty() && this.tools.size <= MAX_TOOLS) { "Offer 1 to $MAX_TOOLS tools" }

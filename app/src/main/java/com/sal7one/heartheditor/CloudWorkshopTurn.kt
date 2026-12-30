@@ -405,7 +405,7 @@ internal class CloudWorkshopTurn(
         const val MAX_RESULT_BYTES = 32 * 1024
         val HANDOFFS = setOf("prepare_export", "review_playback")
         val PREVIEWS = setOf("preview_recipe", "preview_template", "preview_native", "continuous_speed_ramp", "reorder_effect")
-        val DISCOVERY = setOf("inspect_project", "list_edits", "list_presets", "list_templates")
+        val DISCOVERY = setOf("inspect_project", "list_edits", "list_presets", "list_templates", "find_editor_tools")
         val FUNCTION_NAME = Regex("[a-zA-Z0-9_-]{1,64}")
     }
 }

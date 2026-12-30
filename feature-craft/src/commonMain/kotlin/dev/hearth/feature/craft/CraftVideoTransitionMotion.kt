@@ -27,7 +27,7 @@ internal fun CraftVideoTransitionMotion(
         HearthChoiceChip(state.text("Reverse", "عكسي", "反向"), draft.reverse,
             { update(draft.copy(reverse = true)) }, Modifier.hearthTag("craft.transition.reverse"), enabled = enabled)
     }
-    if (draft.effect.family == CraftVideoTransitionFamily.SLIDE) {
+    if (draft.effect.supportsDirection) {
         val directions = listOf(
             state.text("From top", "من الأعلى", "从上方"),
             state.text("From right", "من اليمين", "从右侧"),

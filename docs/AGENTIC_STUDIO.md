@@ -1,5 +1,7 @@
 # Edit by chat in Agentic Studio
 
+Try asking “What transitions can I use here?” or “Where can I find Gaussian blur?” In project chat a tool-capable model can search the current engine catalog. A search match can be unavailable for the selection. Ask for a preview to check whether Hearth can perform the edit. The [coverage report](architecture/CRAFT_CAPABILITIES.md) describes the difference between finding a tool and running it.
+
 Open **Agents** in the bottom bar or **Chat** in an editor. Describe the change in plain English. You can ask for playback or export settings in the same message. You approve edits and choose where to save the finished file.
 
 ## Try one edit

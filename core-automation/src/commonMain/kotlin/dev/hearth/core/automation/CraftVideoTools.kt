@@ -30,6 +30,8 @@ class CraftTimelineClip(
     val speedSource: CraftSpeedSource? = null,
     /** A linked partner can still participate in retiming while unavailable for gain edits. */
     internal val gainTarget: Long? = sound,
+    internal val effectStack: JsonArray? = null,
+    internal val sourceType: String? = null,
 )
 
 /** What the assistant needs to know about the open timeline. Parsed from the engine's own inspection. */
@@ -54,6 +56,7 @@ class CraftTimeline(
     /** Keep an invalid or locked audio selection from falling back to unrelated picture edits. */
     val soundOnlySelection: Boolean = audio?.direct == true,
     internal val transitionTrack: CraftTransitionTrack? = CraftTransitionTrack.empty,
+    internal val audioStack: JsonArray? = null,
 ) {
     val framesPerSecond: Double get() = TICKS_PER_SECOND.toDouble() / ticksPerFrame
     val end: Long get() = clips.last().start + clips.last().duration
@@ -102,6 +105,16 @@ class CraftTimeline(
             fun noTransitions(track: JsonObject) = (track["transitions"] as? JsonArray)?.isEmpty() == true
             val solo = audioTracks.any { flag(it, "solo") == true }
             val selectedSound = CraftAudioDecisions.inspect(sequence, root["root"] as? JsonObject, frame)
+            val types = mutableMapOf<Long, String>()
+            fun visit(bin: JsonObject, depth: Int) {
+                if (depth > 32) return
+                for (entry in (bin["children"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>()) {
+                    val item = long(entry, "item")
+                    if (item == null) visit(entry, depth + 1)
+                    else (entry["type"] as? JsonPrimitive)?.takeIf { it.isString }?.let { types[item] = it.content }
+                }
+            }
+            (root["root"] as? JsonObject)?.let { visit(it, 0) }
             val selected = (sequence["selection"] as? JsonArray)?.mapNotNull {
                 (it as? JsonPrimitive)?.takeUnless { value -> value.isString }?.longOrNull
             }?.toSet().orEmpty()
@@ -176,6 +189,8 @@ class CraftTimeline(
                     },
                     speedSource = CraftVideoSpeedTools.inspect(root, sequence, track, clip),
                     gainTarget = gainTarget,
+                    effectStack = stack,
+                    sourceType = long(clip, "item")?.let { types[it] },
                 )
             }?.sortedBy { it.start }.orEmpty()
             if (clips.isEmpty()) return null
@@ -193,6 +208,10 @@ class CraftTimeline(
                 audio = selectedSound,
                 soundOnlySelection = followSelection && selectingAudio && chosen.isEmpty(),
                 transitionTrack = CraftVideoTransitions.inspect(track, audioTracks),
+                audioStack = selectedSound?.let { target ->
+                    audioTracks.flatMap { (it["items"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>() }
+                        .singleOrNull { long(it, "clip") == target.clipId }?.get("effects") as? JsonArray
+                },
             )
         }.getOrNull()
     }
@@ -332,10 +351,25 @@ object CraftVideoTools {
         val tools = mutableListOf<CraftAgentTool>()
         fun has(vararg commands: String) = commands.all { it in available }
 
-        val audioTools = CraftAudioDecisions.tools(available, timeline)
+        val transitions = CraftVideoTransitions.tools(available, timeline)
+        val registry = CraftVideoRegistryChoices.build(available, timeline, rawVideoEffects,
+            transitions.singleOrNull { it.id == "transition" })
+        val decisionTools = registry.groupBy { it.group }.flatMap { (group, choices) ->
+            choices.decisionTools(GROUP, group, when (group) {
+                "clip_controls" -> "Set frame interpolation, deinterlace, fit, label or detect scene cuts"
+                "graphics" -> "Roll a title or crawl text across the screen"
+                "masks" -> "Create or track a mask on the selected clip"
+                "sound" -> "Assign an audio type or auto-match loudness"
+                "sequence" -> "Add tracks, set the sequence color space or normalize the mix"
+                "markers" -> "Add timeline markers at the playhead"
+                else -> "Edit ${group.replace('_', ' ')}"
+            })
+        }
+        val audioTools = CraftAudioDecisions.tools(available, timeline) + if (timeline.soundOnlySelection ||
+            timeline.audio?.direct == true) decisionTools else emptyList()
         if (timeline.soundOnlySelection || timeline.audio?.direct == true) {
             return if (audioTools.isEmpty()) null else CraftAgentToolbox(
-                listOf(CraftAgentGroup(GROUP, "Edit the selected sound clip")), audioTools)
+                listOf(CraftAgentGroup(GROUP, "Edit the selected sound clip")), audioTools, registry)
         }
         if (has("edit.rippleDelete") && clips.size >= 2) tools += placed(
             timeline, "remove", "Remove a clip from the video and close the gap", setOf("edit.rippleDelete"), everyClip = false,
@@ -491,7 +525,7 @@ object CraftVideoTools {
                 }, "Mute · ${where(timeline, audible)}")))
             }
         }
-        tools += CraftVideoTransitions.tools(available, timeline)
+        tools += transitions
         CraftStyledTitles.tool(available, timeline) { window(timeline, it) }?.let { tools += it }
         if (has("graphics.newText")) {
             // A title: the words come from the request, in quotes; the model only picks where.
@@ -538,8 +572,9 @@ object CraftVideoTools {
             "as_is", GROUP, "Leave this part as it is, in its original colour", emptySet(), span = "only",
             ranged = { CraftAgentTool("as_is", GROUP, "Leave this part as it is", emptySet()) },
         )
+        tools += decisionTools
         if (tools.isEmpty()) return null
-        return CraftAgentToolbox(listOf(CraftAgentGroup(GROUP, "Edit the video")), tools)
+        return CraftAgentToolbox(listOf(CraftAgentGroup(GROUP, "Edit the video")), tools, registry)
     }
 
     /** Returns the effective FilmCraft range for a picture effect that can be adjusted in review. */

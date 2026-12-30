@@ -163,6 +163,8 @@ def main() -> None:
     rows = [
         "# PhotoCraft Browse registry control map",
         "",
+        "For the current command inventory, mobile picker and Workshop menu checks, see the [Craft capability audit](CRAFT_CAPABILITIES.md). The historical tables below describe earlier builds.",
+        "",
         f"Source inventory of **{len(registry)} command rows** from the pinned 2 November PhotoCraft [catalog capture](photocraft-commands.json). "
         "The current Hearth More tab's Browse picker uses the live native list. Enabled state is determined by that session, so this table does not repeat the capture's empty-document availability. "
         "The [photo control map](PHOTO_CONTROL_MAP.md) traces the dedicated controls, buttons, and gestures.",

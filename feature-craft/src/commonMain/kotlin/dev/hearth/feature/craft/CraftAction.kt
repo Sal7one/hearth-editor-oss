@@ -139,6 +139,7 @@ sealed interface CraftAction {
     ) : CraftAction
 
     /** Open the Unlimited-SVG server setup card in AI models settings. */
+    data object ImportSvgForReview : CraftAction
     data object OpenSvgServerSettings : CraftAction
 
     /** Open AI models settings to configure a cocktailpeanut/layergen server. */

@@ -213,3 +213,27 @@ fn placed_media_is_native_undoable_and_refuses_external_paths() {
     let undone:Value=serde_json::from_str(&session.inspect().unwrap()).unwrap();
     assert_eq!(undone["layers"].as_array().unwrap().len(),before["layers"].as_array().unwrap().len());
 }
+
+#[test]
+fn live_filter_and_adjustment_preview_apply_inspect_and_reopen() {
+    let root = TempDir::new().unwrap();
+    let session = photo_fixture(root.path());
+    let snapshot = |s: &PhotoSession| serde_json::from_str::<Value>(&s.inspect().unwrap()).unwrap();
+    let before = snapshot(&session);
+    let rev = before["revision"].as_u64().unwrap();
+    let changes = json!([
+        {"id":"layer.newAdjustmentLayer.brightnessContrast","params":{"brightness":-30,"contrast":0}},
+        {"id":"layer.newFilterLayer.blur.gaussianBlur","params":{"radius":2.0}},
+    ]).to_string();
+    let preview = session.preview(changes.clone(), rev, 64).unwrap();
+    assert_eq!(snapshot(&session), before);
+    session.apply(changes, rev).unwrap();
+    let reopened = PhotoSession::new(root.path().to_string_lossy().into_owned()).unwrap();
+    let restored = snapshot(&reopened);
+    let layers = restored["layers"].as_array().unwrap();
+    assert!(layers.iter().any(|l| l["filterLayer"]["command"] == "filter.blur.gaussianBlur"));
+    assert!(layers.iter().any(|l| l["adjustment"]["kind"] == "brightnessContrast"));
+    assert_eq!(reopened.frame(64).unwrap().bytes, preview.bytes);
+    session.execute("edit.undo".into(), "{}".into()).unwrap();
+    assert_eq!(snapshot(&session)["layers"], before["layers"]);
+}

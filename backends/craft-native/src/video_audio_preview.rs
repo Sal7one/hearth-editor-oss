@@ -34,7 +34,7 @@ pub(super) fn one_gain_edit(raw: &str) -> Result<(u64, Value)> {
 pub(super) enum AudioAuditionEdit {
     Gain { clip: u64, params: Value },
     Track { track: u64, setting: TrackSetting },
-    Fade { clip: u64, edge: String, frames: i64 },
+    Fade { clip: u64, edge: String, frames: i64, effect: String },
 }
 
 pub(super) enum TrackSetting {
@@ -66,16 +66,18 @@ pub(super) fn one_audio_edit(raw: &str) -> Result<AudioAuditionEdit> {
         }
         "sequence.applyAudioTransition" => {
             let object = entries[0].params.as_object().ok_or_else(|| error("Fade parameters must be an object"))?;
-            if object.len() != 4 || !["clip", "edge", "effect", "frames"].iter().all(|k| object.contains_key(*k)) ||
-                object["effect"].as_str() != Some("constant_power") {
-                return Err(error("Audio audition requires an explicit constant-power fade"));
+            if object.len() != 4 || !["clip", "edge", "effect", "frames"].iter().all(|k| object.contains_key(*k)) {
+                return Err(error("Audio audition requires one explicit fade"));
             }
+            let effect = object["effect"].as_str()
+                .filter(|name| matches!(*name, "constant_power" | "constant_gain" | "exponential_fade"))
+                .ok_or_else(|| error("Choose a supported audio fade curve"))?.to_owned();
             let clip = object["clip"].as_u64().filter(|id| *id > 0).ok_or_else(|| error("Select one audio clip"))?;
             let edge = object["edge"].as_str().filter(|edge| matches!(*edge, "in" | "out"))
                 .ok_or_else(|| error("Select a fade edge"))?.to_string();
             let frames = object["frames"].as_i64().filter(|frames| (1..=120).contains(frames))
                 .ok_or_else(|| error("Fade must be 1–120 frames"))?;
-            Ok(AudioAuditionEdit::Fade { clip, edge, frames })
+            Ok(AudioAuditionEdit::Fade { clip, edge, frames, effect })
         }
         _ => Err(error("This audio edit cannot be auditioned")),
     }
@@ -84,7 +86,7 @@ pub(super) fn one_audio_edit(raw: &str) -> Result<AudioAuditionEdit> {
 pub(super) fn validate_audio_edit(s: &Session, edit: &AudioAuditionEdit) -> Result<u32> {
     match edit {
         AudioAuditionEdit::Gain { clip, .. } => validate_target(s, *clip),
-        AudioAuditionEdit::Fade { clip, edge, frames } => {
+        AudioAuditionEdit::Fade { clip, edge, frames, .. } => {
             let sample_rate = validate_target(s, *clip)?;
             if !s.state.transition_selection.is_empty() || s.state.gap_selection.is_some() {
                 return Err(error("Select only one audio clip"));
@@ -179,8 +181,8 @@ pub(super) fn apply_audio_edit(s: &mut Session, edit: AudioAuditionEdit) -> Resu
                 });
             if !changed { return Err(error("The audio track setting did not apply")); }
         }
-        AudioAuditionEdit::Fade { clip, edge, frames } => {
-            let result = s.execute("sequence.applyAudioTransition", json!({"clip":clip,"edge":edge,"effect":"constant_power","frames":frames})).map_err(error)?;
+        AudioAuditionEdit::Fade { clip, edge, frames, effect } => {
+            let result = s.execute("sequence.applyAudioTransition", json!({"clip":clip,"edge":edge,"effect":effect,"frames":frames})).map_err(error)?;
             if result["transition"].as_u64().filter(|id| *id > 0).is_none() {
                 return Err(error("The audio fade did not apply"));
             }
@@ -273,6 +275,17 @@ pub(super) fn preview_gain_audio(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn audio_fade_audition_preserves_the_requested_curve() {
+        let edit = |curve: &str| one_audio_edit(&json!([{"id":"sequence.applyAudioTransition",
+            "params":{"clip":7,"edge":"out","frames":12,"effect":curve}}]).to_string());
+        for name in ["constant_power", "constant_gain", "exponential_fade"] {
+            assert!(matches!(edit(name),
+                Ok(AudioAuditionEdit::Fade { clip:7, frames:12, effect, .. }) if effect == name));
+        }
+        for name in ["cross_dissolve", "unknown", ""] { assert!(edit(name).is_err()); }
+    }
 
     #[test]
     fn track_audition_requires_one_explicit_mixer_change() {

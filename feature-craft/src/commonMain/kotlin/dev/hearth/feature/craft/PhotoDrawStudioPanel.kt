@@ -790,6 +790,9 @@ private data class ProBrushPreset(
     val brushExtras: JsonObject? = null,
 )
 
+internal fun photoDrawStudioSupports(id: String): Boolean =
+    id in photoPaintPathCommands || proBrushPresets.any { it.command == id }
+
 private val proBrushPresets: List<ProBrushPreset> = listOf(
     ProBrushPreset(
         id = "round",
@@ -1044,6 +1047,11 @@ internal fun PhotoDrawStudioPanel(
     val availableCommands = remember(state.tools) {
         state.tools.filter { it.enabled && it.previewable }.map { it.id }.toSet()
     }
+    if (state.selectedTool in photoPaintPathCommands) {
+        CraftCommandForm(state, onAction, onClose = { onAction(CraftAction.SelectTool("paint.stroke")) })
+        return
+    }
+    PhotoPaintPathActions(state, availableCommands, onAction)
     val presets = remember(availableCommands) {
         proBrushPresets.filter { it.command in availableCommands }
     }

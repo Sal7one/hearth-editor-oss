@@ -27,7 +27,16 @@ internal fun CraftCommandForm(
     onClose: (() -> Unit)? = null,
 ) {
     val tool = state.tools.firstOrNull { it.id == state.selectedTool } ?: return
-    val raw = state.parameters[tool.id] ?: when (tool.id) {
+    val liveLayer = state.photo && photoLiveLayerCommand(tool.id)
+    val activeLayer = if (liveLayer) state.layers.activePhotoLayer() else null
+    val liveSpec = remember(tool, state.tools, activeLayer, liveLayer) {
+        if (liveLayer) photoLiveLayerSpec(tool, state.tools, activeLayer) else null
+    }
+    // Never seed another layer's controls with the previous layer's settings.
+    val saved = state.parameters[tool.id]?.takeIf {
+        !liveLayer || tool.id !in photoEditLayerCommands || tool.id in state.stagedTools
+    }
+    val raw = saved ?: liveSpec?.initialPayload()?.toString() ?: when (tool.id) {
         PHOTO_COLOR_DECONTAMINATE -> photoColorDecontaminateNeutralDefaults().toString()
         PHOTO_GAUSSIAN_BLUR -> PHOTO_GAUSSIAN_DRAFT_DEFAULT
         else -> craftDefaultParameters(tool.parameters)
@@ -35,7 +44,8 @@ internal fun CraftCommandForm(
     val objectValue = parseCraftParameters(raw)
     var advanced by rememberSaveable(tool.id) { mutableStateOf(false) }
     val hints = remember(tool.parameters) { craftParameters(tool.parameters) }
-    val layerTargetPending = (PHOTO_COLOR_DECONTAMINATE in state.stagedTools && tool.id != PHOTO_COLOR_DECONTAMINATE) ||
+    val layerTargetPending = (liveLayer && state.stagedTools.any { it != tool.id }) ||
+        (PHOTO_COLOR_DECONTAMINATE in state.stagedTools && tool.id != PHOTO_COLOR_DECONTAMINATE) ||
         "hearth.place" in state.stagedTools ||
         ("type.create" in state.stagedTools && tool.id != "type.create") ||
         ("layer.setProps" in state.stagedTools && tool.id != "layer.setProps") ||
@@ -59,10 +69,11 @@ internal fun CraftCommandForm(
             (tool.id == CRAFT_VIDEO_TITLE_COMMAND && state.videoTitleDraft != null)
         )
     val controlsEnabled =
-        if (state.photo) photoCraftParametersEnabled(tool.enabled, state.busy, layerTargetPending)
+        if (state.photo) photoCraftParametersEnabled(tool.enabled && (!liveLayer || liveSpec != null), state.busy, layerTargetPending)
         else !state.busy && !layerTargetPending && !typedVideoPending
     val automaticPhotoPreview = state.photo && (craftUsesIntensity(tool.id) ||
-        tool.id.startsWith("image.imageRotation.") || tool.id.startsWith("paint.") || tool.id in photoControlsWithAutomaticPreview)
+        tool.id.startsWith("image.imageRotation.") || photoPaintGesture(tool.id) ||
+            tool.id == PHOTO_SELECTION_BRUSH || tool.id in photoControlsWithAutomaticPreview)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (showTitle || onClose != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -125,7 +136,19 @@ internal fun CraftCommandForm(
         if (state.photo && tool.id == "image.crop" && !layerTargetPending)
             PhotoCraftCropPresets(state, tool, onAction)
         if (!advanced && objectValue != null) {
-            if (state.photo && tool.id == "image.imageSize")
+            if (liveSpec != null)
+                PhotoLiveLayerControls(state, liveSpec, objectValue, controlsEnabled, onAction)
+            else if (liveLayer)
+                Text(state.text("Select a supported filter or adjustment layer first.",
+                    "اختر طبقة مرشح أو ضبط مدعومة أولاً.", "请先选择支持的滤镜或调整图层。"),
+                    style = HearthType.caption, color = HearthColors.textSecondary)
+            else if (state.photo && tool.id == "layer.setPosition")
+                PhotoLayerPositionControls(state, objectValue, hints, controlsEnabled, onAction)
+            else if (state.photo && tool.id in photoPaintPathCommands)
+                PhotoPaintPathControls(state, tool.id, objectValue, hints, controlsEnabled && state.canvasGeometryStable, onAction)
+            else if (state.photo && tool.id == PHOTO_SELECTION_BRUSH)
+                PhotoSelectionBrushControls(state, controlsEnabled && state.canvasGeometryStable, onAction)
+            else if (state.photo && tool.id == "image.imageSize")
                 { if (!layerTargetPending) PhotoCraftResizePresets(state, tool, onAction) }
             else if (state.photo && tool.id == "image.canvasSize")
                 { if (!layerTargetPending) PhotoCraftCanvasSize(state, tool, onAction) }
@@ -271,8 +294,14 @@ internal fun CraftCommandForm(
                     }
                 }
         }
-        val validationIssues = remember(objectValue, hints) {
-            if (objectValue != null) validateCraftParameters(objectValue, hints) else emptyList()
+        val validationIssues = remember(objectValue, hints, liveSpec, tool.id, advanced) {
+            when {
+                objectValue == null -> emptyList()
+                liveSpec != null -> liveSpec.issues(objectValue)
+                state.photo && tool.id in photoPaintPathCommands && !advanced -> emptyList()
+                state.photo -> photoCommandIssues(tool.id, objectValue, hints)
+                else -> validateCraftParameters(objectValue, hints)
+            }
         }
         val autoFixed = remember(raw, hints) { autoCorrectCraftParameters(raw, hints) }
         if (validationIssues.isNotEmpty()) {
@@ -316,10 +345,14 @@ internal fun CraftCommandForm(
                     else validationIssues.firstOrNull(),
             )
         }
-        if (tool.previewable && !automaticPhotoPreview)
+        if (tool.previewable && (!automaticPhotoPreview || (advanced && tool.id in photoPaintPathCommands)))
             HearthButton(
                 state.text("Include in preview", "تضمين في المعاينة", "加入预览"),
-                { onAction(CraftAction.Stage(tool.id)) },
+                {
+                    if (liveSpec != null && state.parameters[tool.id] != raw)
+                        onAction(CraftAction.Parameters(tool.id, raw))
+                    else onAction(CraftAction.Stage(tool.id))
+                },
                 enabled = tool.enabled && controlsEnabled && objectValue != null && validationIssues.isEmpty(),
                 variant = HearthButtonVariant.Secondary,
             )

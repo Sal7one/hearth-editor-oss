@@ -1,5 +1,7 @@
 # Hearth photo editor control-to-Rust map
 
+For the current command inventory, mobile picker and Workshop menu checks, see the [Craft capability audit](CRAFT_CAPABILITIES.md). The historical tables below describe earlier builds.
+
 ## Redesigned workspace · 22 November 2026
 
 The new [Photo workspace](../../feature-craft/src/commonMain/kotlin/dev/hearth/feature/craft/CraftPhotoWorkspaceScreen.kt) supersedes the workspace layout in the historical rows below. The command registry and native operation mappings remain the starting point for checking individual tools.

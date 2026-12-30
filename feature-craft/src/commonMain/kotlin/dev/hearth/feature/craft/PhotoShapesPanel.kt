@@ -186,8 +186,8 @@ internal fun PhotoShapesPanel(
     val activeShape = state.activeShapeInfo?.takeIf { selectedLayer?.id == it.layerId }
 
     // Default to Draw New so applying a shape NEVER traps the user in shape.edit mode.
-    var editActiveMode by rememberSaveable(state.projectId) { mutableStateOf(false) }
-    var freePathMode by rememberSaveable(state.projectId) { mutableStateOf(false) }
+    var editActiveMode by rememberSaveable(state.projectId) { mutableStateOf(state.selectedTool == "shape.edit") }
+    var freePathMode by rememberSaveable(state.projectId) { mutableStateOf(state.selectedTool == "path.set") }
     var savedKind by rememberSaveable(state.projectId) { mutableStateOf("roundedRect") }
     var savedFill by rememberSaveable(state.projectId) { mutableStateOf<String?>("#ff6b35") }
     var savedStroke by rememberSaveable(state.projectId) { mutableStateOf("#ffffff") }

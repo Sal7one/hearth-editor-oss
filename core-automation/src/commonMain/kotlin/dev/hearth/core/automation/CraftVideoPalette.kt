@@ -282,14 +282,35 @@ class CraftVideoPalette(val timeline: CraftTimeline, private val toolbox: CraftA
         val ordinal = timeline.clips.indexOfFirst { it.id == selected } + 1
         if (clipNumber.findAll(query).any { it.groupValues[1].toIntOrNull() != ordinal } ||
             (timeline.clips.size > 1 && allClips.containsMatchIn(query))) return null
-        val title = has("title", "text", "subtitle", "headline", "credits", "caption", "write") ||
-            ("lower" in words && "third" in words)
+        val rolling = has("roll", "crawl") && quotes.isEmpty()
+        val title = !rolling && (has("title", "text", "subtitle", "headline", "credits", "caption", "write") ||
+            ("lower" in words && "third" in words))
         val text = if (title) {
             val literal = quotes.singleOrNull()?.value?.drop(1)?.dropLast(1)?.trim() ?: return null
             if (literal.isBlank() || literal.length > 100 || literal.any { it.isISOControl() }) return null
             literal
         } else ""
-        val pool = matchingOptions(words, title)
+        val requestedGroups = when {
+            title || has("export", "delete", "remove", "reorder", "undo", "redo") -> emptySet()
+            rolling -> setOf("graphics")
+            has("interpolation", "optical", "flicker", "deinterlace", "scene", "scenes", "label", "fit", "fill") ->
+                setOf("clip_controls")
+            has("marker", "markers", "chapter") -> setOf("markers")
+            has("mask", "masks") -> setOf("masks")
+            has("loudness", "dialogue", "sfx", "ambience", "exponential") ||
+                (has("constant") && has("gain")) -> setOf("sound")
+            has("track", "tracks", "rec709", "rec2100", "normalize") -> setOf("sequence")
+            has("transition", "dissolve", "wipe", "iris", "morph", "slide") -> when {
+                has("before", "incoming") -> setOf("transitions_before")
+                has("after", "outgoing") -> setOf("transitions_after")
+                else -> setOf("transitions_before", "transitions_after")
+            }
+            else -> emptySet()
+        }
+        val live = toolbox.registry.filter { it.group in requestedGroups && !it.requiresSettings }
+            .map { VideoEditOption(it.id, it.label, it.label, it.id, listOf(it.edit)) }
+        val pool = if (live.isEmpty() || requestedGroups.any { it.startsWith("transitions_") })
+            matchingOptions(words, title) + live else live
         // Exact words lift matching options (including late menu entries). Ties rotate through
         // tools, so one large family cannot consume all 19 slots before the model sees the rest.
         val scored = pool.map { option ->

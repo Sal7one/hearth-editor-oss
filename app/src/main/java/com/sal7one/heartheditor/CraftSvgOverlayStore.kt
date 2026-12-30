@@ -4,6 +4,8 @@ import android.content.Context
 import dev.hearth.feature.craft.CraftSavedSvgOverlay
 import dev.hearth.feature.craft.CraftSvgSwatch
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -29,8 +31,12 @@ private data class SavedSvgOverlayMeta(
  * Lightweight local store for reusable SVG overlays saved from Photo Studio so Video Studio
  * can rasterize them via Rust (`photocraft_io::svg::rasterize_rgba8`) and drop them onto `V2+`.
  */
-internal class CraftSvgOverlayStore(context: Context) {
-    private val dir = File(context.filesDir, "hearth-svg-overlays")
+internal class CraftSvgOverlayStore(
+    private val dir: File,
+    private val writer: CraftPublicationAtomicWriter = CraftPublicationAtomicWriter(::writeOverlayFile),
+) {
+    constructor(context: Context) : this(File(context.filesDir, "hearth-svg-overlays"))
+
     private val indexFile = File(dir, "index.json")
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -54,7 +60,9 @@ internal class CraftSvgOverlayStore(context: Context) {
     suspend fun save(name: String, svg: String, elementCount: Int): CraftSavedSvgOverlay =
         withContext(Dispatchers.IO) {
             synchronized(lock) {
-                if (!dir.exists()) dir.mkdirs()
+                require(svg.isNotBlank()) { "Cannot save an empty SVG overlay." }
+                check(dir.isDirectory || dir.mkdirs()) { "Cannot create the SVG overlay folder." }
+                val existing = readMeta(forSave = true).filter { File(dir, it.fileName).isFile }
                 val id = UUID.randomUUID().toString()
                 val cleanName =
                     name.trim()
@@ -65,8 +73,6 @@ internal class CraftSvgOverlayStore(context: Context) {
                         .ifBlank { "Vector Overlay" }
                 val fileName = "$id.svg"
                 val file = File(dir, fileName)
-                file.writeText(svg, Charsets.UTF_8)
-                val existing = readMeta().filter { File(dir, it.fileName).isFile }.toMutableList()
                 val entry =
                     SavedSvgOverlayMeta(
                         id = id,
@@ -75,14 +81,17 @@ internal class CraftSvgOverlayStore(context: Context) {
                         elementCount = elementCount,
                         updatedAtEpochMs = System.currentTimeMillis(),
                     )
-                existing.add(0, entry)
-                // Keep up to 32 most recent saved vector overlays.
-                if (existing.size > 32) {
-                    val dropped = existing.subList(32, existing.size).toList()
-                    dropped.forEach { File(dir, it.fileName).delete() }
-                    existing.subList(32, existing.size).clear()
+                val updated = listOf(entry) + existing
+                // Publish the index only after the new SVG is durable. Keep the previous
+                // 32 files intact if the device fills up between the two writes.
+                try {
+                    writer.write(file, svg.toByteArray(Charsets.UTF_8))
+                    writer.write(indexFile, json.encodeToString(updated.take(32)).toByteArray(Charsets.UTF_8))
+                } catch (failure: Throwable) {
+                    file.delete()
+                    throw failure
                 }
-                indexFile.writeText(json.encodeToString(existing), Charsets.UTF_8)
+                updated.drop(32).forEach { File(dir, it.fileName).delete() }
                 CraftSavedSvgOverlay(
                     id = entry.id,
                     name = entry.name,
@@ -102,16 +111,34 @@ internal class CraftSvgOverlayStore(context: Context) {
             }
         }
 
-    private fun readMeta(): List<SavedSvgOverlayMeta> {
+    private fun readMeta(forSave: Boolean = false): List<SavedSvgOverlayMeta> {
         if (!indexFile.isFile) return emptyList()
-        return runCatching {
-                json.decodeFromString<List<SavedSvgOverlayMeta>>(indexFile.readText(Charsets.UTF_8))
-            }
-            .getOrDefault(emptyList())
+        val meta = runCatching {
+            json.decodeFromString<List<SavedSvgOverlayMeta>>(indexFile.readText(Charsets.UTF_8))
+                .onEach { require(it.fileName == "${UUID.fromString(it.id)}.svg") }
+        }
+        // An unreadable cache can be hidden while browsing, but must never be overwritten.
+        return if (forSave) meta.getOrThrow() else meta.getOrDefault(emptyList())
     }
 
     private companion object {
         private val lock = Any()
+    }
+}
+
+private fun writeOverlayFile(file: File, bytes: ByteArray) {
+    val temporary = File.createTempFile("overlay-", ".tmp", file.parentFile)
+    try {
+        temporary.outputStream().use { stream ->
+            stream.write(bytes)
+            stream.fd.sync()
+        }
+        Files.move(
+            temporary.toPath(), file.toPath(),
+            StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING,
+        )
+    } finally {
+        temporary.delete()
     }
 }
 

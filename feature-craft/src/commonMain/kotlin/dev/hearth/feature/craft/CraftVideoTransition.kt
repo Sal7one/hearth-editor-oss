@@ -5,35 +5,128 @@ import kotlinx.serialization.json.*
 private const val TICKS_PER_SECOND = 254_016_000_000L
 const val CRAFT_VIDEO_TRANSITION_COMMAND = "sequence.applyVideoTransition"
 
-enum class CraftVideoTransitionEffect(val nativeId: String) {
-    CROSS_DISSOLVE("cross_dissolve"),
-    DIP_TO_BLACK("dip_to_black"),
-    DIP_TO_WHITE("dip_to_white"),
-    DIP_TO_COLOR("dip_to_color"),
-    FILM_DISSOLVE("film_dissolve"),
-    LINEAR_WIPE("linear_wipe"),
-    SOFT_WIPE("soft_wipe"),
-    CLOCK_WIPE("clock_wipe"),
-    RADIAL_WIPE("radial_wipe"),
-    IRIS_ROUND("iris_round"),
-    IRIS_BOX("iris_box"),
-    IRIS_DIAMOND("iris_diamond"),
-    PUSH("push"),
-    SLIDE("slide"),
+enum class CraftVideoTransitionFamily { DISSOLVE, WIPE, SLIDE, ANIMATION, GRUNGE, IMMERSIVE, LIGHTS, SMART, TEXT, TRANSFORMERS, LEGACY, OBSOLETE }
+
+/** FilmCraft 0.21.1 project::vtransition. Only entries declaring DIR_OPTS accept a direction. */
+enum class CraftVideoTransitionEffect(
+    val nativeId: String,
+    val displayName: String,
+    val family: CraftVideoTransitionFamily,
+    val supportsDirection: Boolean = false,
+) {
+    CROSS_DISSOLVE("cross_dissolve", "Cross Dissolve", CraftVideoTransitionFamily.DISSOLVE),
+    DIP_TO_BLACK("dip_to_black", "Dip to Black", CraftVideoTransitionFamily.DISSOLVE),
+    DIP_TO_WHITE("dip_to_white", "Dip to White", CraftVideoTransitionFamily.DISSOLVE),
+    DIP_TO_COLOR("dip_to_color", "Dip to Color", CraftVideoTransitionFamily.DISSOLVE),
+    FILM_DISSOLVE("film_dissolve", "Film Dissolve", CraftVideoTransitionFamily.DISSOLVE),
+    ADDITIVE_DISSOLVE("additive_dissolve", "Additive Dissolve", CraftVideoTransitionFamily.DISSOLVE),
+    BLUR_DISSOLVE("blur_dissolve", "Blur Dissolve", CraftVideoTransitionFamily.DISSOLVE),
+    BURN_ALPHA("burn_alpha", "Burn Alpha", CraftVideoTransitionFamily.DISSOLVE),
+    LUMA_FADE("luma_fade", "Luma Fade", CraftVideoTransitionFamily.DISSOLVE),
+    MORPH_CUT("morph_cut", "Morph Cut", CraftVideoTransitionFamily.DISSOLVE),
+    MOSAIC_TRANSITION("mosaic_transition", "Mosaic", CraftVideoTransitionFamily.DISSOLVE),
+    LINEAR_WIPE("linear_wipe", "Linear Wipe", CraftVideoTransitionFamily.WIPE),
+    SOFT_WIPE("soft_wipe", "Soft Wipe", CraftVideoTransitionFamily.WIPE),
+    CLOCK_WIPE("clock_wipe", "Clock Wipe", CraftVideoTransitionFamily.WIPE),
+    RADIAL_WIPE("radial_wipe", "Radial Wipe", CraftVideoTransitionFamily.WIPE),
+    IRIS_ROUND("iris_round", "Iris Round", CraftVideoTransitionFamily.WIPE),
+    IRIS_BOX("iris_box", "Iris Box", CraftVideoTransitionFamily.WIPE),
+    IRIS_DIAMOND("iris_diamond", "Iris Diamond", CraftVideoTransitionFamily.WIPE),
+    NEON_WIPE("neon_wipe", "Neon Wipe", CraftVideoTransitionFamily.WIPE),
+    PANEL_WIPE("panel_wipe", "Panel Wipe", CraftVideoTransitionFamily.WIPE, true),
+    PLATEAU_WIPE("plateau_wipe", "Plateau Wipe", CraftVideoTransitionFamily.WIPE),
+    STAR_WIPE("star_wipe", "Star Wipe", CraftVideoTransitionFamily.WIPE),
+    STRETCH_WIPE("stretch_wipe", "Stretch Wipe", CraftVideoTransitionFamily.WIPE, true),
+    IRIS_CROSS("iris_cross", "Iris Cross", CraftVideoTransitionFamily.WIPE),
+    PUSH("push", "Push", CraftVideoTransitionFamily.SLIDE, true),
+    SLIDE("slide", "Slide", CraftVideoTransitionFamily.SLIDE, true),
+    ROLL_3D("roll_3d", "3D Roll", CraftVideoTransitionFamily.SLIDE, true),
+    FILM_ROLL("film_roll", "Film Roll", CraftVideoTransitionFamily.SLIDE, true),
+    ROLL("roll", "Roll", CraftVideoTransitionFamily.SLIDE, true),
+    SPLIT("split", "Split", CraftVideoTransitionFamily.SLIDE),
+    STRETCH("stretch", "Stretch", CraftVideoTransitionFamily.SLIDE, true),
+    WHIP("whip", "Whip", CraftVideoTransitionFamily.SLIDE, true),
+    BLOCK_MOTION("block_motion", "Block Motion", CraftVideoTransitionFamily.ANIMATION, true),
+    FLIP_MOTION("flip_motion", "Flip Motion", CraftVideoTransitionFamily.ANIMATION, true),
+    FOLD_MOTION("fold_motion", "Fold Motion", CraftVideoTransitionFamily.ANIMATION, true),
+    POP_MOTION("pop_motion", "Pop Motion", CraftVideoTransitionFamily.ANIMATION),
+    PULL_MOTION("pull_motion", "Pull Motion", CraftVideoTransitionFamily.ANIMATION, true),
+    SPIN_MOTION("spin_motion", "Spin Motion", CraftVideoTransitionFamily.ANIMATION),
+    SPRING_MOTION("spring_motion", "Spring Motion", CraftVideoTransitionFamily.ANIMATION, true),
+    TRAVEL_MOTION("travel_motion", "Travel Motion", CraftVideoTransitionFamily.ANIMATION, true),
+    CHAOS("chaos", "Chaos", CraftVideoTransitionFamily.GRUNGE),
+    EARTHQUAKE("earthquake", "Earthquake", CraftVideoTransitionFamily.GRUNGE),
+    FLICKER("flicker", "Flicker", CraftVideoTransitionFamily.GRUNGE),
+    GLASS("glass", "Glass", CraftVideoTransitionFamily.GRUNGE),
+    GLITCH("glitch", "Glitch", CraftVideoTransitionFamily.GRUNGE),
+    GRUNGE("grunge", "Grunge", CraftVideoTransitionFamily.GRUNGE),
+    KALEIDOSCOPE("kaleidoscope", "Kaleidoscope", CraftVideoTransitionFamily.GRUNGE),
+    LIQUID_DISTORTION("liquid_distortion", "Liquid Distortion", CraftVideoTransitionFamily.GRUNGE),
+    TV_POWER("tv_power", "TV Power", CraftVideoTransitionFamily.GRUNGE),
+    VHS_DAMAGE("vhs_damage", "VHS Damage", CraftVideoTransitionFamily.GRUNGE),
+    VR_CHROMA_LEAKS("vr_chroma_leaks", "VR Chroma Leaks", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_GRADIENT_WIPE("vr_gradient_wipe", "VR Gradient Wipe", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_IRIS_WIPE("vr_iris_wipe", "VR Iris Wipe", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_LIGHT_LEAKS("vr_light_leaks", "VR Light Leaks", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_LIGHT_RAYS("vr_light_rays", "VR Light Rays", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_MOBIUS_ZOOM("vr_mobius_zoom", "VR Mobius Zoom", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_RANDOM_BLOCKS("vr_random_blocks", "VR Random Blocks", CraftVideoTransitionFamily.IMMERSIVE),
+    VR_SPHERICAL_BLUR("vr_spherical_blur", "VR Spherical Blur", CraftVideoTransitionFamily.IMMERSIVE),
+    BURN_CHROMA("burn_chroma", "Burn Chroma", CraftVideoTransitionFamily.LIGHTS),
+    CHROMA_LEAK("chroma_leak", "Chroma Leak", CraftVideoTransitionFamily.LIGHTS),
+    CROSS_ZOOM("cross_zoom", "Cross Zoom", CraftVideoTransitionFamily.LIGHTS),
+    DIRECTIONAL_BLUR_TRANSITION("directional_blur_transition", "Directional Blur", CraftVideoTransitionFamily.LIGHTS),
+    FLARE("flare", "Flare", CraftVideoTransitionFamily.LIGHTS),
+    FLASH("flash", "Flash", CraftVideoTransitionFamily.LIGHTS),
+    GLOW("glow", "Glow", CraftVideoTransitionFamily.LIGHTS),
+    LENS_BLUR("lens_blur", "Lens Blur", CraftVideoTransitionFamily.LIGHTS),
+    LIGHT_LEAK("light_leak", "Light Leak", CraftVideoTransitionFamily.LIGHTS),
+    LIGHT_SWEEP("light_sweep", "Light Sweep", CraftVideoTransitionFamily.LIGHTS),
+    PHOSPHOR("phosphor", "Phosphor", CraftVideoTransitionFamily.LIGHTS),
+    RADIAL_BLUR("radial_blur", "Radial Blur", CraftVideoTransitionFamily.LIGHTS),
+    RAY("ray", "Ray", CraftVideoTransitionFamily.LIGHTS),
+    SOLARIZE("solarize", "Solarize", CraftVideoTransitionFamily.LIGHTS),
+    STRIPE("stripe", "Stripe", CraftVideoTransitionFamily.LIGHTS),
+    ZOOM_BLUR("zoom_blur", "Zoom Blur", CraftVideoTransitionFamily.LIGHTS),
+    MOTION_CAMERA("motion_camera", "Motion Camera", CraftVideoTransitionFamily.SMART),
+    MOTION_TWEEN("motion_tween", "Motion Tween", CraftVideoTransitionFamily.SMART),
+    SHAPE_DISSOLVE("shape_dissolve", "Shape Dissolve", CraftVideoTransitionFamily.SMART),
+    SHAPE_FLOW("shape_flow", "Shape Flow", CraftVideoTransitionFamily.SMART, true),
+    TEXT_ANIMATOR("text_animator", "Text Animator", CraftVideoTransitionFamily.TEXT),
+    TYPEWRITER("typewriter", "Typewriter", CraftVideoTransitionFamily.TEXT),
+    SPIN_3D("spin_3d", "3D Spin", CraftVideoTransitionFamily.TRANSFORMERS, true),
+    SPINBACK_3D("spinback_3d", "3D Spinback", CraftVideoTransitionFamily.TRANSFORMERS, true),
+    FRAME("frame", "Frame", CraftVideoTransitionFamily.TRANSFORMERS),
+    LOUVER("louver", "Louver", CraftVideoTransitionFamily.TRANSFORMERS),
+    MIRROR_TRANSITION("mirror_transition", "Mirror", CraftVideoTransitionFamily.TRANSFORMERS, true),
+    PAGE_PEEL("page_peel", "Page Peel", CraftVideoTransitionFamily.TRANSFORMERS),
+    SLICE("slice", "Slice", CraftVideoTransitionFamily.TRANSFORMERS),
+    WAVE("wave", "Wave", CraftVideoTransitionFamily.TRANSFORMERS, true),
+    ADDITIVE_DISSOLVE_LEGACY("additive_dissolve_legacy", "Additive Dissolve (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    BARN_DOORS("barn_doors", "Barn Doors", CraftVideoTransitionFamily.LEGACY),
+    CENTER_SPLIT("center_split", "Center Split", CraftVideoTransitionFamily.LEGACY),
+    CLOCK_WIPE_LEGACY("clock_wipe_legacy", "Clock Wipe (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    CROSS_DISSOLVE_LEGACY("cross_dissolve_legacy", "Cross Dissolve (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    CROSS_ZOOM_LEGACY("cross_zoom_legacy", "Cross Zoom (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    DIP_TO_BLACK_LEGACY("dip_to_black_legacy", "Dip to Black (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    DIP_TO_WHITE_LEGACY("dip_to_white_legacy", "Dip to White (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    FILM_DISSOLVE_LEGACY("film_dissolve_legacy", "Film Dissolve (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    INSET("inset", "Inset", CraftVideoTransitionFamily.LEGACY),
+    NON_ADDITIVE_DISSOLVE("non_additive_dissolve", "Non-Additive Dissolve", CraftVideoTransitionFamily.LEGACY),
+    PUSH_LEGACY("push_legacy", "Push (Legacy)", CraftVideoTransitionFamily.LEGACY, true),
+    RADIAL_WIPE_LEGACY("radial_wipe_legacy", "Radial Wipe (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    SLIDE_LEGACY("slide_legacy", "Slide (Legacy)", CraftVideoTransitionFamily.LEGACY, true),
+    SPLIT_LEGACY("split_legacy", "Split (Legacy)", CraftVideoTransitionFamily.LEGACY),
+    WHIP_LEGACY("whip_legacy", "Whip (Legacy)", CraftVideoTransitionFamily.LEGACY, true),
+    WIPE("wipe", "Wipe", CraftVideoTransitionFamily.LEGACY, true),
+    BAND_SLIDE("band_slide", "Band Slide", CraftVideoTransitionFamily.OBSOLETE),
+    CHECKER_WIPE("checker_wipe", "Checker Wipe", CraftVideoTransitionFamily.OBSOLETE),
+    CUBE_SPIN("cube_spin", "Cube Spin", CraftVideoTransitionFamily.OBSOLETE),
+    FLIP_OVER("flip_over", "Flip Over", CraftVideoTransitionFamily.OBSOLETE),
+    GRADIENT_WIPE("gradient_wipe", "Gradient Wipe", CraftVideoTransitionFamily.OBSOLETE),
+    PAGE_TURN("page_turn", "Page Turn", CraftVideoTransitionFamily.OBSOLETE),
+    VENETIAN_BLINDS("venetian_blinds", "Venetian Blinds", CraftVideoTransitionFamily.OBSOLETE),
 }
-
-enum class CraftVideoTransitionFamily { DISSOLVE, WIPE, SLIDE }
-
-val CraftVideoTransitionEffect.family: CraftVideoTransitionFamily
-    get() = when (this) {
-        CraftVideoTransitionEffect.CROSS_DISSOLVE, CraftVideoTransitionEffect.DIP_TO_BLACK,
-        CraftVideoTransitionEffect.DIP_TO_WHITE, CraftVideoTransitionEffect.DIP_TO_COLOR, CraftVideoTransitionEffect.FILM_DISSOLVE -> CraftVideoTransitionFamily.DISSOLVE
-        CraftVideoTransitionEffect.LINEAR_WIPE, CraftVideoTransitionEffect.SOFT_WIPE,
-        CraftVideoTransitionEffect.CLOCK_WIPE, CraftVideoTransitionEffect.RADIAL_WIPE,
-        CraftVideoTransitionEffect.IRIS_ROUND, CraftVideoTransitionEffect.IRIS_BOX,
-        CraftVideoTransitionEffect.IRIS_DIAMOND -> CraftVideoTransitionFamily.WIPE
-        CraftVideoTransitionEffect.PUSH, CraftVideoTransitionEffect.SLIDE -> CraftVideoTransitionFamily.SLIDE
-    }
 
 enum class CraftVideoTransitionEdge(val nativeId: String) { IN("in"), OUT("out") }
 
@@ -87,7 +180,7 @@ internal fun CraftVideoTransitionDraft.withEffect(
     effect = next,
     color = dipColor.takeIf { next == CraftVideoTransitionEffect.DIP_TO_COLOR },
     reverse = reverse && next.reversible,
-    direction = direction.takeIf { next.family == CraftVideoTransitionFamily.SLIDE },
+    direction = direction.takeIf { next.supportsDirection },
     wipe = wipe.takeIf { next == effect },
 )
 
@@ -215,7 +308,7 @@ private fun CraftVideoTransitionDraft.command(): JsonObject? {
     val clip = clipId.toLongOrNull()?.takeIf { it > 0 } ?: return null
     if (frames !in 2..120 || (effect == CraftVideoTransitionEffect.DIP_TO_COLOR) != (color != null)) return null
     if (reverse && !effect.reversible) return null
-    if (direction != null && (effect.family != CraftVideoTransitionFamily.SLIDE || direction !in 0..3)) return null
+    if (direction != null && (!effect.supportsDirection || direction !in 0..3)) return null
     if (wipe != null && (effect.wipeDefaults == null || wipe.angle !in -180..180 || wipe.feather !in 0..500)) return null
     return buildJsonObject {
         put("clip", clip)

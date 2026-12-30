@@ -1,6 +1,6 @@
 # Publication checklist
 
-This is a **private preparation repository**. The source snapshot and any future downloadable app require separate reviews.
+This is a **private preparation repository**. GitHub hosts the signed APKs for repository members. Review source and release artifacts separately before changing visibility.
 
 ## What is ready
 
@@ -10,7 +10,7 @@ This is a **private preparation repository**. The source snapshot and any future
 
 ## Before making the source public
 
-1. Review the [engine reconstructions](../backends/craft/README.md#source-provenance) and verify the [full source build](../.github/workflows/android-source.yml) on the proposed commit. The historical merge objects remain unavailable. Preserve this distinction for the existing APK.
+1. Review the [engine reconstructions](../backends/craft/README.md#source-provenance) and verify the [full source build](../.github/workflows/android-source.yml) on the proposed commit. The 0.1.2 APK used historical merge objects. The 0.1.3 release uses reconstructed sources and 0.1.4 builds the upgraded Android forks from source.
 2. Complete the [remaining attribution and ownership checks](../THIRD_PARTY_NOTICES.md#review-before-distribution). Check asset usage against the verified attribution files and review legacy code and supplied icon geometry.
 3. Confirm a working [private reporting channel](../SECURITY.md), review the exact proposed history, verify all retained media and repeat scans. Recheck the [host dependency advisory](validation.md#dependency-scope).
 4. Review enabled GitHub Actions, repository metadata, issues, tags and any attached artifacts immediately before changing visibility.

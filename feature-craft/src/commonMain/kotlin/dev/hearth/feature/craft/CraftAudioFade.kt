@@ -14,7 +14,16 @@ data class CraftAudioFadeContext(
     val ticksPerFrame: Long,
 )
 
-data class CraftAudioFadeDraft(val clipId: String, val edge: CraftAudioFadeEdge, val frames: Int)
+enum class CraftAudioFadeCurve(val nativeId: String) {
+    POWER("constant_power"), GAIN("constant_gain"), EXPONENTIAL("exponential_fade")
+}
+
+data class CraftAudioFadeDraft(
+    val clipId: String,
+    val edge: CraftAudioFadeEdge,
+    val frames: Int,
+    val curve: CraftAudioFadeCurve = CraftAudioFadeCurve.POWER,
+)
 
 fun craftAudioFadeContext(sequence: JsonObject?, revision: String): CraftAudioFadeContext? {
     val track = craftAudioTrackMuteContext(sequence, revision) ?: return null
@@ -75,7 +84,7 @@ fun craftAudioFadeParams(draft: CraftAudioFadeDraft): String? {
     val id = draft.clipId.toLongOrNull()?.takeIf { it > 0 } ?: return null
     if (draft.frames !in 1..120) return null
     return buildJsonObject {
-        put("clip", id); put("edge", draft.edge.nativeId); put("effect", "constant_power"); put("frames", draft.frames)
+        put("clip", id); put("edge", draft.edge.nativeId); put("effect", draft.curve.nativeId); put("frames", draft.frames)
     }.toString()
 }
 
@@ -86,8 +95,8 @@ fun craftAudioFadeDraft(raw: String?, clipId: String): CraftAudioFadeDraft? {
     val edge = (params["edge"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return null
     val effect = (params["effect"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return null
     val frames = params.fadeLong("frames")?.takeIf { it in 1L..120L }?.toInt() ?: return null
-    if (effect != "constant_power") return null
-    return CraftAudioFadeDraft(clipId, CraftAudioFadeEdge.entries.singleOrNull { it.nativeId == edge } ?: return null, frames)
+    val curve = CraftAudioFadeCurve.entries.singleOrNull { it.nativeId == effect } ?: return null
+    return CraftAudioFadeDraft(clipId, CraftAudioFadeEdge.entries.singleOrNull { it.nativeId == edge } ?: return null, frames, curve)
 }
 
 fun craftAudioFadeValid(context: CraftAudioFadeContext?, revision: String, clips: List<CraftClip>, time: Long, raw: String): Boolean {

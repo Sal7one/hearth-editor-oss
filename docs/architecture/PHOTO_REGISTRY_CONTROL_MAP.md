@@ -1,5 +1,7 @@
 # PhotoCraft Browse registry control map
 
+For the current command inventory, mobile picker and Workshop menu checks, see the [Craft capability audit](CRAFT_CAPABILITIES.md). The historical tables below describe earlier builds.
+
 Source inventory of **956 command rows** from the pinned 2 November PhotoCraft [catalog capture](photocraft-commands.json). The current Hearth More tab's Browse picker uses the live native list. Enabled state is determined by that session, so this table does not repeat the capture's empty-document availability. The [photo control map](PHOTO_CONTROL_MAP.md) traces the dedicated controls, buttons, and gestures.
 
 A Browse row selects a command and opens its inspector. Its eventual path depends on journal, previewable and enabled flags; mutating canvas edits generally preview and Apply, while non-previewable commands use Run. Dedicated target controls can narrow those routes. The native gate refuses prefixes listed as disabled below; the Undo/Redo and jobs exceptions remain direct-only when enabled. A generic row only establishes discovery and a command-ID path. Android availability, a usable workflow, and output parity remain separate.

@@ -425,18 +425,7 @@ internal fun CraftPhotoWorkspaceScreen(
         CraftToolPicker(state, state.tools, { toolPicker = false }) { id ->
             toolPicker = false
             val tool = state.tools.firstOrNull { it.id == id } ?: return@CraftToolPicker
-            val pane = when {
-                id == PHOTO_CROP_COMMAND || id == "image.imageSize" || id == "image.canvasSize" || id == "image.perspectiveCrop" || id == "edit.transform.warp" -> CraftDockItem.CROP
-                id == "filter.liquify" -> CraftDockItem.LIQUIFY
-                id.startsWith("shape.") || id.startsWith("path.") -> CraftDockItem.SHAPES
-                id.startsWith("filter.") || tool.category == "Filter" -> CraftDockItem.FILTERS
-                id in photoRetouchToolIds -> CraftDockItem.HEAL
-                id.startsWith("paint.") || id == "edit.fill" -> CraftDockItem.DRAW
-                id.startsWith("select.") || id == "layer.removeBackground" || id == "edit.contentAwareFill" -> CraftDockItem.SELECT
-                id == "type.create" -> CraftDockItem.TEXT
-                else -> CraftDockItem.ALL
-            }
-            openTool(pane, id)
+            openTool(photoPickerPane(tool), id)
         }
     }
     if (draftReview && state.draftCount > 0) {
@@ -551,5 +540,23 @@ private fun CraftPhotoInspector(
                 if (selected != null) CraftCommandForm(state, onAction)
             }
         }
+    }
+}
+
+
+// A studio owns its selected command. Route only commands it can display or it will
+// silently replace the selection with its default when it opens.
+internal fun photoPickerPane(tool: CraftTool): CraftDockItem {
+    val id = tool.id
+    return when {
+        id in setOf(PHOTO_CROP_COMMAND, "image.imageSize", "image.canvasSize", "image.perspectiveCrop", "edit.transform.warp") -> CraftDockItem.CROP
+        id == "filter.liquify" -> CraftDockItem.LIQUIFY
+        id in setOf("shape.create", "shape.edit", "path.set") -> CraftDockItem.SHAPES
+        id.startsWith("filter.") || tool.category == "Filter" -> CraftDockItem.FILTERS
+        id in photoRetouchToolIds -> CraftDockItem.HEAL
+        photoDrawStudioSupports(id) -> CraftDockItem.DRAW
+        photoSelectionPanelSupports(id) -> CraftDockItem.SELECT
+        id == "type.create" -> CraftDockItem.TEXT
+        else -> CraftDockItem.ALL
     }
 }

@@ -2,6 +2,17 @@
 
 Use **PhotoCraft** to edit a project, then **Export** to save a separate file. Hearth copies the image into the project on import. **Apply** saves changes there. Choose a new filename when exporting to keep the original file intact.
 
+## Compare and save an SVG
+
+1. Open a reference photo and apply or discard pending edits. Open **Vectorize**. Use **Compare an SVG file** for existing artwork, or trace the photo with Unlimited-SVG. Import works offline without a model. Try the [alpine cabin SVG](../tests/fixtures/cabin.svg) on a 1536 × 1024 canvas. Choose a static UTF-8 SVG up to 8 MB with self-contained artwork and inline presentation attributes.
+2. The two panels show the original photo and the vector preview. Use the compare icon to cycle through a draggable divider, the original, the vector and the two panels. Select a palette color to recolor the preview.
+3. Tap **SVG** in the result to save vector artwork through Android’s file picker. Choose a new name to keep both versions. **PNG (Alpha)** renders the vector onto transparency. Neither export includes the reference image. To keep the artwork in the project, place it as an **SVG Smart Layer**. Inspect the conversion report before choosing editable shapes or paths.
+4. Reopen the saved file with **Compare an SVG file** to check the exported artwork. During review both exports use the current preview. Outside review select the desired SVG smart layer first.
+
+## Edit a filter later
+
+Open **Layers** to add a filter or adjustment layer. Choose a command, change its settings and review before applying. Select the live layer again to change its parameters. Export the composite to include the effect. A filter layer needs artwork beneath it and has no standalone pixels to export.
+
 ## Make a square photo for sharing
 
 1. On first launch, tap **Open a photo**. On Home, tap **New photo**. Choose an image in the Android picker.

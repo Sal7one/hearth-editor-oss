@@ -52,6 +52,7 @@ internal enum class PhotoLayerTypeFilter {
     TEXT,
     SMART,
     ADJUSTMENT,
+    FILTER,
     GROUP,
 }
 
@@ -85,6 +86,7 @@ internal fun matchesPhotoLayerType(type: String, filter: PhotoLayerTypeFilter): 
         PhotoLayerTypeFilter.SMART ->
             normalized == "smart object" || normalized == "smartobject" || normalized == "smart"
         PhotoLayerTypeFilter.ADJUSTMENT -> normalized == "adjustment"
+        PhotoLayerTypeFilter.FILTER -> normalized == "filter"
         PhotoLayerTypeFilter.GROUP -> normalized == "group"
     }
 }
@@ -259,6 +261,7 @@ private fun CraftWorkspaceState.filterChipLabel(
         PhotoLayerTypeFilter.TEXT -> text("Text", "نص", "文字")
         PhotoLayerTypeFilter.SMART -> text("Smart", "ذكي", "智能")
         PhotoLayerTypeFilter.ADJUSTMENT -> text("Adj", "ضبط", "调整")
+        PhotoLayerTypeFilter.FILTER -> text("Filter", "مرشح", "滤镜")
         PhotoLayerTypeFilter.GROUP -> text("Group", "مجموعة", "组")
     }
     return "$base ($count)"

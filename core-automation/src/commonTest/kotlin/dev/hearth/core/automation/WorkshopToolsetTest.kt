@@ -4,6 +4,26 @@ import kotlin.test.*
 import kotlinx.serialization.json.*
 
 class WorkshopToolsetTest {
+    @Test fun fullEngineDiscoveryIsReadOnlyPagedAndPrivate() {
+        val catalog = buildJsonObject {
+            repeat(25) { put("filter.blur.gaussianBlur$it", 2) }
+            put("filter.blur.gaussianBlur", 3)
+            put("/user/file.blur", 3)
+            put("bad.blur", "filename")
+        }
+        val tools = WorkshopToolset(true, buildJsonObject { putJsonObject("_tools") { put("catalog", catalog) } })
+        val answer = tools.execute("find_editor_tools", buildJsonObject { put("query", "gaussian blur") })
+        assertNull(answer.card)
+        assertEquals(JsonPrimitive(26), answer.output["total"])
+        assertEquals(JsonPrimitive(24), answer.output["next_offset"])
+        assertEquals(JsonPrimitive(true), answer.output.getValue("results").jsonArray.first().jsonObject["enabled"])
+        val page = tools.execute("find_editor_tools", buildJsonObject { put("query", "blur"); put("offset", 24) })
+        assertEquals(2, page.output.getValue("results").jsonArray.size)
+        assertFalse("catalog" in tools.execute("inspect_project", buildJsonObject {}).output)
+        assertTrue("error" in tools.execute("find_editor_tools", buildJsonObject { put("query", "blur"); put("apply", true) }).output)
+        assertNull(tools.execute("preview_native", buildJsonObject { put("id", "filter.blur.gaussianBlur") }).card)
+    }
+
     private val frame = 8_467_200_000L
     private val duration = 90 * frame
     private val target = "device-only-target"

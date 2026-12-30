@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Every editing command the Rust engines have, from three independent sources.
+"""Compare command IDs from source, an Android library and an optional device report.
 
     python3 scripts/engine-inventory.py                       # source and binary only
     python3 scripts/engine-inventory.py --runtime REPORT.json # plus what the phone's engine reported
-    python3 scripts/engine-inventory.py --write               # also rewrite docs/proof/engine-inventory.tsv
+    python3 scripts/engine-inventory.py --runtime REPORT.json --write  # refresh device TSV
 
-1. Source: command declarations in the pinned FilmCraft and PhotoCraft engine crates. Commands
-   built by other macros or loops are missed, so this is a lower bound.
+1. Source: the PhotoCraft install manifest and a scan of FilmCraft registrations. The scan
+   is heuristic. Use audit-craft-coverage.py with the host export to verify all IDs.
 2. Binary: whether each name is compiled into the arm64 libhearth_craft.so the APK packages.
 3. Runtime: the list each engine returned through the bridge on the phone, written by the
    Engine bench screen (Settings → Engine bench). This one is the reference.
@@ -27,21 +27,32 @@ ENGINES = {
 LIBRARY = ROOT / "core-craft/build/generated/craft/jni/arm64-v8a/libhearth_craft.so"
 OUTPUT = ROOT / "docs/proof/engine-inventory.tsv"
 ID = r'[a-z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9_]+)+'
-# The macros that expand to a CommandSpec, read from their macro_rules! bodies on 16 Nov 2026.
-# keyboard.rs's tt! (tooltips), json! and concat! also take such names but declare nothing.
+# FilmCraft keyboard.rs uses tt! to generate spec() calls for track targeting.
 COMMAND_MACROS = ["cmd", "query", "spec", "sc", "section", "kind_spec", "key_cmd", "filter_cmd",
-                  "label_cmd", "align_cmd", "arrange_cmd"]
+                  "label_cmd", "align_cmd", "arrange_cmd", "tt"]
 DECLARED = [
     re.compile(r'\b(?:' + "|".join(COMMAND_MACROS) + r')!\(\s*"(' + ID + r')"'),
-    # FilmCraft's captions declare commands with a plain spec(...) function, not a macro.
-    re.compile(r'(?<![\w.!])spec\(\s*"(' + ID + r')"'),
-    # A hand-written spec: the id field a little after "CommandSpec {".
-    re.compile(r'CommandSpec\s*\{[^}]{0,200}?\bid:\s*"(' + ID + r')"', re.S),
+    # Local helper functions have literal IDs and labels as their first two arguments.
+    re.compile(r'(?<![\w.!])(?:spec|query|cmd|c|q)\(\s*"(' + ID + r')"\s*,\s*"'),
+    re.compile(r'Command(?:Spec|Definition)\s*\{[^}]{0,200}?\bid:\s*"(' + ID + r')"', re.S),
 ]
 
 
 def from_source(root):
     found = {}
+    if not root.is_dir():
+        raise ValueError(f"Missing engine sources at {root}. Initialize the submodules first.")
+    if root == ENGINES["photo"]:
+        # The registry spans multiple crates and includes generated IDs. PhotoCraft tests
+        # this file against the installed command list, including Hearth's extensions.
+        manifest = root / "install/command_ids.txt"
+        for line, name in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
+            if not re.fullmatch(ID, name) or name in found:
+                raise ValueError(f"{manifest}:{line}: invalid or duplicate ID {name!r}")
+            found[name] = f"{manifest.relative_to(ROOT)}:{line}"
+        if not found:
+            raise ValueError(f"Empty manifest {manifest}")
+        return found
     for path in sorted(root.rglob("*.rs")):
         if "test" in path.name:
             continue
@@ -50,6 +61,22 @@ def from_source(root):
             for match in pattern.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1
                 found.setdefault(match.group(1), f"{path.relative_to(ROOT)}:{line}")
+        # multicam.rs builds each camera ID with concat!(prefix, $n).
+        if path.name == "multicam.rs":
+            prefixes = re.findall(r'id:\s*concat!\("(' + ID + r')",\s*\$n\)', text)
+            for call in re.finditer(r'camera_keys!\(([\d,\s]+)\)', text):
+                line = text.count("\n", 0, call.start()) + 1
+                for number in re.findall(r"\d+", call[1]):
+                    for prefix in prefixes:
+                        found[prefix + number] = f"{path.relative_to(ROOT)}:{line}"
+    # project_tools::apply_layout removes this declaration from the pool and places its
+    # handler and parameters on the existing Trim Monitor ID before registration.
+    layout = (root / "project_tools.rs").read_text(encoding="utf-8")
+    if 'c.id == "trim.applyDefaultTransition"' in layout and \
+            'c.id == "sequence.applyDefaultTransitionsToSelection"' in layout:
+        found.pop("sequence.applyDefaultTransitionsToSelection", None)
+    if not found:
+        raise ValueError(f"No commands found under {root}")
     return found
 
 
@@ -62,6 +89,8 @@ def from_binary(path):
 def from_runtime(report_path):
     """The bench report: {"photo": {"commands": [...]}, "video": {...}} as the engine returned it."""
     report = json.loads(pathlib.Path(report_path).read_text(encoding="utf-8"))
+    if report.get("source") == "hearth-host-empty-session-v1":
+        raise ValueError("Use audit-craft-coverage.py --host for a host inventory")
     runtime = {}
     for engine in ("photo", "video"):
         section = report.get(engine) or {}
@@ -74,6 +103,8 @@ def main():
     args = sys.argv[1:]
     write = "--write" in args
     runtime_path = args[args.index("--runtime") + 1] if "--runtime" in args else None
+    if write and not runtime_path:
+        raise SystemExit("Pass a device report with --runtime REPORT.json to refresh device evidence")
     binary = from_binary(LIBRARY)
     report, runtime = from_runtime(runtime_path) if runtime_path else (None, {})
     rows = []

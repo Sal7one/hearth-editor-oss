@@ -2,9 +2,9 @@
 
 Hearth is an Android photo and video editor. **PhotoCraft** edits layered images. **FilmCraft** edits a multitrack timeline. Use the touch controls or describe an edit in **Agents** or the project's **Chat**. You can edit and export without an AI account.
 
-**[Download Hearth Editor 0.1.3 for Android](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.3-arm64/hearth-editor-v0.1.3-arm64-release.apk)** · [Release notes and checksum](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.3-arm64)
+**[Download Hearth Editor 0.1.4 for Android](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.4-arm64/hearth-editor-v0.1.4-arm64-release.apk)** · [Release notes and checksum](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.4-arm64)
 
-Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository access. Install over **Hearth Editor Release 0.1.2** to keep its projects and models.
+Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository access. Install over **Hearth Editor Release 0.1.2 or 0.1.3** to keep projects and models. Back up projects before editing them in the new engines.
 
 | [PhotoCraft](docs/PHOTO_EDITING.md) | [FilmCraft](docs/VIDEO_EDITING.md) | [Timeline Chat](docs/AGENTIC_STUDIO.md) |
 | :---: | :---: | :---: |
@@ -12,7 +12,7 @@ Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository acce
 
 Captured in Hearth Editor 0.1.2 on an Android 17 emulator using an AI-generated landscape and a clip made from that still.
 
-[Agentic Studio](docs/AGENTIC_STUDIO.md) · [Local models](docs/LOCAL_MODELS.md) · [Build and test](docs/BUILD_AND_TEST.md) · [Publication checklist](docs/PUBLIC_READINESS.md)
+[Agentic Studio](docs/AGENTIC_STUDIO.md) · [Engine coverage](docs/architecture/CRAFT_CAPABILITIES.md) · [Local models](docs/LOCAL_MODELS.md) · [Build and test](docs/BUILD_AND_TEST.md) · [Publication checklist](docs/PUBLIC_READINESS.md)
 
 ## Make a first edit
 
@@ -53,7 +53,7 @@ python3 scripts/craft-backends.py fetch &&
   ./gradlew :app:assembleDebug
 ```
 
-These [reconstructed engines](backends/craft/README.md#source-provenance) match the historical file counts and all 30 recorded file hashes. The original merge commits were unavailable. [Source CI](.github/workflows/android-source.yml) builds without a prior APK. A separate [reproducibility check](.github/workflows/android.yml) compares two independent unsigned APKs using the verified 0.1.2 engines. For a faster [UI build](docs/BUILD_AND_TEST.md#github-debug-build), run `python3 scripts/github-craft-debug.py --with-d3`.
+The [engine source lock](backends/craft/README.md#source-provenance) pins FilmCraft **0.21.1** and PhotoCraft **0.25.0** with the Android adaptations. [Source CI](.github/workflows/android-source.yml) builds without a prior APK. A separate [reproducibility check](.github/workflows/android.yml) compares two independent unsigned APKs using the verified 0.1.2 engines. For a faster [UI build](docs/BUILD_AND_TEST.md#github-debug-build), run `python3 scripts/github-craft-debug.py --with-d3`.
 
 Host tests work from a normal clone without recursive submodules. Run the stand-alone tests from the repository root with Python, Rust, FFmpeg and ffprobe installed.
 

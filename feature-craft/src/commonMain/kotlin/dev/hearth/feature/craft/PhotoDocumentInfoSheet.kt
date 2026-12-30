@@ -188,6 +188,7 @@ private fun docInfoLayerTypeAccent(type: String): Color = when {
     type.equals("Type", ignoreCase = true) -> Color(0xFFF5B041)
     type.equals("Shape", ignoreCase = true) -> Color(0xFF4E8CFF)
     type.equals("Adjustment", ignoreCase = true) -> Color(0xFFA855F7)
+    type.equals("Filter", ignoreCase = true) -> Color(0xFF38BDF8)
     type.equals("Group", ignoreCase = true) -> Color(0xFF4FD1C5)
     type.equals("Smart Object", ignoreCase = true) -> Color(0xFF34C759)
     else -> HearthColors.ember
@@ -199,6 +200,7 @@ private fun CraftWorkspaceState.localizedLayerType(type: String): String = when 
     type.equals("Type", ignoreCase = true) -> text("Type", "نص", "文字")
     type.equals("Smart Object", ignoreCase = true) -> text("Smart Object", "كائن ذكي", "智能对象")
     type.equals("Adjustment", ignoreCase = true) -> text("Adjustment", "تعديل", "调整层")
+    type.equals("Filter", ignoreCase = true) -> text("Filter", "مرشح", "滤镜图层")
     type.equals("Group", ignoreCase = true) -> text("Group", "مجموعة", "图层组")
     else -> type
 }

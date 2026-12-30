@@ -59,7 +59,7 @@ python3 scripts/craft-backends.py fetch &&
   ./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
-The [source lock](../backends/craft/sources.lock.json) includes the original port revisions, upstream commits, current reconstructed revisions and historical release identifiers. Fetch initializes missing submodules. It preserves existing worktrees. If you checked out the old pins, keep any local changes and try a fresh clone. Verification rejects incorrect origins, revisions, tracked file counts, dirty trees and mismatched hashes.
+The [source lock](../backends/craft/sources.lock.json) includes the original port revisions, upstream commits, current Android fork revisions and historical release identifiers. Fetch initializes missing submodules. It preserves existing worktrees. If you checked out the old pins, keep any local changes and try a fresh clone. Verification rejects incorrect origins, revisions, tracked file counts, dirty trees and mismatched hashes.
 
 ### Full unsigned source release with D3
 

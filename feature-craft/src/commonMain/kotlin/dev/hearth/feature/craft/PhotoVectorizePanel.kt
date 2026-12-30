@@ -60,7 +60,18 @@ internal fun PhotoVectorizePanel(
     val enabled = !state.busy && !svg.running
 
     // 0. Server setup banner if Unlimited-SVG is not yet configured
-    if (!svg.configured) {
+    if (!svg.running && svg.processedSvg.isNullOrBlank()) {
+        HearthButton(
+            state.text("Compare an SVG file", "مقارنة ملف SVG", "对比 SVG 文件"),
+            { onAction(CraftAction.ImportSvgForReview) },
+            Modifier.fillMaxWidth().hearthTag("craft.vectorize.import"),
+            icon = HearthIconName.Compare,
+            variant = HearthButtonVariant.Secondary,
+            enabled = enabled && state.committedImage != null,
+            compact = true,
+        )
+    }
+    if (!svg.configured && svg.processedSvg.isNullOrBlank() && !svg.activeLayerIsSvg) {
         Column(
             Modifier.fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
@@ -274,6 +285,8 @@ internal fun PhotoVectorizePanel(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
                         when {
+                            svg.stopReason == "import" ->
+                                state.text("SVG preview", "معاينة SVG", "SVG 预览")
                             svg.complete ->
                                 state.text("Vector Complete", "اكتمل المتجه", "矢量化已完成")
                             svg.recoveredFromDraft ->

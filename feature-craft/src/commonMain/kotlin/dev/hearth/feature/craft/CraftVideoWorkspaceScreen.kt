@@ -150,6 +150,12 @@ private fun CraftVideoWorkspaceContent(
         onAction(CraftAction.SelectTool(""))
     }
     fun openCut(page: CraftCutPage) = showArea(CraftDockItem.CLIP, page)
+    fun openCommand(id: String) {
+        pauseForEditing()
+        commandOpen = true
+        onAction(CraftAction.Panel(CraftPanel.TOOLS))
+        onAction(CraftAction.SelectTool(id))
+    }
 
     fun offerBasis() = if (timelinePanelSuggestionsEnabled && area == CraftDockItem.CLIP &&
         !cutOpen && !commandOpen && !toolPicker && !exportConfirmation
@@ -287,9 +293,8 @@ private fun CraftVideoWorkspaceContent(
                                 onToggle = { landscapeShare = if (landscapeShare > VIDEO_MONITOR_SHARE) VIDEO_MONITOR_SHARE else VIDEO_MONITOR_EXPANDED },
                                 Modifier.width(24.dp).fillMaxHeight(),
                             )
-                            CraftVideoInspector(state, pane, ::closeInspector, onAction, Modifier.weight(1f - landscapeShare).fillMaxHeight(), cutPage, cutSession, ::openCut, onAssistant) {
-                                positionClip = it
-                            }
+                            CraftVideoInspector(state, pane, ::closeInspector, onAction, Modifier.weight(1f - landscapeShare).fillMaxHeight(), cutPage, cutSession, ::openCut,
+                                onAssistant, onPositionClip = { positionClip = it }, onTool = ::openCommand)
                         }
                     } else {
                         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -321,7 +326,7 @@ private fun CraftVideoWorkspaceContent(
                                             CraftVideoInspector(
                                                 state, targetPane, ::closeInspector, onAction,
                                                 Modifier.fillMaxWidth().heightIn(max = maxTrayHeight), cutPage, cutSession, ::openCut,
-                                                onAssistant = onAssistant, onPositionClip = { positionClip = it },
+                                                onAssistant = onAssistant, onPositionClip = { positionClip = it }, onTool = ::openCommand,
                                             )
                                         }
                                     }
@@ -360,9 +365,7 @@ private fun CraftVideoWorkspaceContent(
     if (toolPicker) {
         CraftToolPicker(state, state.tools, { toolPicker = false }) { id ->
             toolPicker = false
-            commandOpen = true
-            onAction(CraftAction.Panel(CraftPanel.TOOLS))
-            onAction(CraftAction.SelectTool(id))
+            openCommand(id)
         }
     }
     if (exportConfirmation) {
@@ -382,6 +385,7 @@ private fun CraftVideoInspector(
     onCut: (CraftCutPage) -> Unit,
     onAssistant: (() -> Unit)?,
     onPositionClip: (String?) -> Unit,
+    onTool: (String) -> Unit,
 ) {
     val selected = state.clips.firstOrNull { it.selected }
     val title = when (pane) {
@@ -406,11 +410,13 @@ private fun CraftVideoInspector(
                 CraftContextTools(state, onAction)
                 CraftVideoSvgOverlayControls(state, onAction)
             }
-            CraftDockItem.ALL -> CraftCommandForm(state, onAction, showTitle = false)
+            CraftDockItem.ALL -> CraftVideoCommandControls(state, onAction)
             else -> Unit
         }
         if (pane in listOf(CraftDockItem.CLIP, CraftDockItem.AUDIO, CraftDockItem.TEXT) && state.selectedTool != null)
-            CraftCommandForm(state, onAction) { onAction(CraftAction.SelectTool("")) }
+            CraftVideoCommandControls(state, onAction) { onAction(CraftAction.SelectTool("")) }
+        else if (pane != CraftDockItem.ALL)
+            CraftVideoCommandShortcuts(state, pane, onTool)
     }
 }
 
@@ -473,6 +479,19 @@ internal fun stagedSoundTool(state: CraftWorkspaceState): CraftSoundTool? = when
 }
 
 @Composable
+internal fun CraftVideoGainControls(state: CraftWorkspaceState, clip: CraftClip, onAction: (CraftAction) -> Unit) =
+    CraftClipGainControl(
+        state, clip, clip.gainSnapshot,
+        draftAudioAuditionAvailable = state.gainAuditionExperimentalAvailable,
+        auditionReady = state.previewReady && !state.previewBusy,
+        auditioning = state.gainAuditionActive && CRAFT_CLIP_GAIN_COMMAND in state.stagedTools,
+        onAudition = {
+            onAction(if (state.gainAuditionActive) CraftAction.StopGainAudition else CraftAction.StartGainAudition)
+        },
+        onAction = onAction,
+    )
+
+@Composable
 private fun CraftVideoSoundControls(
     state: CraftWorkspaceState,
     clip: CraftClip?,
@@ -511,16 +530,7 @@ private fun CraftVideoSoundControls(
             CraftSoundTool.FADE -> CraftAudioFadeInspector(state, clip, state.audioFadeContext, onAction, onAssistant)
             CraftSoundTool.MUTE -> CraftAudioTrackMuteInspector(state, clip, state.audioTrackMuteContext, onAction)
             CraftSoundTool.SOLO -> CraftAudioTrackSoloInspector(state, clip, state.audioTrackSoloContext, onAction)
-            CraftSoundTool.GAIN -> CraftClipGainControl(
-                state, clip, clip.gainSnapshot,
-                draftAudioAuditionAvailable = state.gainAuditionExperimentalAvailable,
-                auditionReady = state.previewReady && !state.previewBusy,
-                auditioning = state.gainAuditionActive && CRAFT_CLIP_GAIN_COMMAND in state.stagedTools,
-                onAudition = {
-                    onAction(if (state.gainAuditionActive) CraftAction.StopGainAudition else CraftAction.StartGainAudition)
-                },
-                onAction = onAction,
-            )
+            CraftSoundTool.GAIN -> CraftVideoGainControls(state, clip, onAction)
         }
     } else {
         Text(

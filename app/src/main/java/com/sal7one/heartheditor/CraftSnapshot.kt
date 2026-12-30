@@ -30,6 +30,8 @@ internal fun CraftWorkspaceState.withSnapshot(raw: String): CraftWorkspaceState 
                 (layerName.equals("Background", ignoreCase = true) && positionLocked)
             val isLocked = layer.flag("hearthAllLocked") || isBackgroundLayer
             val expandedVal = (layer["expanded"] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull ?: true
+            val filter = layer["filterLayer"] as? JsonObject
+            val adjustment = (layer["adjustment"] as? JsonObject)?.takeUnless { it.flag("unsupported") }
             layers +=
                 CraftLayer(
                     id = id,
@@ -48,6 +50,11 @@ internal fun CraftWorkspaceState.withSnapshot(raw: String): CraftWorkspaceState 
                     isBackground = isBackgroundLayer,
                     labelColor = layer.text("labelColor").ifBlank { "none" },
                     expanded = expandedVal,
+                    active = id == view["activeLayer"]?.jsonPrimitive?.content,
+                    filterId = filter?.text("command")?.ifBlank { null },
+                    filterParams = (filter?.get("params") as? JsonObject)?.toString(),
+                    adjustmentId = adjustment?.text("kind")?.ifBlank { null },
+                    adjustmentParams = (adjustment?.get("params") as? JsonObject)?.toString(),
                 )
             walk(layer["children"] as? JsonArray, depth + 1)
         }

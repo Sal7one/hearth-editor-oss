@@ -84,7 +84,10 @@ private val strokeTools =
 private val sourceTools = setOf("paint.cloneStamp", "paint.healingBrush")
 private val tapTools = setOf("paint.bucket", "paint.magicEraser", "paint.redEye", "select.magicWand")
 private val twoPointDragTools = setOf("image.crop", "select.rect", "paint.gradient", "shape.create", "select.object")
-private val freehandPathTools = setOf("path.set", "select.lasso", "select.magneticLasso")
+private val freehandPathTools = photoPaintPathCommands + setOf(PHOTO_SELECTION_BRUSH, "path.set", "select.lasso", "select.magneticLasso")
+internal fun photoPaintGesture(id: String): Boolean =
+    id.startsWith("paint.") && (id in strokeTools || id in tapTools || id in twoPointDragTools || id in photoPaintPathCommands)
+
 private const val LIQUIFY_TOOL = "filter.liquify"
 
 private fun downsamplePoints(samples: List<StrokeSample>, minDistPx: Float, maxPoints: Int): List<StrokeSample> {
@@ -321,7 +324,7 @@ private fun DrawScope.drawAlphaCheckerboard(imageWidth: Int, imageHeight: Int) {
     )
 }
 
-private enum class CraftCompareMode { OFF, SPLIT, BEFORE }
+private enum class CraftCompareMode { OFF, PAIRED, SPLIT, BEFORE }
 
 @Composable
 internal fun CraftPreviewPane(
@@ -387,6 +390,11 @@ internal fun CraftPreviewPane(
         }
     val canCompare = beforeImage != null && (state.draftCount > 0 || hasSvgPreview)
 
+    // Show both complete images on entering SVG review. Recoloring keeps the chosen comparison.
+    LaunchedEffect(state.projectId, hasSvgPreview) {
+        if (hasSvgPreview && !cropEditor) compareMode = CraftCompareMode.PAIRED
+        else if (compareMode == CraftCompareMode.PAIRED) compareMode = CraftCompareMode.OFF
+    }
     LaunchedEffect(cropEditor, comparing) {
         if (cropEditor || comparing) {
             canvasScale = 1f
@@ -642,6 +650,19 @@ internal fun CraftPreviewPane(
                 ),
             )
             latestOnAction(CraftAction.Gesture("shape.create", payload.toString()))
+            return
+        }
+        if (id in photoPaintPathCommands) {
+            val settings = cur.parameters[id]?.let(::parseCraftParameters)
+            val payload = photoPaintPathPayload(id, settings, samples.map { it.offset }) ?: return
+            latestOnAction(CraftAction.Gesture(id, payload.toString()))
+            return
+        }
+        if (id == PHOTO_SELECTION_BRUSH) {
+            val settings = photoSelectionBrushSettings(cur.parameters[id])
+            val points = downsamplePoints(samples, minDistPx = 1f, maxPoints = 4096)
+            val payload = settings.withPoints(points.map { it.offset })
+            latestOnAction(CraftAction.Gesture(id, payload.toString()))
             return
         }
         if (id == "path.set") {
@@ -1156,7 +1177,35 @@ internal fun CraftPreviewPane(
                 },
                 contentAlignment = Alignment.Center,
             ) {
-            if (splitInteractive && beforeImage != null && image != null) {
+            if (compareMode == CraftCompareMode.PAIRED && hasSvgPreview && beforeImage != null && image != null) {
+                Row(
+                    Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    listOf(
+                        state.text("Original", "الأصل", "原图") to beforeImage,
+                        "SVG" to image,
+                    ).forEachIndexed { index, (label, bitmap) ->
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                label,
+                                style = HearthType.clipLabel,
+                                color = if (index == 0) HearthColors.textSecondary else HearthColors.ember,
+                            )
+                            Image(
+                                bitmap, label,
+                                Modifier.fillMaxWidth()
+                                    .weight(1f, fill = false)
+                                    .aspectRatio(bitmap.width.toFloat() / bitmap.height)
+                                    .clip(HearthShapes.image)
+                                    .hearthTag(if (index == 0) "craft.compare.before" else "craft.preview"),
+                                contentScale = ContentScale.Fit,
+                            )
+                        }
+                    }
+                }
+            } else if (splitInteractive && beforeImage != null && image != null) {
                 val docW = if (state.width > 0) state.width else image.width
                 val docH = if (state.height > 0) state.height else image.height
                 if (state.photo) {
@@ -1438,6 +1487,32 @@ internal fun CraftPreviewPane(
                                     drawRect(HearthColors.ember, tl, sz, style = Stroke(2.dp.toPx(), pathEffect = dash))
                                 }
                             }
+                            id == PHOTO_OUTLINE_FILL && trace.size >= 3 -> {
+                                val shape = Path().apply {
+                                    moveTo(sx(trace.first().x), sy(trace.first().y))
+                                    trace.drop(1).forEach { lineTo(sx(it.x), sy(it.y)) }
+                                    close()
+                                }
+                                val tint = parseHexColorOrNull(strokeHex ?: "#ff6b35") ?: HearthColors.ember
+                                drawPath(shape, tint.copy(alpha = 0.35f))
+                                drawPath(shape, tint, style = Stroke(1.dp.toPx()))
+                            }
+                            id == PHOTO_ADJUSTMENT_BRUSH -> {
+                                val size = (parsedParams?.get("size") as? JsonPrimitive)?.floatOrNull ?: 80f
+                                val subtract = (parsedParams?.get("subtract") as? JsonPrimitive)?.booleanOrNull == true
+                                drawBrushPoints(trace, (if (subtract) Color.Red else HearthColors.ember).copy(alpha = 0.45f), size, "off")
+                            }
+                            id == PHOTO_SELECTION_BRUSH && trace.isNotEmpty() -> {
+                                val brush = photoSelectionBrushSettings(state.parameters[id])
+                                val diameter = (brush.size * scale).coerceAtLeast(1f)
+                                val points = trace.map { Offset(sx(it.x), sy(it.y)) }
+                                val tint = if (brush.subtract) Color.Red else HearthColors.ember
+                                val ink = tint.copy(alpha = brush.opacity * 0.005f)
+                                if (points.size == 1) drawCircle(ink, diameter / 2f, points.last())
+                                else drawPath(buildSmoothStrokePath(points), ink,
+                                    style = Stroke(diameter, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                                drawCircle(tint, diameter / 2f, points.last(), style = Stroke(1.dp.toPx()))
+                            }
                             id in freehandPathTools && trace.size > 1 -> {
                                 val dash = PathEffect.dashPathEffect(floatArrayOf(10f, 7f))
                                 val screenPts = trace.map { Offset(sx(it.x), sy(it.y)) }
@@ -1567,7 +1642,8 @@ internal fun CraftPreviewPane(
             CraftVideoPositionMonitor(state, videoPositionClip, viewport, image.width, image.height, onAction)
         }
         val badgeText =
-            if (!state.photo && !state.timelineSeekReady && !state.previewBusy && !state.playing &&
+            if (compareMode == CraftCompareMode.PAIRED) null
+            else if (!state.photo && !state.timelineSeekReady && !state.previewBusy && !state.playing &&
                 state.draftCount == 0 && image != null)
                 state.text("Previous frame · preview unavailable", "الإطار السابق · المعاينة غير متاحة", "上一帧 · 预览不可用")
             else if (!state.photo && state.draftBeforeImage != null && CRAFT_VIDEO_TRIM_COMMAND in state.stagedTools)
@@ -1696,7 +1772,9 @@ internal fun CraftPreviewPane(
             HearthIconButton(
                 HearthIconName.Compare,
                 when (compareMode) {
-                    CraftCompareMode.OFF -> state.text("Split compare", "مقارنة منقسمة", "分屏对比")
+                    CraftCompareMode.OFF -> if (hasSvgPreview) state.text("Side by side", "جنبًا إلى جنب", "并排显示")
+                        else state.text("Split compare", "مقارنة منقسمة", "分屏对比")
+                    CraftCompareMode.PAIRED -> state.text("Split compare", "مقارنة منقسمة", "分屏对比")
                     CraftCompareMode.SPLIT ->
                         if (hasSvgPreview) state.text("Full original", "الأصل بالكامل", "完整原图")
                         else state.text("Full before", "قبل التعديل", "完整原图")
@@ -1706,7 +1784,9 @@ internal fun CraftPreviewPane(
                 },
                 {
                     compareMode = when (compareMode) {
-                        CraftCompareMode.OFF -> if (canSplit) CraftCompareMode.SPLIT else CraftCompareMode.BEFORE
+                        CraftCompareMode.OFF -> if (canSplit && hasSvgPreview) CraftCompareMode.PAIRED
+                            else if (canSplit) CraftCompareMode.SPLIT else CraftCompareMode.BEFORE
+                        CraftCompareMode.PAIRED -> if (canSplit) CraftCompareMode.SPLIT else CraftCompareMode.BEFORE
                         CraftCompareMode.SPLIT -> CraftCompareMode.BEFORE
                         CraftCompareMode.BEFORE -> CraftCompareMode.OFF
                     }

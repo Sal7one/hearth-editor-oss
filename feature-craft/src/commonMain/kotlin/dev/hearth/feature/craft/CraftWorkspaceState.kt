@@ -45,6 +45,11 @@ data class CraftLayer(
     val isBackground: Boolean = false,
     val labelColor: String = "none",
     val expanded: Boolean = true,
+    val active: Boolean = false,
+    val filterId: String? = null,
+    val filterParams: String? = null,
+    val adjustmentId: String? = null,
+    val adjustmentParams: String? = null,
 )
 
 data class CraftClip(

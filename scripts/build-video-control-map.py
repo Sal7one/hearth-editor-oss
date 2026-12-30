@@ -158,6 +158,8 @@ def render() -> str:
     out = [
         "# Video controls and FilmCraft implementations",
         "",
+        "For the current command inventory, mobile picker and Workshop menu checks, see the [Craft capability audit](CRAFT_CAPABILITIES.md). The historical tables below describe earlier builds.",
+        "",
         "See the [source lock](../../backends/craft/sources.lock.json) for the pinned revision "
         "and the [validation record](../validation.md) for the checks performed.",
         "",

@@ -3,7 +3,7 @@ package dev.hearth.core.automation
 import dev.hearth.core.model.CraftRecipeTool
 import kotlinx.serialization.json.*
 
-private val photoLayerKinds = setOf("Pixel", "Group", "Type", "Text", "Shape", "SmartObject", "Adjustment", "Fill")
+private val photoLayerKinds = setOf("Pixel", "Group", "Type", "Text", "Shape", "SmartObject", "Adjustment", "Fill", "Filter")
 internal fun photoDecisionLayerKind(value: String): String = value.takeIf { it in photoLayerKinds } ?: "Other"
 
 /** Derived from PhotoCraft inspection, not from model output or a guessed image. */
@@ -17,6 +17,9 @@ data class CraftPhotoAgentContext(
     val activeLayerKind: String = "Pixel",
     val hasSelection: Boolean = false,
     val hasLayerMask: Boolean = false,
+    internal val activeFilter: JsonObject? = null,
+    internal val activeAdjustment: JsonObject? = null,
+    internal val smartFilters: JsonArray? = null,
 ) {
     internal val adjustmentTarget: String
         get() = when {
@@ -125,6 +128,9 @@ object CraftPhotoAgent {
                     activeLayerKind = kind,
                     hasSelection = hasSelection,
                     hasLayerMask = layer["hasMask"] == JsonPrimitive(true),
+                    activeFilter = layer["filterLayer"] as? JsonObject,
+                    activeAdjustment = layer["adjustment"] as? JsonObject,
+                    smartFilters = layer["smartFilters"] as? JsonArray,
                 )
             )
         }.getOrElse {
@@ -404,12 +410,13 @@ object CraftPhotoAgent {
         val offered = CraftPhotoTools.shortlist(catalog, context, instruction, candidates)
         if (offered.isEmpty()) return CraftPhotoAgentPlan.Blocked("No supported photo candidates are available for this selection.")
         return runCatching {
+            val policy = CraftAutomationPolicy(permitted + offered.flatMap { it.edits }.map { it.commandId })
             val offer = CraftOffer.prepare(
                 requestId, instruction,
                 decisionContext(context, uiContext),
-                catalog, CraftAutomationPolicy(permitted), offered,
+                catalog, policy, offered,
             )
-            CraftPhotoAgentPlan.Ready(offer, offered)
+            CraftPhotoAgentPlan.Ready(offer, offered, policy)
         }.getOrElse { CraftPhotoAgentPlan.Blocked(it.message ?: "Could not prepare the suggestion") }
     }
 }
