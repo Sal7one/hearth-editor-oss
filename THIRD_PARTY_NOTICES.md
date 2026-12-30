@@ -1,6 +1,6 @@
 # Third-party notices
 
-Hearth's own code uses [GPL-3.0-only](LICENSE). The components and assets below retain their own terms. This inventory covers the source tree. The dependency list for a particular Android build depends on the features and libraries packaged with it.
+Hearth's own code uses [GPL-3.0-only](LICENSE). See the [trademark policy](TRADEMARKS.md) for the Hearth Editor name and app icon. The components and assets below retain their own terms. This inventory covers the source tree. The dependency list for a particular Android build depends on the features and libraries packaged with it.
 
 ## Source and tooling
 

@@ -22,7 +22,7 @@ The [source ledger](source-copies.tsv) records 77 native copies. The [per-file i
 
 The media adapters reference GoodBot's editing behavior and call FFmpeg APIs. These files are separate from the optional codec libraries. The [Kotlin ledger](kotlin-api-source-ledger.tsv) records 103 migration inputs. No tracked Kotlin file matched a ledger SHA-256 in the reviewed history. Check any future import against its own license.
 
-The Hearth arch and flame in [HearthLogo](../core-ui/src/commonMain/kotlin/dev/hearth/core/ui/HearthLogo.kt) and the [launcher](../app/src/main/res/drawable/ic_launcher_foreground.xml) follow the supplied design. Confirm permission for those drawings and supplied icon geometry before publication. Retain the [Feather and Lucide credits](../THIRD_PARTY_NOTICES.md#source-and-tooling) with the app.
+The Hearth arch and flame in [HearthLogo](../core-ui/src/commonMain/kotlin/dev/hearth/core/ui/HearthLogo.kt) and the [launcher](../app/src/main/res/drawable/ic_launcher_foreground.xml) follow the supplied design. Confirm permission for those drawings and supplied icon geometry before publication. The [trademark policy](../TRADEMARKS.md) explains how to identify a fork and share official releases. Retain the [Feather and Lucide credits](../THIRD_PARTY_NOTICES.md#source-and-tooling) with the app.
 
 The LiteRT-LM supplier notice points to an Eigen mirror. The public 0.19.1 build pins a different revision from the version named in the supplier notice. The [source references](../third_party/notices/android/Eigen-SOURCES.txt) preserve both leads. The exact Eigen commit inside Google's prebuilt JNI library remains unverified.
 

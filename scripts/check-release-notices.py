@@ -14,7 +14,7 @@ COMPOSE = "assets/composeResources/dev.hearth.core.ui.resources/files/licenses/"
 
 
 def notices():
-    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "TRADEMARKS.md"):
         yield HEARTH + name, ROOT / name
     for prefix, directory, pattern in (
         (HEARTH, "third_party/notices", "**/*"),

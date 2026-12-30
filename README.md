@@ -81,3 +81,5 @@ See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md) and [Privacy](PRIVA
 ## License
 
 Hearth-owned code is licensed under the GNU General Public License, version 3 only ([GPL-3.0-only](LICENSE)). Third-party code, media, fonts and model weights retain their respective terms. See [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+The **Hearth Editor name and arch-and-flame app icon** are reserved as project branding. Use a distinct name and icon for your own product. See the [trademark policy](TRADEMARKS.md) for permitted uses and fork instructions.

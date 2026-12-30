@@ -67,6 +67,7 @@ internal fun HomeHeader(
     }
 }
 
+// See TRADEMARKS.md for use of the editor wordmark as branding.
 @Composable
 private fun HomeWordmark(modifier: Modifier = Modifier) {
     Row(

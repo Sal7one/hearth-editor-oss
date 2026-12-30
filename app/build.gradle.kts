@@ -71,7 +71,11 @@ val releaseNoticesDir = layout.buildDirectory.dir("generated/release-notices")
 val releaseNotices by tasks.registering(Sync::class) {
     into(releaseNoticesDir)
     into("notices/hearth") {
-        from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))
+        from(
+            rootProject.file("LICENSE"),
+            rootProject.file("THIRD_PARTY_NOTICES.md"),
+            rootProject.file("TRADEMARKS.md"),
+        )
         from(rootProject.file("third_party/notices")) { include("**/*.txt", "**/*.tsv", "**/*.md", "**/*.LICENSE") }
     }
 }

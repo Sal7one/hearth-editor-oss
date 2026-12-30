@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
 
+// See TRADEMARKS.md for use of the Hearth Editor logo as a trademark.
 private val hearthLogo by lazy {
     ImageVector.Builder("Hearth", 30.dp, 30.dp, 24f, 24f)
         .apply {
