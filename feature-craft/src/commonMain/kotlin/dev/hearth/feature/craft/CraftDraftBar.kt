@@ -35,6 +35,7 @@ internal fun CraftDraftBar(
     state: CraftWorkspaceState,
     onAction: (CraftAction) -> Unit,
     onReview: (() -> Unit)? = null,
+    compactActions: Boolean = false,
 ) {
     val dirty = state.draftCount > 0
     if (!dirty && !state.busy && !state.previewBusy) return
@@ -74,6 +75,19 @@ internal fun CraftDraftBar(
                 Text(status, Modifier.weight(1f), style = HearthType.caption, color = HearthColors.textSecondary)
             }
             if (!dirty) return@Row
+            if (compactActions) {
+                HearthIconButton(
+                    HearthIconName.Close, state.text("Cancel", "إلغاء", "取消"),
+                    { onAction(CraftAction.Cancel) }, Modifier.hearthTag("craft.draft.cancel"),
+                    enabled = !state.busy,
+                )
+                HearthIconButton(
+                    HearthIconName.Check, state.text("Apply", "تطبيق", "应用"),
+                    { onAction(CraftAction.Apply) }, Modifier.hearthTag("craft.draft.apply"),
+                    enabled = craftCanApply(state), emphasized = true,
+                )
+                return@Row
+            }
             HearthButton(
                 state.text("Cancel", "إلغاء", "取消"),
                 { onAction(CraftAction.Cancel) },

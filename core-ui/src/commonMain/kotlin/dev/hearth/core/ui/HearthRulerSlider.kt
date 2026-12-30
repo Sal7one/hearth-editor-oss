@@ -44,6 +44,7 @@ fun HearthRulerSlider(
     enabled: Boolean = true,
     onEditValue: (() -> Unit)? = null,
     showHeader: Boolean = true,
+    compactTrack: Boolean = false,
 ) {
     val haptic = LocalHapticFeedback.current
     val density = LocalDensity.current
@@ -209,7 +210,8 @@ fun HearthRulerSlider(
                 val thumbX = trackInset + usableWidth * fraction
                 val activeLow = minOf(zeroX, thumbX)
                 val activeHigh = maxOf(zeroX, thumbX)
-                for (i in 0..32) {
+                // Inline inspector rows retain the zero detent without crowding short tracks.
+                if (!compactTrack) for (i in 0..32) {
                     val x = trackInset + usableWidth * i / 32f
                     val major = i % 8 == 0
                     val inActive = x in activeLow..activeHigh && abs(thumbX - zeroX) > 2f
@@ -248,6 +250,13 @@ fun HearthRulerSlider(
                         if (atZero) 3.dp.toPx() else 2.5.dp.toPx(),
                         Offset(zeroX, mid),
                     )
+                }
+                if (compactTrack && !dragging) {
+                    drawCircle(
+                        if (thumbX != zeroX) tint else HearthColors.textSecondary,
+                        6.dp.toPx(), Offset(thumbX, mid),
+                    )
+                    return@Canvas
                 }
                 drawCircle(
                     if (dragging) HearthColors.ember.copy(alpha = .24f) else HearthColors.surface3,

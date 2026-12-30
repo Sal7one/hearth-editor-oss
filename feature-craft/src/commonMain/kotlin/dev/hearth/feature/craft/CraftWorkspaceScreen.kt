@@ -6,7 +6,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -40,10 +42,15 @@ fun CraftWorkspaceScreen(
 ) {
     key(state.projectId) {
         if (state.photo) {
-            CraftPhotoWorkspaceScreen(
-                state, onAction, modifier, onAssistant, handleBack,
-                photoPanelRanking, onRankPhotoPanels, onPhotoPanelContextChanged, photoPanelSuggestionsEnabled,
-            )
+            // Measure the editor window before its own controls consume height. Opening a draft
+            // or changing the dock must never flip between the tray and a side inspector.
+            BoxWithConstraints(modifier.fillMaxSize()) {
+                CraftPhotoWorkspaceScreen(
+                    state, onAction, Modifier, onAssistant, handleBack,
+                    photoPanelRanking, onRankPhotoPanels, onPhotoPanelContextChanged, photoPanelSuggestionsEnabled,
+                    windowWidth = maxWidth, windowHeight = maxHeight,
+                )
+            }
         } else {
             CraftVideoWorkspaceScreen(
                 state, onAction, modifier, onAssistant, handleBack,

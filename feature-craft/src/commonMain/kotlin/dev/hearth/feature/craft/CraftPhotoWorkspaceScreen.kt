@@ -21,6 +21,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.hearth.core.ui.HearthMotion
@@ -32,6 +33,27 @@ import kotlinx.serialization.json.JsonObject
 
 private const val PHOTO_CANVAS_SHARE = .54f
 private const val PHOTO_CANVAS_EXPANDED = .74f
+private val photoDividerWidth = 16.dp
+
+// A square inner display works well in either rotation. A tall phone or narrow split
+// window keeps the bottom tray even when the header and keyboard make the canvas short.
+internal fun photoUsesSideInspector(width: Dp, height: Dp): Boolean =
+    width >= 600.dp && (width >= 840.dp || width >= height * .85f)
+
+internal fun photoDefaultCanvasShare(width: Dp, fontScale: Float, portraitPhoto: Boolean): Float {
+    val available = (width - photoDividerWidth).coerceAtLeast(1.dp)
+    // A fitted portrait already leaves space beside the image. Use that space for
+    // longer labels and tracks before falling back to stacked rows.
+    val preferred = (190 + 144 * fontScale).dp
+    val maxPane = if (portraitPhoto) .54f else .49f
+    return (1f - preferred / available).coerceIn(1f - maxPane, PHOTO_CANVAS_SHARE)
+}
+
+internal fun photoInspectorWidth(width: Dp, canvasShare: Float): Dp {
+    val available = (width - photoDividerWidth).coerceAtLeast(0.dp)
+    val minimum = minOf(256.dp, available * .45f)
+    return (available * (1f - canvasShare)).coerceIn(minimum, available * .65f)
+}
 
 @Composable
 internal fun CraftPhotoWorkspaceScreen(
@@ -44,6 +66,8 @@ internal fun CraftPhotoWorkspaceScreen(
     onRankPhotoPanels: ((CraftPhotoPanelOfferBasis) -> Unit)?,
     onPhotoPanelContextChanged: ((CraftPhotoPanelOfferBasis?) -> Unit)?,
     photoPanelSuggestionsEnabled: Boolean,
+    windowWidth: Dp,
+    windowHeight: Dp,
 ) {
     var open by rememberSaveable(state.projectId) { mutableStateOf<CraftDockItem?>(null) }
     var toolPicker by rememberSaveable(state.projectId) { mutableStateOf(false) }
@@ -87,8 +111,7 @@ internal fun CraftPhotoWorkspaceScreen(
     LaunchedEffect(state.projectId, open) {
         onAction(CraftAction.DockChanged(open?.name))
     }
-    var portraitShare by rememberSaveable(state.projectId) { mutableFloatStateOf(PHOTO_CANVAS_SHARE) }
-    var landscapeShare by rememberSaveable(state.projectId) { mutableFloatStateOf(PHOTO_CANVAS_SHARE) }
+    var manualShare by rememberSaveable(state.projectId) { mutableFloatStateOf(0f) }
     var recentPanels by remember(state.projectId) { mutableStateOf(emptyList<CraftPhotoPanelId>()) }
     var pointerDown by remember { mutableStateOf(false) }
     val saveableState = rememberSaveableStateHolder()
@@ -223,6 +246,25 @@ internal fun CraftPhotoWorkspaceScreen(
         onAction(CraftAction.SampleColor(x, y, targetTool, field))
     }
 
+    val sideBySide = open != null && photoUsesSideInspector(windowWidth, windowHeight)
+    val fontScale = LocalDensity.current.fontScale
+    val defaultShare = photoDefaultCanvasShare(windowWidth, fontScale, state.height > state.width)
+    val inspectorWidth = photoInspectorWidth(windowWidth, manualShare.takeIf { it > 0f } ?: defaultShare)
+    val compactActions = sideBySide && inspectorWidth < (150 + 132 * fontScale).dp
+    val showDraftBar = state.draftCount > 0 || state.busy || state.previewBusy
+    @Composable
+    fun DraftActions() {
+        AnimatedVisibility(
+            visible = showDraftBar,
+            enter = expandVertically(hearthMotionSpec(HearthMotion.standardMillis)) +
+                fadeIn(hearthMotionSpec(HearthMotion.standardMillis)),
+            exit = shrinkVertically(hearthMotionSpec(HearthMotion.quickMillis)) +
+                fadeOut(hearthMotionSpec(HearthMotion.quickMillis)),
+        ) {
+            CraftDraftBar(state, onAction, onReview = { draftReview = true }, compactActions = compactActions)
+        }
+    }
+
     HearthScaffold(
         modifier.hearthTag("screen.craft.photo").pointerInput(Unit) {
             awaitEachGesture {
@@ -251,16 +293,7 @@ internal fun CraftPhotoWorkspaceScreen(
             )
         },
         bottomBar = {
-            val showDraftBar = state.draftCount > 0 || state.busy || state.previewBusy
-            AnimatedVisibility(
-                visible = showDraftBar,
-                enter = expandVertically(hearthMotionSpec(HearthMotion.standardMillis)) +
-                    fadeIn(hearthMotionSpec(HearthMotion.standardMillis)),
-                exit = shrinkVertically(hearthMotionSpec(HearthMotion.quickMillis)) +
-                    fadeOut(hearthMotionSpec(HearthMotion.quickMillis)),
-            ) {
-                CraftDraftBar(state, onAction, onReview = { draftReview = true })
-            }
+            if (!sideBySide) DraftActions()
             AnimatedVisibility(
                 visible = !showDraftBar && basis != null && shownPanels.isNotEmpty() && onRankPhotoPanels != null,
                 enter = expandVertically(hearthMotionSpec(HearthMotion.standardMillis)) +
@@ -306,13 +339,15 @@ internal fun CraftPhotoWorkspaceScreen(
         CraftWorkspaceStatus(state, onAction)
         val pane = open
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val landscape = maxWidth >= 600.dp && maxWidth > maxHeight
-            if (landscape && pane != null) {
-                val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+            if (sideBySide && pane != null) {
+                val available = maxWidth - photoDividerWidth
+                val width = with(LocalDensity.current) { available.toPx().coerceAtLeast(1f) }
+                val share = 1f - inspectorWidth / available
+                val adjustLayout = photoSideAdjustLayout(inspectorWidth, maxHeight, fontScale)
                 val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
                 Row(Modifier.fillMaxSize()) {
                     CraftPreviewPane(
-                        previewState, onAction, Modifier.weight(landscapeShare).fillMaxHeight(), cropEditor,
+                        previewState, onAction, Modifier.weight(1f).fillMaxHeight(), cropEditor,
                         pickingSource = canvasPickingSource,
                         onSourcePicked = { pickingRetouchSource = false },
                         symmetryMode = canvasSymmetry,
@@ -325,32 +360,36 @@ internal fun CraftPhotoWorkspaceScreen(
                         onOpenDocumentInfo = { documentInfoOpen = true },
                     )
                     CraftPreviewDivider(
-                        state, landscapeShare > PHOTO_CANVAS_SHARE, Orientation.Horizontal,
-                        onDrag = { delta -> landscapeShare = (landscapeShare + direction * delta / width).coerceIn(.35f, .74f) },
-                        onToggle = { landscapeShare = if (landscapeShare > PHOTO_CANVAS_SHARE) PHOTO_CANVAS_SHARE else PHOTO_CANVAS_EXPANDED },
-                        Modifier.width(18.dp).fillMaxHeight(),
+                        state, share > defaultShare + .001f, Orientation.Horizontal,
+                        onDrag = { delta -> manualShare = (share + direction * delta / width).coerceIn(.35f, PHOTO_CANVAS_EXPANDED) },
+                        onToggle = { manualShare = if (share > defaultShare + .001f) 0f else PHOTO_CANVAS_EXPANDED },
+                        Modifier.width(photoDividerWidth).fillMaxHeight(),
                     )
-                    saveableState.SaveableStateProvider(pane.name) {
-                        CraftPhotoInspector(
-                            state, pane, selected,
-                            pickingRetouchSource = pickingRetouchSource,
-                            onPickingSourceChange = { pickingRetouchSource = it },
-                            pickingColor = canvasPickingColor,
-                            onPickColor = ::togglePickColor,
-                            draggingLayer = draggingLayer,
-                            onDraggingLayerChange = { draggingLayer = it },
-                            onTransformBoxActiveChange = { transformBoxActive = it },
-                            activeSymmetry = activeSymmetry,
-                            onSymmetryChange = {
-                                activeSymmetry = it
-                                symmetryRevision = state.revision
-                            },
-                            close = ::closeInspector,
-                            onOpenTool = ::openInspector,
-                            onOpenCanvasSize = { openTool(CraftDockItem.CROP, "image.canvasSize") },
-                            onAction = onAction,
-                            modifier = Modifier.weight(1f - landscapeShare).fillMaxHeight(),
-                        )
+                    Column(Modifier.width(inspectorWidth).fillMaxHeight()) {
+                        saveableState.SaveableStateProvider(pane.name) {
+                            CraftPhotoInspector(
+                                state, pane, selected,
+                                pickingRetouchSource = pickingRetouchSource,
+                                onPickingSourceChange = { pickingRetouchSource = it },
+                                pickingColor = canvasPickingColor,
+                                onPickColor = ::togglePickColor,
+                                draggingLayer = draggingLayer,
+                                onDraggingLayerChange = { draggingLayer = it },
+                                onTransformBoxActiveChange = { transformBoxActive = it },
+                                activeSymmetry = activeSymmetry,
+                                onSymmetryChange = {
+                                    activeSymmetry = it
+                                    symmetryRevision = state.revision
+                                },
+                                close = ::closeInspector,
+                                onOpenTool = ::openInspector,
+                                onOpenCanvasSize = { openTool(CraftDockItem.CROP, "image.canvasSize") },
+                                onAction = onAction,
+                                modifier = Modifier.weight(1f).fillMaxWidth(),
+                                adjustLayout = adjustLayout,
+                            )
+                        }
+                        DraftActions()
                     }
                 }
             } else {
@@ -477,8 +516,15 @@ private fun CraftPhotoInspector(
     onOpenCanvasSize: () -> Unit,
     onAction: (CraftAction) -> Unit,
     modifier: Modifier,
+    adjustLayout: PhotoAdjustLayout = PhotoAdjustLayout.DIALS,
 ) {
     val tool = state.tools.firstOrNull { it.id == selected }
+    if (adjustLayout != PhotoAdjustLayout.DIALS &&
+        (pane == CraftDockItem.EDIT || pane == CraftDockItem.LIGHT || pane == CraftDockItem.COLOR)
+    ) {
+        PhotoAdjustPanel(state, pane == CraftDockItem.COLOR, onAction, modifier, adjustLayout)
+        return
+    }
     val filterSelected = pane == CraftDockItem.FILTERS && tool != null
     val label = when (pane) {
         CraftDockItem.FILTERS, CraftDockItem.ALL -> tool?.title?.removeSuffix("…") ?: state.dockName(pane)

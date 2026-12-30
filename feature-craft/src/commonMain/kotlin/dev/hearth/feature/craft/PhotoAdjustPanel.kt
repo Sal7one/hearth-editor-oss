@@ -42,7 +42,7 @@ import kotlinx.serialization.json.JsonPrimitive
 
 /*
  * Unified everyday Photo Adjust tray. Every adjustment maps 1-to-1 to a native PhotoCraft command
- * with zero Kotlin pixel processing. Circular icon dials make switching immediate and visual.
+ * with zero Kotlin pixel processing. Compact dials and the side inspector share the same edits.
  */
 
 private fun photoAdjustEmpty(): JsonObject = JsonObject(emptyMap())
@@ -112,7 +112,7 @@ internal fun photoDialParameters(
     } ?: neutral()
 }
 
-private class PhotoEverydaySlider(
+internal class PhotoEverydaySlider(
     val key: String,
     val command: String,
     val icon: HearthIconName,
@@ -182,6 +182,8 @@ internal fun PhotoAdjustPanel(
     state: CraftWorkspaceState,
     colorControls: Boolean = false,
     onAction: (CraftAction) -> Unit,
+    modifier: Modifier = Modifier,
+    layout: PhotoAdjustLayout = PhotoAdjustLayout.DIALS,
 ) {
     val blocked = photoLaneABlockedReason(state, geometry = false)
     val choices = remember(state.tools) {
@@ -242,32 +244,66 @@ internal fun PhotoAdjustPanel(
             )
         }
     }
-    blocked?.let { Text(it, style = HearthType.caption, color = HearthColors.ember) }
-    if (hasSelection) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                state.text(
-                    "Adjustments apply inside the active selection only.",
-                    "التعديلات تطبق داخل التحديد النشط فقط.",
-                    "调整仅作用于当前选区内部。",
-                ),
-                style = HearthType.caption,
-                color = HearthColors.ember,
-                modifier = Modifier.weight(1f),
-            )
-            HearthButton(
-                state.text("Clear ✕", "إلغاء ✕", "清除 ✕"),
-                { onAction(CraftAction.ClearSelection) },
-                variant = HearthButtonVariant.Secondary,
-                enabled = !state.busy,
-                compact = true,
-            )
+    fun toggleMonochrome() {
+        if (desaturate == null) return
+        if (!bwActive || state.parameters["${desaturate.id}:intensity"] != "100") {
+            onAction(CraftAction.Intensity(desaturate.id, 100))
+        } else {
+            onAction(CraftAction.RemoveDraft(desaturate.id))
         }
     }
+    @Composable
+    fun SelectionInfo() {
+        blocked?.let { Text(it, style = HearthType.caption, color = HearthColors.ember) }
+        if (hasSelection) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    state.text(
+                        "Adjustments apply inside the active selection only.",
+                        "التعديلات تطبق داخل التحديد النشط فقط.",
+                        "调整仅作用于当前选区内部。",
+                    ),
+                    style = HearthType.caption,
+                    color = HearthColors.ember,
+                    modifier = Modifier.weight(1f),
+                )
+                HearthButton(
+                    state.text("Clear ✕", "إلغاء ✕", "清除 ✕"),
+                    { onAction(CraftAction.ClearSelection) },
+                    variant = HearthButtonVariant.Secondary,
+                    enabled = !state.busy,
+                    compact = true,
+                )
+            }
+        }
+    }
+    if (layout != PhotoAdjustLayout.DIALS) {
+        PhotoAdjustInspector(
+            state = state,
+            modifier = modifier,
+            layout = layout,
+            choices = choices,
+            proTools = proTools,
+            activeProTool = activeProTool,
+            showColorFirst = colorControls,
+            blocked = blocked != null,
+            hasAdjustments = hasAdjustments,
+            onReset = { reset = true },
+            autoOn = autoOn,
+            canAuto = canAuto,
+            monochrome = desaturate,
+            monochromeOn = bwActive,
+            onMonochrome = ::toggleMonochrome,
+            selectionInfo = { SelectionInfo() },
+            onAction = onAction,
+        )
+        return
+    }
+    SelectionInfo()
 
     // Mode strip: Sliders (circular dials) + Pro Color Grading (HSL, Curves, Levels, Selective, Camera Raw, LUTs)
     if (proTools.isNotEmpty() || hasAdjustments) {
@@ -376,11 +412,7 @@ internal fun PhotoAdjustPanel(
                             enabled = bwEnabled,
                             modifier = Modifier.hearthTag("craft.adjust.bw"),
                             onClick = {
-                                if (!bwActive || state.parameters["${desaturate.id}:intensity"] != "100") {
-                                    onAction(CraftAction.Intensity(desaturate.id, 100))
-                                } else {
-                                    onAction(CraftAction.RemoveDraft(desaturate.id))
-                                }
+                                toggleMonochrome()
                             },
                         )
                     }
@@ -433,7 +465,7 @@ private fun AdjustDialItem(
     )
     Column(
         modifier
-            .width(64.dp)
+            .widthIn(min = 64.dp)
             .semantics { this.selected = selected }
             .clickable(
                 enabled = enabled,
@@ -448,7 +480,7 @@ private fun AdjustDialItem(
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         Box(
-            Modifier.size(46.dp)
+            Modifier.defaultMinSize(minWidth = 46.dp, minHeight = 46.dp)
                 .graphicsLayer {
                     scaleX = dialScale
                     scaleY = dialScale
@@ -461,6 +493,7 @@ private fun AdjustDialItem(
             if (badge != null) {
                 Text(
                     badge,
+                    Modifier.padding(horizontal = 7.dp),
                     style = HearthType.numeric,
                     color = if (selected) HearthColors.ember else HearthColors.textPrimary,
                     maxLines = 1,
@@ -491,12 +524,15 @@ private fun AdjustDialItem(
 }
 
 @Composable
-private fun PhotoEverydaySliderRow(
+internal fun PhotoEverydaySliderRow(
     state: CraftWorkspaceState,
     slider: PhotoEverydaySlider,
     blocked: Boolean,
     onAction: (CraftAction) -> Unit,
+    inspector: Boolean = false,
 ) {
+    val label = if (inspector && slider.key == "brightness") state.text("Brightness", slider.ar, slider.zh)
+        else state.text(slider.en, slider.ar, slider.zh)
     val tool = state.tools.firstOrNull { it.id == slider.command }
     val rawParams = state.parameters[slider.command]
     val params = remember(rawParams, slider.key, slider.command in state.stagedTools) {
@@ -525,16 +561,19 @@ private fun PhotoEverydaySliderRow(
     val nonZero = value != 0f
     val formatted = if (value > 0f) "+$number" else number
     var entry by remember(state.projectId, state.revision, slider.key, params) { mutableStateOf<String?>(null) }
+    fun update(next: Float) {
+        slider.write(params, next)?.let { onAction(CraftAction.Parameters(slider.command, it.toString())) }
+    }
     entry?.let { raw ->
         val exact = photoAdjustNumber(raw, slider.range, integral = slider.step >= 1f)
         val limits = "${slider.range.start.toInt()} … ${slider.range.endInclusive.toInt()}"
         fun submit() {
             if (exact == null || !enabled) return
             entry = null
-            slider.write(params, exact)?.let { onAction(CraftAction.Parameters(slider.command, it.toString())) }
+            update(exact)
         }
         HearthSheet(
-            state.text(slider.en, slider.ar, slider.zh),
+            label,
             { entry = null },
             state.text("Close", "إغلاق", "关闭"),
         ) {
@@ -559,6 +598,14 @@ private fun PhotoEverydaySliderRow(
         }
     }
 
+    if (inspector) {
+        PhotoInspectorSlider(
+            state, slider, label, value, formatted, enabled,
+            onChange = ::update, onEntry = { entry = number },
+        )
+        return
+    }
+
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(
             Modifier.fillMaxWidth(),
@@ -566,7 +613,7 @@ private fun PhotoEverydaySliderRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                state.text(slider.en, slider.ar, slider.zh),
+                label,
                 style = HearthType.label,
                 color = HearthColors.textPrimary,
             )
@@ -594,17 +641,15 @@ private fun PhotoEverydaySliderRow(
                 HearthIconButton(
                     HearthIconName.Refresh,
                     state.text("Reset ${slider.en}", "إعادة ضبط ${slider.ar}", "重置${slider.zh}"),
-                    { slider.write(params, 0f)?.let { onAction(CraftAction.Parameters(slider.command, it.toString())) } },
+                    { update(0f) },
                     Modifier.size(34.dp).hearthTag("craft.adjust.reset"),
                 )
             }
         }
         HearthRulerSlider(
             value,
-            { next ->
-                slider.write(params, next)?.let { onAction(CraftAction.Parameters(slider.command, it.toString())) }
-            },
-            state.text(slider.en, slider.ar, slider.zh),
+            ::update,
+            label,
             formatted,
             Modifier.hearthTag("craft.adjust.${slider.key}"),
             range = slider.range,

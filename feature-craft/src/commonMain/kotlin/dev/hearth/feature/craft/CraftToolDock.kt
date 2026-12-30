@@ -26,9 +26,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.hearth.core.ui.*
 
 /** Each tab or tool shortcut maps to the corresponding engine panel. */
@@ -114,17 +116,39 @@ internal fun CraftToolDock(
             Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            val fits = maxWidth >= (items.size * 56).dp && LocalDensity.current.fontScale <= 1.45f
+            val expandedPhoto = state.photo && !quickTools && items == craftPhotoDock && maxWidth >= 600.dp
+            val density = LocalDensity.current
+            val inset = 6.dp
+            val gap = 2.dp
+            val labelStyle = if (expandedPhoto) HearthType.clipLabel.copy(fontSize = 11.sp) else HearthType.clipLabel
+            // Measure the localized labels in the same font and scale as Text. Allow a little
+            // space around each label, and keep short labels at least a full touch target wide.
+            val photoWidthsPx = if (expandedPhoto) {
+                val measurer = rememberTextMeasurer(cacheSize = items.size)
+                with(density) {
+                    items.map { item ->
+                        val label = measurer.measure(state.dockName(item), labelStyle, softWrap = false, maxLines = 1)
+                        maxOf(48.dp.roundToPx(), label.size.width + 2 * 4.dp.roundToPx())
+                    }
+                }
+            } else null
+            val requiredWidth = if (photoWidthsPx != null) {
+                with(density) {
+                    (photoWidthsPx.sum() + 2 * inset.roundToPx() + (items.size - 1) * gap.roundToPx()).toDp()
+                }
+            } else (items.size * 56).dp
+            val fits = maxWidth >= requiredWidth && (expandedPhoto || density.fontScale <= 1.45f)
+            val rowLimit = maxOf(requiredWidth, (items.size * 124).dp)
             Row(
-                Modifier.then(if (fits) Modifier.widthIn(max = (items.size * 124).dp) else Modifier)
+                Modifier.then(if (fits) Modifier.widthIn(max = rowLimit) else Modifier)
                     .fillMaxWidth()
                     .then(if (fits) Modifier else Modifier.horizontalScroll(rememberScrollState()))
-                    .padding(horizontal = 6.dp, vertical = 4.dp)
+                    .padding(horizontal = inset, vertical = 4.dp)
                     .selectableGroup()
                     .hearthTag(if (quickTools) "craft.quick_tools" else "craft.dock"),
-                horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
             ) {
-                items.forEach { item ->
+                items.forEachIndexed { index, item ->
                     val selected = item == open
                     val interaction = remember { MutableInteractionSource() }
                     val pressed by interaction.collectIsPressedAsState()
@@ -160,8 +184,15 @@ internal fun CraftToolDock(
                         animationSpec = hearthSnappySpring(),
                         label = "dock indicator",
                     )
+                    // Share spare width proportionally. A scrolling row needs fixed widths.
+                    val widthPx = photoWidthsPx?.get(index)
+                    val slot = when {
+                        fits -> Modifier.weight(widthPx?.toFloat() ?: 1f)
+                        widthPx != null -> Modifier.width(with(density) { widthPx.toDp() })
+                        else -> Modifier.width(64.dp)
+                    }
                     Column(
-                        (if (fits) Modifier.weight(1f) else Modifier.width(64.dp))
+                        slot
                             .clip(HearthShapes.image)
                             .background(bgColor)
                             .selectable(
@@ -191,7 +222,7 @@ internal fun CraftToolDock(
                             item.icon,
                             null,
                             Modifier
-                                .size(19.dp)
+                                .size(if (expandedPhoto) 20.dp else 19.dp)
                                 .graphicsLayer {
                                     scaleX = iconScale
                                     scaleY = iconScale
@@ -199,8 +230,9 @@ internal fun CraftToolDock(
                             tint = color,
                         )
                         Text(
-                            state.dockName(item), style = HearthType.clipLabel, color = color,
-                            textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            state.dockName(item), style = labelStyle, color = color,
+                            textAlign = TextAlign.Center, maxLines = 1, softWrap = !expandedPhoto,
+                            overflow = if (expandedPhoto) TextOverflow.Clip else TextOverflow.Ellipsis,
                         )
                     }
                 }
