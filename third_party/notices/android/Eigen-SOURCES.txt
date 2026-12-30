@@ -1,0 +1,25 @@
+Eigen source information for LiteRT-LM 0.19.1
+
+The Android package contains Google's prebuilt LiteRT-LM JNI library.
+The supplied LiteRT-LM-THIRD_PARTY_NOTICE.txt identifies Eigen 3.3.90,
+reproduces the MPL 2.0 terms and gives the supplier's source location.
+
+https://eigen.googlesource.com/mirror/
+
+The public LiteRT-LM 0.19.1 build identifies a different Eigen revision
+through TensorFlow and XLA. The references below describe that public
+build. The published JNI archive does not identify the exact Eigen commit
+used by its producer.
+
+https://github.com/google-ai-edge/LiteRT-LM/blob/v0.19.1/WORKSPACE
+https://github.com/tensorflow/tensorflow/blob/4f8e6d470a7f2864a7b2af990d3ffcfc47f05c99/third_party/xla/third_party/eigen3/workspace.bzl
+https://eigen.googlesource.com/mirror/+/1da510b8155f8fa81924616dcc517ecc4202e4d3/
+
+The public build's unmodified input archive is available at
+https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/1da510b8155f8fa81924616dcc517ecc4202e4d3/eigen-1da510b8155f8fa81924616dcc517ecc4202e4d3.tar.gz
+
+SHA-256 2748cb4820fd0cb99ee8afe0206047fc1217b0935920b0e5001f9084d0abdad0
+
+See the XLA build definition for any changes applied to that archive.
+The vendor's license texts and source information are preserved verbatim
+in the accompanying LiteRT-LM files.

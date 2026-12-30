@@ -93,7 +93,10 @@ enum class HearthIconName {
     Pin,
 }
 
-/** 24px vectors derived from the supplied design SVG geometry; never text glyph icons. */
+/**
+ * 24px vectors from the editor design and additional drawings. Move, Text and
+ * Vectorize share geometry with Feather (Cole Bemis, MIT). See THIRD_PARTY_NOTICES.md.
+ */
 object HearthIcons {
     private val vectors: Map<HearthIconName, ImageVector> by lazy {
         HearthIconName.entries.associateWith(::build)

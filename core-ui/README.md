@@ -7,8 +7,9 @@ routes or backend state. Text and actions come from consuming features.
 
 The supplied `design/hearth-editor-design/tokens.json`, DS01–DS04 and S01/P01/V01
 boards define the Kiln palette, type scale and geometry. The logo follows the S01 SVG
-paths. The 24px icons use those design SVG paths and matching first-party path drawings;
-no Unicode characters substitute for icons and no icon font is needed.
+paths. The 24px icons use design paths, additional Hearth drawings and
+geometry shared with Feather. See [the icon credits](../THIRD_PARTY_NOTICES.md#source-and-tooling)
+and [Feather's MIT terms](../third_party/notices/Feather-LICENSE.txt).
 
 ## Integration
 

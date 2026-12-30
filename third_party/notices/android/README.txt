@@ -41,7 +41,8 @@ matched to the merged native inputs and the stripped outputs to the APK.
       liblitertlm_jni.so. The two files below reproduce the supplier's
       complete notices from the release AAR without edits. They include
       separate terms and source information for bundled dependencies.
-      The notice lists the corresponding source for Eigen under MPL-2.0.
+      The notice gives an Eigen source mirror under MPL-2.0. See
+      Eigen-SOURCES.txt for the public build inputs and release limits.
       Some notices can cover optional code absent from this ABI.
 
       LICENSE -> LiteRT-LM-LICENSE.txt
@@ -82,5 +83,5 @@ Review limits
 
 This inventory reports declared archive terms and supplier notices.
 It does not independently establish the complete source composition
-of prebuilt JNI binaries. Ownership of supplied icon geometry and legacy
-source inputs remains a separate review in ../THIRD_PARTY_NOTICES.md.
+of prebuilt JNI binaries. See ../THIRD_PARTY_NOTICES.md
+for the separate native and icon credits.
