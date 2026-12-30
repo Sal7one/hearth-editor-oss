@@ -46,7 +46,10 @@ if(ANDROID)
     endforeach()
     # Avoid shipping the developer's checkout path through __FILE__ in GPU diagnostics.
     get_filename_component(HEARTH_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." REALPATH)
-    add_compile_options(-O3 "-ffile-prefix-map=${HEARTH_SOURCE_ROOT}=/hearth")
+    get_filename_component(HEARTH_LLAMA_ROOT "${HEARTH_LLAMA_SOURCE}" REALPATH)
+    add_compile_options(-O3
+        "-ffile-prefix-map=${HEARTH_SOURCE_ROOT}=/hearth"
+        "-ffile-prefix-map=${HEARTH_LLAMA_ROOT}=/llama.cpp")
     set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384")
     set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} -Wl,-z,max-page-size=16384")
 endif()
