@@ -78,7 +78,7 @@ internal fun CraftVideoLookGallery(state: CraftWorkspaceState, onAction: (CraftA
             "طبّق المعاينة الحالية أو ألغها أولًا.", "请先应用或取消当前预览。")
         selected.isEmpty() -> state.text("All video clips · ${targets.size}",
             "كل مقاطع الفيديو · ${targets.size}", "所有视频剪辑 · ${targets.size}")
-        else -> selected.joinToString(" · ") { "${it.track} ${it.name}" }
+        else -> selected.joinToString(" · ") { "${it.track}  ${state.videoClipLabel(it)}" }
     }
     Text(scope, style = HearthType.caption, color = HearthColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {

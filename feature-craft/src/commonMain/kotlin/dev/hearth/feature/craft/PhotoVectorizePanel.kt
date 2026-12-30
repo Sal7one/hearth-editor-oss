@@ -314,7 +314,7 @@ internal fun PhotoVectorizePanel(
                     }
                 }
                 Text(
-                    "${svg.elementCount} ${state.text("els", "عنصر", "元素")} · ${kb} KB",
+                    "${svg.elementCount} ${state.text("elements", "عنصر", "元素")} · ${kb} KB",
                     style = HearthType.caption,
                     color = HearthColors.ember,
                 )
@@ -489,9 +489,9 @@ internal fun PhotoVectorizePanel(
 
             Text(
                 state.text(
-                    "Tip: tap Compare on the photo for Split-Screen Wipe",
-                    "تلميح: اضغط مقارنة على الصورة للمقارنة المنقسمة",
-                    "提示：点击照片上的“对比”开启分屏对比",
+                    "Tap Compare to switch between both images, the divider and full views.",
+                    "اضغط مقارنة للتبديل بين العرض المتجاور والفاصل والصورة الكاملة.",
+                    "点按“对比”可在并排、分割和全图视图之间切换。",
                 ),
                 style = HearthType.caption,
                 color = HearthColors.textTertiary,
@@ -700,7 +700,9 @@ internal fun PhotoVectorizePanel(
                     )
                     if (svg.activeLayerHasCheckpoint) {
                         Text(
-                            if (svg.activeLayerTraceComplete) {
+                            if (svg.activeLayerTraceComplete && svg.activeLayerTokens == 0) {
+                                state.text("Saved SVG layer", "طبقة SVG محفوظة", "已保存 SVG 图层")
+                            } else if (svg.activeLayerTraceComplete) {
                                 state.text(
                                     "Saved layer · Complete (${svg.activeLayerTokens} tok)",
                                     "طبقة محفوظة · مكتملة (${svg.activeLayerTokens} رمز)",
@@ -721,7 +723,7 @@ internal fun PhotoVectorizePanel(
                     }
                 }
                 Text(
-                    "${svg.activeLayerElements} ${state.text("els", "عنصر", "元素")} · ${kb} KB",
+                    "${svg.activeLayerElements} ${state.text("elements", "عنصر", "元素")} · ${kb} KB",
                     style = HearthType.caption,
                     color = HearthColors.ember,
                 )
