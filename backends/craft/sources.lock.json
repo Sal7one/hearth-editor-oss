@@ -43,25 +43,26 @@
         "revision": "c41b58467edd28d098336286528159b24c5203b5"
       },
       "release012Revision": "d17a7bfd12b19faf4c3a30191c0dc0c037b2fe1c",
-      "provenance": "Upstream v0.21.1 with the Hearth Android integration retained from the reconstructed 0.1.3 source tree."
+      "provenance": "Upstream v0.21.1 with the Hearth Android integration retained from the reconstructed 0.1.3 source tree.",
+      "release014Revision": "036b331dd0c43831a0eb3bd59912b883eaa4396c"
     },
     {
       "id": "photocraft",
       "role": "photo-engine",
       "path": "third_party/craft/photocraft",
       "url": "https://github.com/Sal7one/hearth-photocraft.git",
-      "revision": "958f3b26c061b8512b6425cbbeb0fd0fee932d94",
+      "revision": "bdffb0a6d606d6d75d0fcf1362d9cad1ee69f3fd",
       "capturedBranch": "main",
       "rootLicense": "MIT OR Apache-2.0",
-      "trackedFiles": 7666,
+      "trackedFiles": 7658,
       "filesSha256": {
-        "README.md": "19bc58bfbf53c32bf4a460cc96bb1d3f0f153d479f19998d7f7ad16224f37984",
+        "README.md": "756bea16ee0122c6ca816841291425e94625a457770dfd7e33db271acad87e89",
         "Cargo.toml": "4f4131ea2fd321321d59d6adec8bf914a058c6ffe03dfed8ff1fb3264e483809",
         "Cargo.lock": "b08f7ffa2f2893af7967cb2b650f482b17c80042707d82e150aac5e9a8164c93",
         "LICENSE-MIT": "1a8f66d8a86b146f5336fa0d4b1186576c8aa98e60823080c85c7811cfd810af",
         "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
         "NOTICE": "3aaf574034a89a144f1bf3e3808bb04bff646e80d945e89a798539d242e74ccb",
-        "ATTRIBUTION.md": "a6606b9689a5cd14076da7a8b1d981c0e8b5426585414eb541a0e40b57a45dc7",
+        "ATTRIBUTION.md": "433174a6b0dabca7e898e72560cc32031e3d1bd47a584bc2695cd86511309db9",
         "crates/engine/src/facade.rs": "684ddd28288720fccd22572fff5d610efb65b9f311a24cbc33bed5c9e6e3bfd5",
         "crates/engine-core/src/lib.rs": "522715ac75ca133ec1d0fc34f0a6435644f73a0dc6ab39dcafd805ef15df94ff",
         "crates/engine-core/src/session/execute.rs": "9ce34427181bd8b6215a8e26c0d6e7fdedf35c2b19db206317e11dc865daec0e",
@@ -84,7 +85,8 @@
         "revision": "60fa59533e143aef37fac1011d6801c5f6b7e964"
       },
       "release012Revision": "3f7d1641261c80896bdcf745a546a08b8316bf6d",
-      "provenance": "Upstream v0.25.0 with the Hearth Android integration retained from the reconstructed 0.1.3 source tree."
+      "provenance": "Upstream v0.25.0 with the Hearth Android integration retained from the reconstructed 0.1.3 source tree. The subsequent fork cleanup removes upstream marks and stale promotional material from documentation only.",
+      "release014Revision": "958f3b26c061b8512b6425cbbeb0fd0fee932d94"
     },
     {
       "id": "artcraft-android-suite",

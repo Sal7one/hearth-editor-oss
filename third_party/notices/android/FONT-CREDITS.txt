@@ -1,0 +1,55 @@
+SIL Open Font License 1.1
+=========================
+
+The credits below come from the fonts embedded in the APK. Each family
+has an accompanying copyright notice, reserved names where applicable
+and the full license at the APK path shown. The licenses apply to the
+font software. Names and years follow the respective upstream files.
+
+bricolage_700.ttf
+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+assets/composeResources/dev.hearth.core.ui.resources/files/licenses/bricolagegrotesque/OFL.txt
+
+ibm_plex_mono_medium.ttf, ibm_plex_mono_regular.ttf
+Copyright 2017 IBM Corp. All rights reserved.
+assets/composeResources/dev.hearth.core.ui.resources/files/licenses/ibmplexmono/OFL.txt
+
+readex_400.ttf, readex_500.ttf, readex_600.ttf, readex_700.ttf
+Copyright 2019 The Readex Pro Project Authors (https://github.com/ThomasJockin/readexpro)
+assets/composeResources/dev.hearth.core.ui.resources/files/licenses/readexpro/OFL.txt
+
+Amiri-Bold.ttf, Amiri-Regular.ttf
+Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+assets/fonts/Amiri-OFL.txt
+
+ArefRuqaa-Bold.ttf, ArefRuqaa-Regular.ttf
+Copyright 2015-2021 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10.
+assets/fonts/ArefRuqaa-OFL.txt
+
+Cairo.ttf
+Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
+assets/fonts/Cairo-OFL.txt
+
+Marhey.ttf
+Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)
+assets/fonts/Marhey-OFL.txt
+
+Mirza-Bold.ttf, Mirza-Regular.ttf
+Copyright 2015, 2016 KB-Studio (www.k-b-studio.com|tarobish@gmail.com). Copyright 2015, 2016 Lasse Fister (lasse@graphicore.de). Copyright 2015, 2016 Eduardo Tunni(edu@tipo.net.ar).
+assets/fonts/Mirza-OFL.txt
+
+Qahiri-Regular.ttf
+Copyright 2021 The Qahiri Project Authors (github.com/aliftype/qahiri).
+assets/fonts/Qahiri-OFL.txt
+
+Rakkas-Regular.ttf
+Copyright 2017 The Rakkas Project Authors (https://github.com/zeynepakay/Rakkas)
+assets/fonts/Rakkas-OFL.txt
+
+ReemKufi.ttf
+Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi).
+assets/fonts/ReemKufi-OFL.txt
+
+ScheherazadeNew-Regular.ttf
+Copyright (c) 1994-2026, SIL Global (https://www.sil.org/), with Reserved Font Names "Scheherazade" and "SIL".
+assets/fonts/ScheherazadeNew-OFL.txt

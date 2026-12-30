@@ -21,9 +21,19 @@ The [Craft lock](backends/craft/sources.lock.json) records repositories, commits
 - **Editor fonts** include Amiri, Aref Ruqaa, Cairo, Marhey, Mirza, Qahiri, Rakkas, Reem Kufi and Scheherazade New. Each family has a corresponding `*-OFL.txt` with attribution and SIL OFL 1.1 terms [alongside the fonts](app/src/main/assets/fonts/).
 - **Demo and test media** have reproducible sources. The [Daybreak cue](scripts/author-daybreak.rs) is authored separately from BRAG. The [benchmark script](scripts/generate-bench-fixtures.sh) uses FFmpeg test patterns and a synthetic tone.
 
+## Android release notices
+
+The source paths below are relative to this repository. In the APK, look under `assets/notices/hearth/` for the corresponding `android/`, `engine-assets/` and `rust/` directories. The [release checklist](docs/REDISTRIBUTION.md) covers source access and older APKs.
+
+- [Engine assets](third_party/notices/engine-assets/README.md) include seven font files under SIL OFL 1.1, SCOWL word lists, a German Morphy adaptation under CC BY-SA 4.0, Shiqi Yu's libfacedetection weights under BSD-3-Clause, PDF resources, imaging data and JPEG credits.
+- [Android libraries](third_party/notices/android/README.txt) include LiteRT-LM supplier notices, JNA and libffi, AndroidX, Compose, the D3 inference backend and UI font credits.
+- [Rust packages](third_party/notices/rust/NOTICE.txt) and the [standard library](third_party/notices/rust/rust-std.txt) include individual license texts and source references. MPL-covered Rust packages are available under MPL-2.0 via the listed URLs and the accompanying source bundle.
+
+This software is based in part on the work of the Independent JPEG Group.
+
 ## Review before distribution
 
-1. The [FilmCraft](https://github.com/Sal7one/hearth-filmcraft/blob/036b331dd0c43831a0eb3bd59912b883eaa4396c/ATTRIBUTION.md) and [PhotoCraft](https://github.com/Sal7one/hearth-photocraft/blob/958f3b26c061b8512b6425cbbeb0fd0fee932d94/ATTRIBUTION.md) attribution files match the current source lock. Collect the notices for assets actually included in each build, including fonts, artwork, dictionaries and model data.
+1. The [FilmCraft](https://github.com/Sal7one/hearth-filmcraft/blob/036b331dd0c43831a0eb3bd59912b883eaa4396c/ATTRIBUTION.md) and [PhotoCraft](https://github.com/Sal7one/hearth-photocraft/blob/bdffb0a6d606d6d75d0fcf1362d9cad1ee69f3fd/ATTRIBUTION.md) attribution files match the current source lock. The upstream marks are reserved. Retain the original credits and review any change to the packaged assets.
 2. Confirm rights for the [legacy native sources](docs/source-copies.tsv), [Kotlin migration inputs](docs/kotlin-api-source-ledger.tsv) and supplied SVG geometry used by [HearthIcons](core-ui/src/commonMain/kotlin/dev/hearth/core/ui/HearthIcons.kt). The ledgers document origin and hashes.
-3. Inventory the exact Gradle, Cargo and native dependency graph for each binary. Review [craft-libs and Rust patches](backends/craft-native/Cargo.toml), UniFFI, JNA, AndroidX, Compose, LiteRT-LM, accelerator backends and the actual FFmpeg codec configuration. Include applicable licenses, notices, modifications and source materials with the distribution.
+3. Check the Gradle, Cargo and native inventories against each binary. Review [craft-libs and Rust patches](backends/craft-native/Cargo.toml), UniFFI, JNA, AndroidX, Compose, LiteRT-LM, accelerator backends and the actual FFmpeg codec configuration. Include applicable licenses, notices, modifications and source materials with the distribution.
 4. Review [separately downloaded model weights](docs/LOCAL_MODELS.md) and their accompanying files at the chosen revisions before bundling or mirroring them. Runtime code and models have separate terms.

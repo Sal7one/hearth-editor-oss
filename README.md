@@ -59,7 +59,7 @@ python3 scripts/craft-backends.py fetch &&
   ./gradlew :app:assembleDebug
 ```
 
-The [engine source lock](backends/craft/README.md#source-provenance) pins FilmCraft **0.21.1** and PhotoCraft **0.25.0** with the Android adaptations. [Source CI](.github/workflows/android-source.yml) builds without a prior APK. A separate [reproducibility check](.github/workflows/android.yml) compares two independent unsigned APKs using the verified 0.1.2 engines. For a faster [UI build](docs/BUILD_AND_TEST.md#github-debug-build), run `python3 scripts/github-craft-debug.py --with-d3`.
+The [engine source lock](backends/craft/README.md#source-provenance) pins FilmCraft **0.21.1** and PhotoCraft **0.25.0** with the Android adaptations. [Source CI](.github/workflows/android-source.yml) builds without a prior APK. A separate [reproducibility check](.github/workflows/android.yml) compares two independent unsigned APKs using the verified 0.1.4 engines. For a faster [UI build](docs/BUILD_AND_TEST.md#github-debug-build), run `python3 scripts/github-craft-debug.py --with-d3`.
 
 Host tests work from a normal clone without recursive submodules. Run the stand-alone tests from the repository root with Python, Rust, FFmpeg and ffprobe installed.
 

@@ -27,7 +27,16 @@ def main():
              'build', '--locked', '--manifest-path', manifest, '-p', 'hearth-craft-native']
     if args.profile == 'release':
         build.append('--release')
-    subprocess.run(build, env=env, cwd=ROOT/'backends/craft-native', check=True)
+    target_env = env.copy()
+    if args.profile == "release":
+        # Panic locations otherwise disclose absolute paths in the shipped engine.
+        cargo_home = Path(env.get("CARGO_HOME", Path.home() / ".cargo")).resolve()
+        target_env["CARGO_ENCODED_RUSTFLAGS"] = chr(31).join([
+            "-C", "link-arg=-Wl,-z,max-page-size=16384",
+            f"--remap-path-prefix={ROOT.resolve()}=/hearth",
+            f"--remap-path-prefix={cargo_home}=/cargo",
+        ])
+    subprocess.run(build, env=target_env, cwd=ROOT/'backends/craft-native', check=True)
     subprocess.run([str(cargo),'+1.99.0','build','--locked','--manifest-path',manifest,'-p','hearth-craft-bindgen'],env=env,check=True)
     profile_dir = 'release' if args.profile == 'release' else 'debug'
     lib = target/'aarch64-linux-android'/profile_dir/'libhearth_craft.so'

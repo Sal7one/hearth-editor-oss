@@ -14,14 +14,16 @@ import re
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Sal7one/hearth-editor-oss"
-TAG = "v0.1.2-arm64"
-ASSET = "hearth-editor-v0.1.2-arm64-release.apk"
-SHA256 = "26a36a2d3c30f1abd71ac8805edf26e0ae5fc2124b13edbcca35131911076356"
+TAG = "v0.1.4-arm64"
+ASSET = "hearth-editor-v0.1.4-arm64-release.apk"
+SHA256 = "22a10c0970bd6a2e4e6c212f085f1b2c7b6c504d2ce8d3a88c5f9fef67216f3e"
+SOURCE_REVISION = "0229650a921fbbcc4b786262fbbf938b5af4a3a4"
 WORK = ROOT / ".gradle/github"
 NATIVE = ROOT / "backends/craft-native"
 MODELS = ROOT / "core-ai-models/src/main/kotlin/dev/hearth/core/ai/models"
@@ -117,6 +119,8 @@ def release_library(with_d3=False):
     if not apk.is_file():
         raise SystemExit(f"Missing pinned release APK at {apk}")
     verify(apk)
+    # The prebuilt engine comes from the release tag even when compiling a newer checkout.
+    run(sys.executable, ROOT / "scripts/check-android-apk.py", apk, SOURCE_REVISION)
     with zipfile.ZipFile(apk) as archive:
         if with_d3:
             extract_d3(archive)
@@ -187,7 +191,7 @@ def main():
     args = parser.parse_args()
     generate_bindings(release_library(args.with_d3))
     init = write_init(args.with_d3)
-    print(f"Debug only. Using the Craft binary from {TAG}. Rust sources are unverified.", flush=True)
+    print(f"Debug only. Using the Craft binary from {TAG}. Engine sources are not compiled in this build.", flush=True)
     if args.with_d3:
         print("Experimental ARM64 D3 runtime enabled. Install model weights separately.", flush=True)
     run(ROOT / "gradlew", "-I", init, "-x", ":core-craft:buildCraftNative",

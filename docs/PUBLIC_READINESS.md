@@ -10,11 +10,11 @@ This is a **private preparation repository**. GitHub hosts the signed APKs for r
 
 ## Before making the source public
 
-1. Review the [engine reconstructions](../backends/craft/README.md#source-provenance) and verify the [full source build](../.github/workflows/android-source.yml) on the proposed commit. The 0.1.2 APK used historical merge objects. The 0.1.3 release uses reconstructed sources and 0.1.4 builds the upgraded Android forks from source.
+1. Review the [engine reconstructions](../backends/craft/README.md#source-provenance) and verify the [full source build](../.github/workflows/android-source.yml) on the proposed commit. The withdrawn 0.1.2 APK used historical merge objects. The 0.1.3 release uses reconstructed sources and 0.1.4 builds the upgraded Android forks from source.
 2. Complete the [remaining attribution and ownership checks](../THIRD_PARTY_NOTICES.md#review-before-distribution). Check asset usage against the verified attribution files and review legacy code and supplied icon geometry.
 3. Confirm a working [private reporting channel](../SECURITY.md), review the exact proposed history, verify all retained media and repeat scans. Recheck the [host dependency advisory](validation.md#dependency-scope).
 4. Review enabled GitHub Actions, repository metadata, issues, tags and any attached artifacts immediately before changing visibility.
 
 ## Before distributing a binary
 
-Record the exact source, configuration, dependency inventory, signing certificate fingerprint and APK digest. Review codec build flags, binary licenses, downloadable models and corresponding sources. Verify ARM64 ABI, Android signing, ZIP and ELF alignment, foreground services and startup. On a physical phone, check project recovery, linked audio, long playback, photo and video export, offline inference and authenticated provider calls using approved test inputs.
+Follow the [redistribution checklist](REDISTRIBUTION.md), including the separate reviews for the 0.1.3 and 0.1.4 downloads. Record the exact source, configuration, dependency inventory, signing certificate fingerprint and APK digest. Review codec build flags, binary licenses, downloadable models and corresponding sources. Verify ARM64 ABI, Android signing, ZIP and ELF alignment, foreground services and startup. On a physical phone, check project recovery, linked audio, long playback, photo and video export, offline inference and authenticated provider calls using approved test inputs.

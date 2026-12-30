@@ -15,7 +15,7 @@ val craftSources = (JsonSlurper().parseText(craftLock.get()) as Map<*, *>)["sour
 fun craftRevision(id: String): String {
     val source = craftSources.filterIsInstance<Map<*, *>>().single { it["id"] == id }
     // Report the source revision of the library that actually shipped in this variant.
-    val key = if (project.extra.has("hearthPinnedCraft")) "release012Revision" else "revision"
+    val key = if (project.extra.has("hearthPinnedCraft")) "release014Revision" else "revision"
     val revision = source[key] as String
     require(revision.matches(Regex("[0-9a-f]{40}")))
     return "\"$revision\""
@@ -72,7 +72,7 @@ val releaseNotices by tasks.registering(Sync::class) {
     into(releaseNoticesDir)
     into("notices/hearth") {
         from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))
-        from(rootProject.file("third_party/notices")) { include("*.txt") }
+        from(rootProject.file("third_party/notices")) { include("**/*.txt", "**/*.tsv", "**/*.md", "**/*.LICENSE") }
     }
 }
 
@@ -84,8 +84,8 @@ android {
         applicationId = "com.sal7one.heartheditor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.1.4"
+        versionCode = 6
+        versionName = "0.1.5-rc1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PHOTOCRAFT_REVISION", craftRevision("photocraft"))
         buildConfigField("String", "FILMCRAFT_REVISION", craftRevision("filmcraft"))
@@ -154,7 +154,17 @@ android {
     }
 }
 
-tasks.configureEach { if (name == "preReleaseBuild") dependsOn(releaseNotices) }
+val verifyReleaseNotices by tasks.registering(Exec::class) {
+    dependsOn("packageRelease")
+    commandLine(
+        "python3", rootProject.file("scripts/check-release-notices.py"),
+        "--apk-dir", layout.buildDirectory.dir("outputs/apk/release").get().asFile,
+    )
+}
+tasks.configureEach {
+    if (name == "preReleaseBuild") dependsOn(releaseNotices)
+    if (name == "assembleRelease") dependsOn(verifyReleaseNotices)
+}
 if (stagedFfmpeg != null) tasks.named("preBuild") { dependsOn(stagedFfmpeg) }
 
 dependencies {

@@ -26,7 +26,7 @@ jobs:
     env:
       CARGO_BUILD_JOBS: 2
       GIT_TERMINAL_PROMPT: '0'
-      RUST_VERSION: ${{ inputs.from_source && '1.99.0' || '1.90.0' }}
+      RUST_VERSION: '1.99.0'
     defaults:
       run:
         shell: bash
@@ -63,15 +63,15 @@ jobs:
             'platforms;android-36' 'build-tools;35.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
           rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-linux-android
           echo "RUSTUP_TOOLCHAIN=$RUST_VERSION" >> "$GITHUB_ENV"
-      - name: Download the original engine package from this repository
+      - name: Download the signed 0.1.4 engine package from this repository
         if: "!inputs.from_source && github.repository == 'Sal7one/hearth-editor-oss'"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.1.2-arm64 --repo Sal7one/hearth-editor-oss \
-            --pattern hearth-editor-v0.1.2-arm64-release.apk --output "$RUNNER_TEMP/hearth.apk"
+          gh release download v0.1.4-arm64 --repo Sal7one/hearth-editor-oss \
+            --pattern hearth-editor-v0.1.4-arm64-release.apk --output "$RUNNER_TEMP/hearth.apk"
           echo "HEARTH_PINNED_APK=$RUNNER_TEMP/hearth.apk" >> "$GITHUB_ENV"
-      - name: Verify the package and generate bindings for prebuilt Craft and D3
+      - name: Verify SHA-256, release revision and ARM64 libraries, then generate bindings
         if: "!inputs.from_source"
         run: python3 scripts/prepare-pinned-release.py
       - name: Prepare locked native dependencies and D3 source
@@ -119,5 +119,11 @@ jobs:
           apk=app/build/outputs/apk/release/app-release-unsigned.apk
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$apk"
           python3 scripts/check-android-apk.py "$apk" "$GITHUB_SHA"
+          python3 scripts/check-android-dependencies.py
+          python3 scripts/check-release-notices.py --apk "$apk"
+          if [[ "${{ inputs.from_source }}" == true ]]; then
+            python3 scripts/engine-asset-notices.py --apk "$apk"
+            python3 scripts/rust-licenses.py --check --mpl-archive "$RUNNER_TEMP/hearth-mpl-source.zip"
+          fi
           sha256sum "$apk"
           echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
