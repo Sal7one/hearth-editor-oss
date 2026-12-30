@@ -194,6 +194,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
     private val publicationJournalLock = Any()
     private val publicationJournals = mutableMapOf<String, CraftPublicationJournal>()
     private val activePublicationProjects = mutableSetOf<String>()
+    private val playbackHost = CraftPlaybackHost()
     private var playback: Job? = null
     private data class PlaybackSource(val session: String, val sequence: String, val revision: String)
     private var replayFrames: Pair<PlaybackSource, PlaybackFrames<android.graphics.Bitmap>>? = null
@@ -6913,6 +6914,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
 
     private fun seek(time: Long, preserveError: Boolean = false, completion: PlaybackCompletion? = null,
         playAfterSeek: Boolean = false) {
+        val playSession = if (playAfterSeek) playbackHost.session else null
         playbackCompletion = null
         cancelPreviewWork()
         val ticket = ++generation
@@ -6947,7 +6949,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
                 token?.close()
                 if (ticket == generation) edit { copy(previewBusy = false) }
             }
-            if (playAfterSeek && ticket == generation && _state.value?.timelineSeekReady == true &&
+            if (playbackHost.canPlay(playSession) && ticket == generation && _state.value?.timelineSeekReady == true &&
                 !_assistantVisible.value && playback?.isActive != true) togglePlayback(explicitSeek = true)
         }
     }
@@ -8023,8 +8025,11 @@ internal class CraftViewModel(application: Application, private val saved: Saved
         return true
     }
 
-    /** Stop foreground audio without interrupting exports or unrelated editing work. */
-    fun onHostStopped() {
+    fun onHostStarted() = playbackHost.onStart()
+
+    /** Persist on every stop, but keep playback and focus across activity recreation. */
+    fun onHostStopped(changingConfigurations: Boolean) {
+        playbackHost.onStop(changingConfigurations)
         // Persist ALL active workspace drafts (Draw/Sketch/Pen/Shapes/Text/Heal/Adjust/Filters/Crop)
         // AND any active/paused SVG trace checkpoint to disk immediately when leaving the app.
         val currentState = _state.value
@@ -8087,7 +8092,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
         assistantWarmJob?.cancel()
         assistantDecision.release()
         if (gainAuditionJob != null || gainAuditionReceipt != null || audioTrackAuditionReceipt != null || audioFadeAuditionReceipt != null) stopGainAudition()
-        if (playback?.isActive == true) {
+        if (!playbackHost.canPlay() && playback?.isActive == true) {
             stopPlayback()
             _state.value?.time?.let { seek(it) }
         }
@@ -8100,7 +8105,7 @@ internal class CraftViewModel(application: Application, private val saved: Saved
             return
         }
         val s = _state.value ?: return
-        if (s.busy || s.previewBusy || !s.timelineSeekReady || draftCount() != 0 || s.duration <= 0) return
+        if (!playbackHost.canPlay() || s.busy || s.previewBusy || !s.timelineSeekReady || draftCount() != 0 || s.duration <= 0) return
         val native = engine ?: return
         val session = nativeSessionId ?: return
         val projectId = project?.id ?: return

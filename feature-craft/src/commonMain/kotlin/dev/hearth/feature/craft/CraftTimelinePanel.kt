@@ -49,7 +49,7 @@ import kotlinx.serialization.json.*
 private const val TICKS = 254_016_000_000L
 
 /** Shared facts for the strip and the clip panel. */
-private class TimelineFacts(state: CraftWorkspaceState) {
+internal class TimelineFacts(state: CraftWorkspaceState) {
     val selected = state.clips.firstOrNull { it.selected }
     val editable = craftTimelineCanEdit(state.busy, state.playing, state.draftCount) && !state.previewBusy
     val clipId = selected?.id?.toLongOrNull()?.takeIf { it > 0 }
@@ -69,6 +69,8 @@ internal fun CraftTimelineStrip(
     onSound: () -> Unit,
     onTools: () -> Unit,
     inspectorOpen: Boolean = false,
+    focused: Boolean = false,
+    onTogglePlayer: () -> Unit,
 ) {
     var zoom by rememberSaveable(state.projectId, state.activeVideoSequenceId) { mutableFloatStateOf(1f) }
     var snapping by rememberSaveable(state.projectId) { mutableStateOf(true) }
@@ -79,26 +81,7 @@ internal fun CraftTimelineStrip(
     val facts = remember(state.clips, state.busy, state.playing, state.draftCount, state.previewBusy) {
         TimelineFacts(state)
     }
-    val selected = facts.selected
-    val clipId = facts.clipId
-    val frame = state.videoTransitionContext?.takeIf { it.revision == state.revision }?.ticksPerFrame
-    val razor = remember(state.tools) { state.tools.firstOrNull { it.id == "timeline.razor" } }
-    val canSplit =
-        facts.editable && selected != null &&
-            clipId != null &&
-            selected.trackLocked == false &&
-            razor?.enabled == true &&
-            razor.previewable &&
-            canSplitLinkedClips(selected, state.clips, state.time) &&
-            craftTimelineCanSplitAtRate(
-                facts.editable,
-                state.previewBusy,
-                state.timelineSeekReady,
-                selected.start,
-                selected.duration,
-                state.time,
-                frame,
-            )
+    val frame = state.videoTransitionContext?.takeIf { it.revision == state.revision }?.ticksPerFrame?.takeIf { it > 0 }
     Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         var navigator by remember(state.projectId, state.activeVideoSequenceId, state.revision) { mutableStateOf(false) }
         val canStep = facts.editable && state.timelineSeekReady && state.duration > 0
@@ -111,7 +94,9 @@ internal fun CraftTimelineStrip(
         }
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val showZoom = maxWidth >= 364.dp && LocalDensity.current.fontScale <= 1.25f
+                val center = maxWidth >= 540.dp || (focused && maxWidth >= 410.dp)
+                val skip = frame != null && (maxWidth >= 634.dp || (focused && maxWidth >= 476.dp))
+                val showZoom = maxWidth >= 364.dp && LocalDensity.current.fontScale <= 1.25f || center
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 46.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -134,6 +119,11 @@ internal fun CraftTimelineStrip(
                                 Modifier.size(14.dp), HearthColors.ember)
                         }
                     }
+                    if (skip) HearthIconButton(
+                        HearthIconName.FirstFrame, state.text("First frame", "الإطار الأول", "第一帧"),
+                        { onAction(CraftAction.Seek(0)) }, Modifier.hearthTag("craft.video.first"),
+                        enabled = canStep && state.time > 0,
+                    )
                     if (frame != null) TimelineFrameButton(state, frame, false, canStep, onAction)
                     HearthIconButton(
                         if (state.playing) HearthIconName.Pause else HearthIconName.Play,
@@ -144,27 +134,50 @@ internal fun CraftTimelineStrip(
                         emphasized = true,
                     )
                     if (frame != null) TimelineFrameButton(state, frame, true, canStep, onAction)
-                    if (state.duration > 0) {
+                    if (skip && frame != null) {
+                        val last = (state.duration - 1).coerceAtLeast(0) / frame * frame
                         HearthIconButton(
-                            HearthIconName.Snap, state.text("Snap", "التقاط", "吸附"),
-                            { snapping = !snapping }, Modifier.hearthTag("craft.video.snap"), selected = snapping,
+                            HearthIconName.LastFrame, state.text("Last frame", "الإطار الأخير", "最后一帧"),
+                            { onAction(CraftAction.Seek(last)) }, Modifier.hearthTag("craft.video.last"),
+                            enabled = canStep && state.time < last,
                         )
-                        if (showZoom) {
-                            val next = timelineZoomLevels.firstOrNull { it > zoom && it <= zoomLimit }?.toFloat() ?: 1f
-                            val label = if (next == 1f) state.text("Fit timeline", "ملاءمة الخط الزمني", "适应时间线")
-                                else state.text("Zoom to ${next.toInt()}×", "تكبير ${next.toInt()}×", "缩放至 ${next.toInt()}×")
-                            Box(
-                                Modifier.size(44.dp).background(HearthColors.surface2, HearthShapes.pill)
-                                    .hearthTag("craft.video.zoom").clickable(role = Role.Button, onClickLabel = label) { zoomTo(next) },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                val tenths = (zoom * 10).roundToInt()
-                                val factor = if (tenths % 10 == 0) "${tenths / 10}" else "${tenths / 10}.${tenths % 10}"
-                                Text("$factor×", style = HearthType.label, color = if (zoom > 1f) HearthColors.ember else HearthColors.textPrimary)
-                            }
-                        }
                     }
-                    HearthIconButton(HearthIconName.Search, state.text("Tools", "أدوات", "工具"), onTools, enabled = !state.busy)
+                    Row(
+                        if (center) Modifier.weight(1f) else Modifier,
+                        horizontalArrangement = Arrangement.spacedBy(if (this@BoxWithConstraints.maxWidth >= 344.dp) 4.dp else 0.dp, Alignment.End),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (!focused) {
+                            if (state.duration > 0) {
+                                HearthIconButton(
+                                    HearthIconName.Snap, state.text("Snap", "التقاط", "吸附"),
+                                    { snapping = !snapping }, Modifier.hearthTag("craft.video.snap"), selected = snapping,
+                                )
+                                if (showZoom) {
+                                    val next = timelineZoomLevels.firstOrNull { it > zoom && it <= zoomLimit }?.toFloat() ?: 1f
+                                    val label = if (next == 1f) state.text("Fit timeline", "ملاءمة الخط الزمني", "适应时间线")
+                                        else state.text("Zoom to ${next.toInt()}×", "تكبير ${next.toInt()}×", "缩放至 ${next.toInt()}×")
+                                    Box(
+                                        Modifier.size(44.dp).background(HearthColors.surface2, HearthShapes.pill)
+                                            .hearthTag("craft.video.zoom").clickable(role = Role.Button, onClickLabel = label) { zoomTo(next) },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        val tenths = (zoom * 10).roundToInt()
+                                        val factor = if (tenths % 10 == 0) "${tenths / 10}" else "${tenths / 10}.${tenths % 10}"
+                                        Text("$factor×", style = HearthType.label, color = if (zoom > 1f) HearthColors.ember else HearthColors.textPrimary)
+                                    }
+                                }
+                            }
+                            HearthIconButton(HearthIconName.Search, state.text("Tools", "أدوات", "工具"), onTools, enabled = !state.busy)
+                        }
+                        if (center || focused) HearthIconButton(
+                            if (focused) HearthIconName.Close else HearthIconName.Resize,
+                            if (focused) state.text("Return to editor", "العودة للمحرر", "返回编辑器")
+                            else state.text("Expand player", "توسيع المشغل", "放大播放器"),
+                            onTogglePlayer, Modifier.hearthTag("craft.video.player.toggle"),
+                            enabled = focused || !state.busy && state.duration > 0 && state.draftCount == 0,
+                        )
+                    }
                 }
             }
         }
@@ -175,7 +188,21 @@ internal fun CraftTimelineStrip(
                 onSeek = { navigator = false; onAction(CraftAction.Seek(it)) },
             )
         }
-        if (state.duration > 0) {
+        if (focused && state.duration > 0) {
+            val canSeek = craftTimelineCanSeek(state.busy, state.playing, state.draftCount) &&
+                state.videoParameterDrafts.isEmpty() && state.stagedTools.none { it in lockedSeekTools }
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Canvas(Modifier.fillMaxWidth().height(36.dp)
+                    .timelineRuler(state, playhead, canSeek, frame, emptyList(), marker, onAction)) {
+                    val progress = ((marker.value ?: playhead.value).toDouble() / state.duration).coerceIn(0.0, 1.0)
+                    val x = size.width * progress.toFloat()
+                    val y = size.height / 2
+                    drawLine(HearthColors.line, Offset(0f, y), Offset(size.width, y), 3.dp.toPx())
+                    drawLine(HearthColors.ember, Offset(0f, y), Offset(x, y), 3.dp.toPx())
+                    drawCircle(HearthColors.ember, 6.dp.toPx(), Offset(x, y))
+                }
+            }
+        } else if (state.duration > 0) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 CraftTimelineTracks(
                     state, playhead, zoom, scroll, trackHeight, onAction, frame, snapping, marker, pendingOffset,
@@ -189,48 +216,7 @@ internal fun CraftTimelineStrip(
                 color = HearthColors.textSecondary,
             )
         }
-        if (!inspectorOpen) Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val audio = selected?.track?.startsWith("A") == true
-            val canOpen = !state.busy && !state.playing
-            if (selected != null) {
-                HearthChoiceChip(
-                    if (audio) state.text("Clip", "المقطع", "剪辑") else state.text("Trim", "قص", "修剪"),
-                    false, { onCut(CraftCutPage.TRIM) }, enabled = canOpen,
-                )
-                HearthChoiceChip(state.text("Split", "تقسيم", "分割"), false, {
-                    val params = buildJsonObject {
-                        put("clip", requireNotNull(clipId))
-                        put("time", state.time)
-                    }
-                    onAction(CraftAction.Gesture("timeline.razor", params.toString()))
-                }, enabled = canSplit)
-                if (audio) {
-                    HearthChoiceChip(state.dockName(CraftDockItem.AUDIO), false, onSound, enabled = canOpen)
-                } else if (selected.track.startsWith("V")) {
-                    listOf(
-                        CraftCutPage.TRANSFORM to state.text("Transform", "التحويل", "变换"),
-                        CraftCutPage.TIMING to state.text("Speed", "السرعة", "速度"),
-                        CraftCutPage.CLIP to state.text("Transition", "انتقال", "转场"),
-                        CraftCutPage.MOVE to state.text("Move", "نقل", "移动"),
-                    ).forEach { (page, label) ->
-                        HearthChoiceChip(label, false, { onCut(page) }, enabled = canOpen)
-                    }
-                    if (facts.editable && state.canDuplicateVideo(craftVideoDuplicatePlan(state.videoMoveContext, state.revision, state.clips, state.time))) {
-                        HearthChoiceChip(state.text("Duplicate", "تكرار", "复制"), false, { onAction(CraftAction.StageVideoDuplicate) })
-                    }
-                }
-            }
-            HearthChoiceChip(state.text("Add media", "إضافة", "添加媒体"), false,
-                { onAction(CraftAction.AddMedia) }, enabled = facts.editable)
-            if (state.duration > 0) {
-                HearthChoiceChip(state.text("Launch video", "فيديو إطلاق", "发布短片"), false,
-                    { onAction(CraftAction.OpenLaunchVideo) }, enabled = facts.editable && state.timelineSeekReady)
-            }
-        }
+        if (!inspectorOpen && !focused) CraftVideoShortcuts(state, onAction, onCut, onSound)
         if (state.duration > 0 && !state.timelineSeekReady && !state.previewBusy &&
             !state.busy && !state.playing && state.draftCount == 0
         ) {
@@ -468,7 +454,7 @@ private fun CraftTimelineTracks(
     offsetRequest: MutableState<Float?>,
     onZoom: (Float) -> Unit,
 ) {
-    val trackScroll = rememberScrollState()
+    val trackScroll = key(state.projectId, state.activeVideoSequenceId) { rememberScrollState() }
     // Picture tracks on top, the highest first; sound tracks below, as in other video editors.
     val tracks = remember(state.clips) {
         state.clips.groupBy { it.track }.entries.sortedWith(compareBy(
@@ -477,15 +463,7 @@ private fun CraftTimelineTracks(
         ))
     }
     val selectedTrack = remember(tracks) { tracks.indexOfFirst { (_, clips) -> clips.any { it.selected } } }
-    val rowHeightPx = with(LocalDensity.current) { 44.dp.roundToPx() }
-    val visibleHeightPx = with(LocalDensity.current) { trackHeight.roundToPx() }
-    LaunchedEffect(selectedTrack, visibleHeightPx) {
-        if (selectedTrack < 0) return@LaunchedEffect
-        val start = selectedTrack * rowHeightPx
-        val end = start + rowHeightPx
-        if (start < trackScroll.value) trackScroll.scrollTo(start)
-        else if (end > trackScroll.value + visibleHeightPx) trackScroll.scrollTo((end - visibleHeightPx).coerceAtLeast(0))
-    }
+    val selectedClip = remember(tracks) { tracks.getOrNull(selectedTrack)?.value?.firstOrNull { it.selected }?.id }
     val canSeek = craftTimelineCanSeek(state.busy, state.playing, state.draftCount) && state.videoParameterDrafts.isEmpty() &&
         state.stagedTools.none { it in lockedSeekTools }
     val audioFade = state.audioFadeContext?.takeIf { state.canDragAudioFade(it) }
@@ -548,6 +526,21 @@ private fun CraftTimelineTracks(
             .background(HearthColors.surface1, HearthShapes.field)
             .padding(vertical = 6.dp)
     ) {
+        val density = LocalDensity.current
+        val rulerHeight = 40.dp
+        // The ruler stays above the scrolling lanes. Measure in whole pixels so the selected
+        // track, strip requests and actual row positions agree even at fractional densities.
+        val visibleHeightPx = with(density) {
+            minOf(trackHeight.roundToPx(), constraints.maxHeight - rulerHeight.roundToPx()).coerceAtLeast(0)
+        }
+        val rowHeightPx = with(density) {
+            timelineLaneHeightPx(visibleHeightPx, tracks.size, 48.dp.roundToPx(), 88.dp.roundToPx())
+        }
+        val rowHeight = with(density) { rowHeightPx.toDp() }
+        LaunchedEffect(trackScroll, selectedTrack, selectedClip, visibleHeightPx, rowHeightPx) {
+            val target = timelineTrackScroll(selectedTrack, trackScroll.value, rowHeightPx, visibleHeightPx)
+            if (target != trackScroll.value) trackScroll.scrollTo(target)
+        }
         val boundedZoom = zoom.coerceAtMost(timelineZoomLimit(constraints.maxWidth).toFloat())
         if (boundedZoom != zoom) LaunchedEffect(boundedZoom) {
             pendingOffset = null
@@ -578,7 +571,7 @@ private fun CraftTimelineTracks(
         val minTicks = with(LocalDensity.current) { timelineTouchTicks(32.dp.toPx(), pixels, state.duration) }
         val rows = remember(tracks) { tracks.map { it.value } }
         val allowed = state.timelineStripsAllowed()
-        val visible by remember(rows, duration, pixels, viewport, minTicks, visibleHeightPx, rowHeightPx, allowed) {
+        val visible by remember(scroll, trackScroll, rows, duration, pixels, viewport, minTicks, visibleHeightPx, rowHeightPx, allowed) {
             derivedStateOf {
                 if (!allowed || scroll.isScrollInProgress || trackScroll.isScrollInProgress) emptyList()
                 else timelineStripTargets(
@@ -602,7 +595,7 @@ private fun CraftTimelineTracks(
         val editable = craftTimelineCanEdit(state.busy, state.playing, state.draftCount) && !state.previewBusy
         Column(Modifier.fillMaxWidth().horizontalScroll(scroll)) {
             Box(
-                Modifier.width(railWidth).height(40.dp)
+                Modifier.width(railWidth).height(rulerHeight)
                     .timelineRuler(state, time, canSeek, frame, magnets, marker, onAction)
             ) {
                 TimelineRulerMarks(railWidth, duration, magnets, window)
@@ -611,10 +604,13 @@ private fun CraftTimelineTracks(
                 lanes.forEach { clips ->
                     Box(
                         Modifier.width(railWidth)
-                            .height(44.dp)
+                            .height(rowHeight)
                             .background(HearthColors.surface2, HearthShapes.clip)
                     ) {
-                        TimelineClipRow(clips, railWidth, state.timelineStrips, trim?.clipId, editable, dispatch, window)
+                        TimelineClipRow(
+                            clips, railWidth, state.timelineStrips, trim?.clipId ?: audioFade?.track?.clipId,
+                            editable, dispatch, window,
+                        )
                         if (trimPreview != null || audioFade != null || trim != null) {
                             for (item in clips) {
                                 val clip = item.clip
@@ -729,13 +725,13 @@ private fun CraftWorkspaceState.timelineItem(clip: CraftClip): TimelineClipItem?
 @Composable
 private fun TimelineClipRow(
     clips: List<TimelineClipItem>, railWidth: Dp, strips: Map<String, ImageBitmap>,
-    trimId: String?, editable: Boolean, dispatch: State<(CraftAction) -> Unit>, window: CraftTimelineInterval,
+    handleId: String?, editable: Boolean, dispatch: State<(CraftAction) -> Unit>, window: CraftTimelineInterval,
 ) {
     val haptic = LocalHapticFeedback.current
     for (item in clips) {
         if (item.interval.end <= window.start || item.interval.start >= window.end) continue
         key(item.clip.id) {
-            TimelineClip(item, railWidth, strips[item.clip.id], trimId, editable) {
+            TimelineClip(item, railWidth, strips[item.clip.id], handleId, editable, window) {
                 haptic.hearthTick()
                 dispatch.value(CraftAction.SelectClip(item.clip.id))
             }
@@ -745,7 +741,8 @@ private fun TimelineClipRow(
 
 @Composable
 private fun TimelineClip(
-    item: TimelineClipItem, railWidth: Dp, strip: ImageBitmap?, trimId: String?, editable: Boolean, selectClip: () -> Unit,
+    item: TimelineClipItem, railWidth: Dp, strip: ImageBitmap?, handleId: String?, editable: Boolean,
+    window: CraftTimelineInterval, selectClip: () -> Unit,
 ) {
     val clip = item.clip
     val interval = item.interval
@@ -785,7 +782,7 @@ private fun TimelineClip(
     ) {
         TimelineClipContent(
             item.title,
-            strip, isAudio, trimId == clip.id && width >= 112.dp,
+            strip, isAudio, handleId == clip.id && width >= 112.dp, interval, window,
         )
     }
 }

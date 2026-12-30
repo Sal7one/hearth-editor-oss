@@ -81,6 +81,8 @@ enum class HearthIconName {
     Filter,
     Help,
     Compare,
+    FirstFrame,
+    LastFrame,
     NudgeLeft,
     NudgeRight,
     NudgeUp,
@@ -203,6 +205,8 @@ object HearthIcons {
                 HearthIconName.Filter -> "M3 4h18l-7 8v8l-4 2V12Z"
                 HearthIconName.Help -> "$circle M9 8a3 3 0 0 1 6 0c0 3-3 2-3 5M12 17h.01"
                 HearthIconName.Compare -> "M3 5h7v14H3ZM14 5h7v14h-7ZM12 3v18"
+                HearthIconName.FirstFrame -> "M4 5v14M19 5L8 12l11 7Z"
+                HearthIconName.LastFrame -> "M20 5v14M5 5l11 7-11 7Z"
                 HearthIconName.NudgeLeft -> "M20 12H4M10 6l-6 6 6 6"
                 HearthIconName.NudgeRight -> "M4 12h16M14 6l6 6-6 6"
                 HearthIconName.NudgeUp -> "M12 20V4M6 10l6-6 6 6"

@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -58,6 +59,7 @@ internal fun CraftVideoWorkspaceScreen(
     onRankTimelinePanels: ((CraftTimelinePanelOfferBasis) -> Unit)?,
     onTimelinePanelContextChanged: ((CraftTimelinePanelOfferBasis?) -> Unit)?,
     timelinePanelSuggestionsEnabled: Boolean,
+    side: Boolean,
 ) {
     val playhead = rememberUpdatedState(state.time)
     val picture = rememberUpdatedState(state.image)
@@ -72,7 +74,7 @@ internal fun CraftVideoWorkspaceScreen(
     } else state
     CraftVideoWorkspaceContent(
         controls, playhead, picture, onAction, modifier, onAssistant, handleBack,
-        timelinePanelRanking, onRankTimelinePanels, onTimelinePanelContextChanged, timelinePanelSuggestionsEnabled,
+        timelinePanelRanking, onRankTimelinePanels, onTimelinePanelContextChanged, timelinePanelSuggestionsEnabled, side,
     )
 }
 
@@ -113,6 +115,7 @@ private fun CraftVideoWorkspaceContent(
     onRankTimelinePanels: ((CraftTimelinePanelOfferBasis) -> Unit)?,
     onTimelinePanelContextChanged: ((CraftTimelinePanelOfferBasis?) -> Unit)?,
     timelinePanelSuggestionsEnabled: Boolean,
+    side: Boolean,
 ) {
     var area by rememberSaveable(state.projectId) { mutableStateOf(CraftDockItem.CLIP) }
     var cutPage by rememberSaveable(state.projectId) { mutableStateOf<CraftCutPage?>(null) }
@@ -123,6 +126,7 @@ private fun CraftVideoWorkspaceContent(
     var toolPicker by rememberSaveable(state.projectId) { mutableStateOf(false) }
     var exportConfirmation by rememberSaveable(state.projectId) { mutableStateOf(false) }
     var landscapeShare by rememberSaveable(state.projectId) { mutableFloatStateOf(VIDEO_MONITOR_SHARE) }
+    var playerOnly by rememberSaveable(state.projectId) { mutableStateOf(false) }
     var pointerDown by remember { mutableStateOf(false) }
     var positionClip by remember(state.projectId) { mutableStateOf<String?>(null) }
     val saveableState = rememberSaveableStateHolder()
@@ -157,12 +161,12 @@ private fun CraftVideoWorkspaceContent(
         onAction(CraftAction.SelectTool(id))
     }
 
-    fun offerBasis() = if (timelinePanelSuggestionsEnabled && area == CraftDockItem.CLIP &&
+    fun offerBasis() = if (!playerOnly && timelinePanelSuggestionsEnabled && area == CraftDockItem.CLIP &&
         !cutOpen && !commandOpen && !toolPicker && !exportConfirmation
     ) craftTimelinePanelOfferBasis(latestWorkspace) else null
 
     val basis = remember(
-        timelinePanelSuggestionsEnabled, area, cutOpen, commandOpen, toolPicker, exportConfirmation,
+        playerOnly, timelinePanelSuggestionsEnabled, area, cutOpen, commandOpen, toolPicker, exportConfirmation,
         state.projectId, state.revision, state.panel, state.selectedTool, state.busy, state.playing,
         state.previewBusy, state.timelineSeekReady, state.gainAuditionActive, state.exportActive,
         state.draftCount, state.stagedTools, state.activeVideoSequenceId, state.clips, state.time,
@@ -179,13 +183,40 @@ private fun CraftVideoWorkspaceContent(
     LaunchedEffect(basis, proposedPanels, pointerDown) {
         if (!pointerDown) shownPanels = proposedPanels
     }
+    // Keep the ruler at the same y coordinate while decoding a still, stepping
+    // or playing. Never keep an actionable offer or trigger a model on stale data.
+    var previousSuggestions by remember(
+        state.projectId, state.activeVideoSequenceId, state.revision, pane, state.clips.firstOrNull { it.selected }?.id,
+    ) { mutableStateOf(emptyList<CraftTimelinePanelId>()) }
+    val transient = state.playing || state.previewBusy || !state.timelineSeekReady
+    val visiblePanels = if (basis == null && transient && timelinePanelSuggestionsEnabled) previousSuggestions else shownPanels
+    SideEffect {
+        if (!transient || basis != null) previousSuggestions = shownPanels
+    }
     LaunchedEffect(basis) { latestContextCallback?.invoke(basis) }
     DisposableEffect(Unit) { onDispose { latestContextCallback?.invoke(null) } }
 
     fun closeInspector() {
         if (commandOpen) showArea(area, cutPage) else showArea(CraftDockItem.CLIP)
     }
+    fun dockOpen(item: CraftDockItem) {
+        pauseForEditing()
+        if (item == CraftDockItem.LAYERS) mediaPicker = true
+        else if (item == area && item != CraftDockItem.CLIP) showArea(CraftDockItem.CLIP)
+        else showArea(item)
+    }
+    fun shortcut(page: CraftCutPage) {
+        cutSession++
+        openCut(page)
+    }
+    fun timelineAction(event: CraftAction) {
+        if (event == CraftAction.AddMedia) mediaPicker = true else onAction(event)
+    }
     fun back() {
+        if (playerOnly) {
+            playerOnly = false
+            return
+        }
         if (latestWorkspace.busy) return
         when {
             latestWorkspace.panel == CraftPanel.EXPORT ->
@@ -202,6 +233,18 @@ private fun CraftVideoWorkspaceContent(
             CraftExportScreen(state, onAction, ::back, modifier)
         } else saveableState.SaveableStateProvider("video-export:${state.projectId}:${state.activeVideoSequenceId}") {
             CraftExportScreen(state, onAction, ::back, modifier)
+        }
+        return
+    }
+    // Reuse the editor clock, picture and actions. Changing the view never toggles playback.
+    if (playerOnly) {
+        HearthScaffold(modifier.hearthTag("craft.video.player")) {
+            CraftWorkspaceStatus(state, onAction)
+            CraftVideoMonitor(state, picture, onAction, Modifier.weight(1f).fillMaxWidth(), videoPositionClip = null)
+            CraftTimelineStrip(
+                state, playhead, onAction, 0.dp, ::shortcut, {}, {}, inspectorOpen = true, focused = true,
+                onTogglePlayer = { playerOnly = false },
+            )
         }
         return
     }
@@ -232,9 +275,9 @@ private fun CraftVideoWorkspaceContent(
                 // would move the ruler under the user's finger during a drag.
                 if (state.draftCount > 0 || state.busy) {
                     CraftDraftBar(state, onAction)
-                } else if (basis != null && shownPanels.isNotEmpty() && onRankTimelinePanels != null) {
+                } else if (visiblePanels.isNotEmpty() && onRankTimelinePanels != null) {
                     CraftPanelSuggestionsStrip(
-                        state, shownPanels, tagPrefix = "craft.video",
+                        state, visiblePanels, tagPrefix = "craft.video", enabled = basis != null,
                         label = { panel ->
                             when (panel) {
                                 CraftTimelinePanelId.TRIM -> state.text("Trim", "قص", "修剪")
@@ -245,7 +288,7 @@ private fun CraftVideoWorkspaceContent(
                         },
                         rankingPending = ranking?.pending == true,
                         onChoose = { panel ->
-                            if (offerBasis() == basis && panel in basis.candidates) {
+                            if (basis != null && offerBasis() == basis && panel in basis.candidates) {
                                 when (panel) {
                                     CraftTimelinePanelId.TRIM -> openCut(CraftCutPage.TRIM)
                                     CraftTimelinePanelId.LOOK -> showArea(CraftDockItem.EFFECTS)
@@ -254,104 +297,132 @@ private fun CraftVideoWorkspaceContent(
                                 }
                             }
                         },
-                        onRank = onRankTimelinePanels.takeIf { basis.candidates.size > 1 }?.let { rank ->
-                            { if (offerBasis() == basis) rank(basis) }
+                        onRank = basis?.takeIf { it.candidates.size > 1 }?.let { current ->
+                            { if (offerBasis() == current) onRankTimelinePanels(current) }
                         },
                     )
                 }
-                CraftToolDock(
-                    state,
-                    craftVideoDock,
-                    area,
-                    onOpen = { item ->
-                        pauseForEditing()
-                        if (item == CraftDockItem.LAYERS) mediaPicker = true
-                        else if (item == area && item != CraftDockItem.CLIP) showArea(CraftDockItem.CLIP)
-                        else showArea(item)
-                    },
-                )
+                if (!side) CraftToolDock(state, craftVideoDock, area, onOpen = ::dockOpen)
             },
         ) {
             CraftWorkspaceStatus(state, onAction)
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-                val typingTitle = pane == CraftDockItem.TEXT && WindowInsets.ime.getBottom(LocalDensity.current) > 0
-                val landscape = maxWidth >= 600.dp && maxWidth > maxHeight
-                val trackHeight = when {
-                    maxHeight < 370.dp -> 48.dp
-                    pane != null -> 86.dp
-                    else -> (state.clips.map { it.track }.distinct().size * 46).dp.coerceIn(96.dp, minOf(200.dp, maxHeight * .35f))
-                }
-                val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
-                Column(Modifier.fillMaxSize()) {
-                    if (landscape && pane != null) {
-                        val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
-                        Row(Modifier.weight(1f).fillMaxWidth()) {
-                            CraftVideoMonitor(state, picture, onAction, Modifier.weight(landscapeShare).fillMaxHeight(), videoPositionClip = monitorClip)
-                            CraftPreviewDivider(
-                                state, landscapeShare > VIDEO_MONITOR_SHARE, Orientation.Horizontal,
-                                onDrag = { delta -> landscapeShare = (landscapeShare + direction * delta / width).coerceIn(.34f, .72f) },
-                                onToggle = { landscapeShare = if (landscapeShare > VIDEO_MONITOR_SHARE) VIDEO_MONITOR_SHARE else VIDEO_MONITOR_EXPANDED },
-                                Modifier.width(24.dp).fillMaxHeight(),
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
+                    val density = LocalDensity.current
+                    val typingTitle = pane == CraftDockItem.TEXT && WindowInsets.ime.getBottom(density) > 0
+                    val width = with(density) { (maxWidth - 24.dp).toPx().coerceAtLeast(1f) }
+                    val tracks = remember(state.clips) { state.clips.map { it.track }.distinct().size }
+                    val space = videoTrackSpace(maxHeight, tracks, side, pane != null)
+                    var requested by rememberSaveable(state.projectId, side) { mutableFloatStateOf(-1f) }
+                    val trackHeight = space.height(requested)
+                    val inlineExpand = maxWidth < 560.dp
+                    @Composable
+                    fun Monitor(slot: Modifier) {
+                        Box(slot) {
+                            CraftVideoMonitor(state, picture, onAction, Modifier.fillMaxSize(), videoPositionClip = monitorClip)
+                            if (inlineExpand && state.duration > 0 && state.draftCount == 0) HearthIconButton(
+                                HearthIconName.Resize, state.text("Expand player", "توسيع المشغل", "放大播放器"),
+                                { playerOnly = true },
+                                Modifier.align(Alignment.TopEnd).padding(6.dp).hearthTag("craft.video.player.toggle"),
+                                enabled = !state.busy,
                             )
-                            CraftVideoInspector(state, pane, ::closeInspector, onAction, Modifier.weight(1f - landscapeShare).fillMaxHeight(), cutPage, cutSession, ::openCut,
-                                onAssistant, onPositionClip = { positionClip = it }, onTool = ::openCommand)
                         }
-                    } else {
-                        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-                            val maxTrayHeight = if (typingTitle) maxHeight * .46f
-                                else (maxHeight * .58f).coerceAtLeast(128.dp)
-                            Column(Modifier.fillMaxSize()) {
-                                CraftVideoMonitor(state, picture, onAction, Modifier.weight(1f).fillMaxWidth(), videoPositionClip = monitorClip)
-                                val videoPaneFadeIn = hearthMotionSpec<Float>(HearthMotion.standardMillis)
-                                val videoPaneSlideIn = hearthMotionSpec<androidx.compose.ui.unit.IntOffset>(HearthMotion.standardMillis)
-                                val videoPaneFadeOut = hearthMotionSpec<Float>(HearthMotion.quickMillis)
-                                AnimatedVisibility(
-                                    visible = pane != null,
-                                    enter = expandVertically(hearthGentleSpring()) +
-                                        slideInVertically(hearthGentleSpring()) { it / 4 } +
-                                        fadeIn(videoPaneFadeIn),
-                                    exit = shrinkVertically(hearthMotionSpec(HearthMotion.standardMillis)) +
-                                        slideOutVertically(hearthMotionSpec(HearthMotion.standardMillis)) { it / 4 } +
-                                        fadeOut(videoPaneFadeOut),
-                                ) {
-                                    AnimatedContent(
-                                        targetState = pane,
-                                        transitionSpec = {
-                                            (fadeIn(videoPaneFadeIn) + slideInVertically(videoPaneSlideIn) { it / 12 }) togetherWith
-                                                fadeOut(videoPaneFadeOut)
-                                        },
-                                        label = "video inspector pane",
-                                    ) { targetPane ->
-                                        if (targetPane != null) {
-                                            CraftVideoInspector(
-                                                state, targetPane, ::closeInspector, onAction,
-                                                Modifier.fillMaxWidth().heightIn(max = maxTrayHeight), cutPage, cutSession, ::openCut,
-                                                onAssistant = onAssistant, onPositionClip = { positionClip = it }, onTool = ::openCommand,
-                                            )
+                    }
+                    Column(Modifier.fillMaxSize()) {
+                        if (side) {
+                            val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
+                            val range = videoMonitorRange(this@BoxWithConstraints.maxWidth)
+                            val share = landscapeShare.coerceIn(range)
+                            Row(Modifier.weight(1f).fillMaxWidth()) {
+                                Monitor(Modifier.weight(share).fillMaxHeight())
+                                if (range.endInclusive > range.start) CraftPreviewDivider(
+                                    state, share > VIDEO_MONITOR_SHARE, Orientation.Horizontal,
+                                    onDrag = { delta ->
+                                        landscapeShare = (landscapeShare.coerceIn(range) + direction * delta / width).coerceIn(range)
+                                    },
+                                    onToggle = {
+                                        landscapeShare = if (share > VIDEO_MONITOR_SHARE) VIDEO_MONITOR_SHARE else VIDEO_MONITOR_EXPANDED
+                                    },
+                                    Modifier.width(24.dp).fillMaxHeight(),
+                                )
+                                val tools = Modifier.weight(1f - share).fillMaxHeight()
+                                if (pane != null) CraftVideoInspector(
+                                    state, pane, ::closeInspector, onAction, tools, cutPage, cutSession, ::openCut,
+                                    onAssistant, onPositionClip = { positionClip = it }, onTool = ::openCommand,
+                                    side = true,
+                                ) else CraftVideoShortcuts(
+                                    state, ::timelineAction, ::shortcut, { showArea(CraftDockItem.AUDIO) },
+                                    modifier = tools, expanded = true,
+                                )
+                            }
+                        } else {
+                            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                                val maxTrayHeight = if (typingTitle) maxHeight * .46f
+                                    else (maxHeight * .58f).coerceAtLeast(128.dp)
+                                Column(Modifier.fillMaxSize()) {
+                                    Monitor(Modifier.weight(1f).fillMaxWidth())
+                                    val videoPaneFadeIn = hearthMotionSpec<Float>(HearthMotion.standardMillis)
+                                    val videoPaneSlideIn = hearthMotionSpec<androidx.compose.ui.unit.IntOffset>(HearthMotion.standardMillis)
+                                    val videoPaneFadeOut = hearthMotionSpec<Float>(HearthMotion.quickMillis)
+                                    AnimatedVisibility(
+                                        visible = pane != null,
+                                        enter = expandVertically(hearthGentleSpring()) +
+                                            slideInVertically(hearthGentleSpring()) { it / 4 } +
+                                            fadeIn(videoPaneFadeIn),
+                                        exit = shrinkVertically(hearthMotionSpec(HearthMotion.standardMillis)) +
+                                            slideOutVertically(hearthMotionSpec(HearthMotion.standardMillis)) { it / 4 } +
+                                            fadeOut(videoPaneFadeOut),
+                                    ) {
+                                        AnimatedContent(
+                                            targetState = pane,
+                                            transitionSpec = {
+                                                (fadeIn(videoPaneFadeIn) + slideInVertically(videoPaneSlideIn) { it / 12 }) togetherWith
+                                                    fadeOut(videoPaneFadeOut)
+                                            },
+                                            label = "video inspector pane",
+                                        ) { targetPane ->
+                                            if (targetPane != null) {
+                                                CraftVideoInspector(
+                                                    state, targetPane, ::closeInspector, onAction,
+                                                    Modifier.fillMaxWidth().heightIn(max = maxTrayHeight), cutPage, cutSession, ::openCut,
+                                                    onAssistant = onAssistant, onPositionClip = { positionClip = it }, onTool = ::openCommand,
+                                                )
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
+                        // Keep the same ruler and playhead when opening a side panel or resizing lanes.
+                        if (!typingTitle) {
+                            if (state.duration > 0 && space.maximum > space.minimum) {
+                                CraftPreviewDivider(
+                                    state, trackHeight > space.preferred, Orientation.Vertical,
+                                    onDrag = { delta ->
+                                        requested = (space.height(requested).value - delta / density.density)
+                                            .coerceIn(space.minimum.value, space.maximum.value)
+                                    },
+                                    onToggle = {
+                                        requested = if (trackHeight > space.preferred) -1f else space.maximum.value
+                                    },
+                                    Modifier.fillMaxWidth().height(20.dp), timeline = true,
+                                )
+                            }
+                            CraftTimelineStrip(
+                                state, playhead, ::timelineAction, trackHeight,
+                                inspectorOpen = pane != null || side,
+                                onCut = ::shortcut,
+                                onSound = { showArea(CraftDockItem.AUDIO) },
+                                onTools = {
+                                    pauseForEditing()
+                                    toolPicker = true
+                                },
+                                onTogglePlayer = { playerOnly = true },
+                            )
+                        }
                     }
-                    // Leave room for the live title preview above the keyboard.
-                    if (!typingTitle) CraftTimelineStrip(
-                        state, playhead, onAction = { event ->
-                            if (event == CraftAction.AddMedia) mediaPicker = true else onAction(event)
-                        }, trackHeight = trackHeight,
-                        inspectorOpen = pane != null,
-                        onCut = { page ->
-                            // A shortcut also resets a nested inspector, e.g. Rotation back to Position.
-                            cutSession++
-                            openCut(page)
-                        },
-                        onSound = { showArea(CraftDockItem.AUDIO) },
-                        onTools = {
-                            pauseForEditing()
-                            toolPicker = true
-                        },
-                    )
                 }
+                if (side) VideoToolRail(state, area, ::dockOpen)
             }
         }
     }
@@ -386,6 +457,7 @@ private fun CraftVideoInspector(
     onAssistant: (() -> Unit)?,
     onPositionClip: (String?) -> Unit,
     onTool: (String) -> Unit,
+    side: Boolean = false,
 ) {
     val selected = state.clips.firstOrNull { it.selected }
     val title = when (pane) {
@@ -394,7 +466,8 @@ private fun CraftVideoInspector(
         CraftDockItem.ALL -> state.tools.firstOrNull { it.id == state.selectedTool }?.title ?: state.dockName(pane)
         else -> state.dockName(pane)
     }
-    val needsHeader = pane in setOf(CraftDockItem.CLIP, CraftDockItem.ALL)
+    val compactCut = side && pane == CraftDockItem.CLIP && selected?.track?.startsWith("V") == true
+    val needsHeader = !compactCut && pane in setOf(CraftDockItem.CLIP, CraftDockItem.ALL)
     CraftToolPanel(
         state, title, close, modifier,
         scrollKey = Triple(pane, state.selectedTool, cutPage to cutSession),
@@ -402,7 +475,8 @@ private fun CraftVideoInspector(
     ) {
         when (pane) {
             CraftDockItem.CLIP -> key(cutSession) {
-                CraftVideoCutControls(state, selected, cutPage ?: CraftCutPage.TRIM, onCut, onAction, onPositionClip)
+                CraftVideoCutControls(state, selected, cutPage ?: CraftCutPage.TRIM, onCut, onAction, onPositionClip,
+                    close = close.takeIf { compactCut })
             }
             CraftDockItem.EFFECTS -> CraftVideoLookControls(state, selected, onAction)
             CraftDockItem.AUDIO -> CraftVideoSoundControls(state, selected, onAction, onAssistant)
@@ -428,6 +502,7 @@ private fun CraftVideoCutControls(
     onCut: (CraftCutPage) -> Unit,
     onAction: (CraftAction) -> Unit,
     onPositionClip: (String?) -> Unit,
+    close: (() -> Unit)?,
 ) {
     if (clip == null) {
         Text(
@@ -439,21 +514,27 @@ private fun CraftVideoCutControls(
     }
     val page = requestedPage.forClip(clip)
     if (page != CraftCutPage.AUDIO) {
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            listOf(
-                CraftCutPage.TRIM to state.text("Trim", "قص", "修剪"),
-                CraftCutPage.TRANSFORM to state.text("Transform", "التحويل", "变换"),
-                CraftCutPage.TIMING to state.text("Timing", "التوقيت", "时间"),
-                CraftCutPage.CLIP to state.text("Clip", "المقطع", "剪辑"),
-            ).forEach { (target, label) ->
-                HearthChoiceChip(label, page == target || (page == CraftCutPage.MOVE && target == CraftCutPage.TIMING), { onCut(target) })
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                listOf(
+                    CraftCutPage.TRIM to state.text("Trim", "قص", "修剪"),
+                    CraftCutPage.TRANSFORM to state.text("Transform", "التحويل", "变换"),
+                    CraftCutPage.TIMING to state.text("Timing", "التوقيت", "时间"),
+                    CraftCutPage.CLIP to state.text("Clip", "المقطع", "剪辑"),
+                ).forEach { (target, label) ->
+                    HearthChoiceChip(label, page == target || (page == CraftCutPage.MOVE && target == CraftCutPage.TIMING), { onCut(target) })
+                }
+                if (state.canDuplicateVideo(craftVideoDuplicatePlan(state.videoMoveContext, state.revision, state.clips, state.time))) {
+                    HearthChoiceChip(state.text("Duplicate", "تكرار", "复制"), false, { onAction(CraftAction.StageVideoDuplicate) })
+                }
             }
-            if (state.canDuplicateVideo(craftVideoDuplicatePlan(state.videoMoveContext, state.revision, state.clips, state.time))) {
-                HearthChoiceChip(state.text("Duplicate", "تكرار", "复制"), false, { onAction(CraftAction.StageVideoDuplicate) })
-            }
+            if (close != null) HearthIconButton(
+                HearthIconName.Close, state.text("Close clip controls", "إغلاق أدوات المقطع", "关闭剪辑控件"),
+                close, Modifier.hearthTag("craft.tool_panel.close"),
+            )
         }
     }
     if (page == CraftCutPage.TRIM) CraftVideoTrimControl(state, clip, state.videoTrimContext, onAction)

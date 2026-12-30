@@ -8,17 +8,17 @@ import kotlin.test.assertTrue
 
 class PhotoWorkspaceLayoutTest {
     @Test fun unfoldedAndNearSquareWindowsUseAnInspectorInEitherRotation() {
-        assertTrue(photoUsesSideInspector(788.dp, 548.dp))
-        assertTrue(photoUsesSideInspector(641.dp, 698.dp))
-        assertTrue(photoUsesSideInspector(698.dp, 641.dp))
-        assertTrue(photoUsesSideInspector(600.dp, 600.dp))
-        assertTrue(photoUsesSideInspector(900.dp, 1150.dp))
+        assertTrue(craftUsesSideInspector(788.dp, 548.dp))
+        assertTrue(craftUsesSideInspector(641.dp, 698.dp))
+        assertTrue(craftUsesSideInspector(698.dp, 641.dp))
+        assertTrue(craftUsesSideInspector(600.dp, 600.dp))
+        assertTrue(craftUsesSideInspector(900.dp, 1150.dp))
     }
 
     @Test fun coverDisplayAndNarrowMultiWindowKeepTheTray() {
-        assertFalse(photoUsesSideInspector(360.dp, 800.dp))
-        assertFalse(photoUsesSideInspector(599.dp, 390.dp))
-        assertFalse(photoUsesSideInspector(620.dp, 960.dp))
+        assertFalse(craftUsesSideInspector(360.dp, 800.dp))
+        assertFalse(craftUsesSideInspector(599.dp, 390.dp))
+        assertFalse(craftUsesSideInspector(620.dp, 960.dp))
     }
 
     @Test fun resizingKeepsBothTheInspectorAndCanvasUsable() {

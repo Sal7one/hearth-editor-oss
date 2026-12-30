@@ -152,7 +152,7 @@ internal fun CraftTimelineTrimHandles(
         val params = craftVideoTrimParams(draft, context.audioPartnerId) ?: return
         action(CraftAction.Parameters(CRAFT_VIDEO_TRIM_COMMAND, params))
     }
-    Box(modifier.width(width).height(44.dp)) {
+    Box(modifier.width(width).fillMaxHeight()) {
         drag?.let { draft ->
             val removed = context.ticksPerFrame * draft.frames
             val fromStart = draft.edge == CraftVideoTrimEdge.START

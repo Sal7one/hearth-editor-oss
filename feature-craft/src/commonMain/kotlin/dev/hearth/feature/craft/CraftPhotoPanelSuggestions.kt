@@ -180,6 +180,7 @@ internal fun <P : CraftPanelSuggestion> CraftPanelSuggestionsStrip(
     rankingPending: Boolean,
     onChoose: (P) -> Unit,
     onRank: (() -> Unit)?,
+    enabled: Boolean = true,
 ) {
     Row(
         Modifier.fillMaxWidth().background(HearthColors.surface1)
@@ -204,6 +205,7 @@ internal fun <P : CraftPanelSuggestion> CraftPanelSuggestionsStrip(
                         label(panel),
                         selected = false,
                         onClick = { onChoose(panel) },
+                        enabled = enabled,
                         modifier = Modifier.hearthTag("$tagPrefix.suggestion.${panel.id}"),
                     )
                 }
@@ -225,6 +227,7 @@ internal fun <P : CraftPanelSuggestion> CraftPanelSuggestionsStrip(
                 )
                 TextButton(
                     onClick = onRank,
+                    enabled = enabled,
                     modifier = Modifier.size(44.dp).hearthTag("$tagPrefix.suggestions.rank")
                         .semantics { contentDescription = rankLabel },
                     contentPadding = PaddingValues(0.dp),

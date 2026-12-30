@@ -43,7 +43,7 @@ internal fun CraftTimelineFadeHandles(
     onAction: (CraftAction) -> Unit, modifier: Modifier,
 ) {
     var drag by remember(context) { mutableStateOf<CraftAudioFadeDraft?>(null) }
-    Box(modifier.width(width).height(44.dp)) {
+    Box(modifier.width(width).fillMaxHeight()) {
         for (edge in CraftAudioFadeEdge.entries) {
             val limit = remember(context, edge) { context.maxDragFrames(edge) }
             if (limit == 0) continue

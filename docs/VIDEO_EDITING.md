@@ -16,7 +16,9 @@ Use the controls below or open **Chat** in a video project and describe the chan
 
 ## Make room on the timeline
 
-**You can zoom horizontally. Track height is fixed.** Each clip row is 44 dp high. The editor allocates space for the track list automatically. Close the inspector to give it more room, then scroll vertically through the tracks. In a wide landscape layout, the divider adjusts the monitor and inspector widths.
+**Drag the handle above Play** up to enlarge the tracks or down to enlarge the monitor. Where there is room, tap to expand the timeline or return to the default height. Tracks share the available height. Swipe vertically to reach offscreen tracks. On very short windows, the editor keeps one track visible and hides the handle when there is no room to resize.
+
+On wide and near-square windows, the main tools move to a side rail. Drag the vertical divider between the monitor and clip controls to resize them. Close a tool to return to the shortcut grid. Narrow windows keep the shortcut row and bottom toolbar.
 
 | Task | Where to tap or drag |
 | --- | --- |
@@ -29,6 +31,8 @@ Use the controls below or open **Chat** in a video project and describe the chan
 While typing a title, dismiss the keyboard to bring the timeline back. If the shortcut row with **Split** is missing, close the inspector. Swipe along the row to see more actions.
 
 ## Check playback
+
+Use the diagonal arrows to expand the player. Look beside the playback controls on wide windows or on the picture on narrow ones. Drag the seek bar to review a frame. Tap **×** or Android Back to return to editing. When frame timing and width allow, the outer playback buttons jump to the first and last frames. Resizing the window during playback keeps the clip running. Leaving the app pauses it.
 
 Press **Play** to watch from the playhead. Tap **Pause** or the playing picture to stop. Dragging the ruler during playback seeks and leaves playback paused. Wait for the preview to settle before editing. Use **Retry** if the frame preview fails.
 

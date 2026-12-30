@@ -15,11 +15,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.hearth.core.ui.HearthColors
 import dev.hearth.core.ui.HearthMotion
 import dev.hearth.core.ui.HearthType
 import dev.hearth.core.ui.hearthMotionSpec
+
+// A square inner display works well in either rotation. A tall phone or narrow split
+// window keeps the bottom tray even when the header and keyboard make the canvas short.
+internal fun craftUsesSideInspector(width: Dp, height: Dp): Boolean =
+    width >= 600.dp && (width >= 840.dp || width >= height * .85f)
 
 typealias CraftBackHandler = @Composable (back: () -> Unit) -> Unit
 
@@ -41,21 +47,22 @@ fun CraftWorkspaceScreen(
     timelinePanelSuggestionsEnabled: Boolean = true,
 ) {
     key(state.projectId) {
-        if (state.photo) {
-            // Measure the editor window before its own controls consume height. Opening a draft
-            // or changing the dock must never flip between the tray and a side inspector.
-            BoxWithConstraints(modifier.fillMaxSize()) {
+        // Use the available window after host insets, before the editor's own controls.
+        // Opening a draft or changing the dock must never switch layouts.
+        BoxWithConstraints(modifier.fillMaxSize()) {
+            if (state.photo) {
                 CraftPhotoWorkspaceScreen(
                     state, onAction, Modifier, onAssistant, handleBack,
                     photoPanelRanking, onRankPhotoPanels, onPhotoPanelContextChanged, photoPanelSuggestionsEnabled,
                     windowWidth = maxWidth, windowHeight = maxHeight,
                 )
+            } else {
+                CraftVideoWorkspaceScreen(
+                    state, onAction, Modifier, onAssistant, handleBack,
+                    timelinePanelRanking, onRankTimelinePanels, onTimelinePanelContextChanged, timelinePanelSuggestionsEnabled,
+                    side = craftUsesSideInspector(maxWidth, maxHeight),
+                )
             }
-        } else {
-            CraftVideoWorkspaceScreen(
-                state, onAction, modifier, onAssistant, handleBack,
-                timelinePanelRanking, onRankTimelinePanels, onTimelinePanelContextChanged, timelinePanelSuggestionsEnabled,
-            )
         }
     }
 }

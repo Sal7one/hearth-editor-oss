@@ -2,6 +2,10 @@
 
 Use **PhotoCraft** to edit a project, then **Export** to save a separate file. Hearth copies the image into the project on import. **Apply** saves changes there. Choose a new filename when exporting to keep the original file intact.
 
+## Adjust the workspace
+
+On an unfolded or wide screen, open **Adjust** and drag the vertical divider to give the photo or the controls more room. Tap it to expand the preview or return to the fitted layout. **Light** and **Color** share the inspector when there is enough height. Switch between them on shorter screens. Review and apply the draft beside the picture. Narrow windows use a bottom tray.
+
 ## Compare and save an SVG
 
 1. Open a reference photo and apply or discard pending edits. Open **Vectorize**. Use **Compare an SVG file** for existing artwork, or trace the photo with Unlimited-SVG. Import works offline without a model. Try the [alpine cabin SVG](../tests/fixtures/cabin.svg) on a 1536 × 1024 canvas. Choose a static UTF-8 SVG up to 8 MB with self-contained artwork and inline presentation attributes.

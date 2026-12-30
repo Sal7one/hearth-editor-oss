@@ -28,7 +28,7 @@ Captured on an Android 17 emulator using an AI-generated landscape and a clip ma
 | [Cut a movie](docs/VIDEO_EDITING.md#make-your-first-mp4) | Choose **New video**, select a V1 clip, position the playhead and use **Cut → Trim**. Check the linked audio. | Play through the cut and export **Match source · H.264**. Open the saved MP4 with sound. |
 | [Edit by chat](docs/AGENTIC_STUDIO.md#try-one-edit) | Choose a project under **Agents** or open **Chat** inside it. Try “Apply Neon glitch and export at 720p” on a selected video clip. | Preview the proposed changes. Approve the edit, review export settings and choose the destination in Android. |
 
-**Need a bigger timeline?** Close the inspector, pinch horizontally or tap the time readout for zoom and frame navigation. Zoom reaches 32× where the viewport allows. Rows are 44 dp high. The track list scrolls vertically and sizes itself automatically. There is no drag handle for row height yet. [Timeline controls](docs/VIDEO_EDITING.md#make-room-on-the-timeline)
+**Need a bigger timeline?** Drag the handle above Play upward for taller tracks, or down for more picture. Tap it to expand or reset when space allows. Pinch the timeline to zoom horizontally. On wider screens, drag the vertical divider to resize the preview beside the tools. [Timeline controls](docs/VIDEO_EDITING.md#make-room-on-the-timeline)
 
 **Which project changes?** Ordinary edits apply to the open project and support undo. Continuous speed ramps and effect reordering use **Apply as copy**. They open an editable copy and preserve the original. Speed ramps change linked audio pitch. [Speed and effect limits](docs/VIDEO_EDITING.md#choose-a-speed-edit)
 

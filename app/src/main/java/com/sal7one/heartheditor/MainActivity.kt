@@ -35,8 +35,13 @@ class MainActivity : ComponentActivity() {
         deliver(intent)
     }
 
+    override fun onStart() {
+        super.onStart()
+        craft.onHostStarted()
+    }
+
     override fun onStop() {
-        if (this::craft.isInitialized) craft.onHostStopped()
+        if (this::craft.isInitialized) craft.onHostStopped(isChangingConfigurations)
         super.onStop()
     }
 

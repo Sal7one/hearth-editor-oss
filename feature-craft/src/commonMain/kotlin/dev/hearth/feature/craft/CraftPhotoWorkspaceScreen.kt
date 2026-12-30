@@ -35,11 +35,6 @@ private const val PHOTO_CANVAS_SHARE = .54f
 private const val PHOTO_CANVAS_EXPANDED = .74f
 private val photoDividerWidth = 16.dp
 
-// A square inner display works well in either rotation. A tall phone or narrow split
-// window keeps the bottom tray even when the header and keyboard make the canvas short.
-internal fun photoUsesSideInspector(width: Dp, height: Dp): Boolean =
-    width >= 600.dp && (width >= 840.dp || width >= height * .85f)
-
 internal fun photoDefaultCanvasShare(width: Dp, fontScale: Float, portraitPhoto: Boolean): Float {
     val available = (width - photoDividerWidth).coerceAtLeast(1.dp)
     // A fitted portrait already leaves space beside the image. Use that space for
@@ -246,7 +241,7 @@ internal fun CraftPhotoWorkspaceScreen(
         onAction(CraftAction.SampleColor(x, y, targetTool, field))
     }
 
-    val sideBySide = open != null && photoUsesSideInspector(windowWidth, windowHeight)
+    val sideBySide = open != null && craftUsesSideInspector(windowWidth, windowHeight)
     val fontScale = LocalDensity.current.fontScale
     val defaultShare = photoDefaultCanvasShare(windowWidth, fontScale, state.height > state.width)
     val inspectorWidth = photoInspectorWidth(windowWidth, manualShare.takeIf { it > 0f } ?: defaultShare)
