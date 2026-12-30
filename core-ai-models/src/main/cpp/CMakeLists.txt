@@ -47,7 +47,12 @@ if(ANDROID)
     # Avoid shipping the developer's checkout path through __FILE__ in GPU diagnostics.
     get_filename_component(HEARTH_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." REALPATH)
     get_filename_component(HEARTH_LLAMA_ROOT "${HEARTH_LLAMA_SOURCE}" REALPATH)
+    # CMake may shorten the macOS temporary path, and AGP hashes its build directory.
+    string(REGEX REPLACE "^/private/tmp/" "/tmp/" HEARTH_LLAMA_ALIAS "${HEARTH_LLAMA_ROOT}")
     add_compile_options(-O3
+        "-fdebug-compilation-dir=/hearth"
+        "-ffile-prefix-map=${CMAKE_CURRENT_BINARY_DIR}=/hearth-build"
+        "-ffile-prefix-map=${HEARTH_LLAMA_ALIAS}=/llama.cpp"
         "-ffile-prefix-map=${HEARTH_SOURCE_ROOT}=/hearth"
         "-ffile-prefix-map=${HEARTH_LLAMA_ROOT}=/llama.cpp")
     set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384")

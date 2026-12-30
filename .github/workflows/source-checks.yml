@@ -34,7 +34,7 @@ jobs:
           python3 scripts/verify-source-copies.py
           python3 scripts/check-release-notices.py
           python3 scripts/test-release-notices.py
-          python3 scripts/test-pinned-release.py
+          python3 scripts/test-android-apk.py
       - name: Install video test dependencies
         run: |
           sudo apt-get update -qq

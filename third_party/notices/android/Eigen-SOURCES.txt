@@ -28,7 +28,7 @@ SHA-256 2f37163c08df483c34d20b5f1e4d352f6238005e71760b600fb18929f94361a5
 On 30 December 2026 the Google Maven AAR and POM detached signatures
 (.asc) verified with Google's public key. The AAR's original LICENSE
 and THIRD_PARTY_NOTICE.txt are reproduced verbatim alongside this file.
-The stripped ARM64 library matched both the 0.1.3 and 0.1.4 APKs.
+The APK check verifies the stripped ARM64 library against the digest above.
 
 https://dl.google.com/linux/linux_signing_key.pub
 Primary fingerprint EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796

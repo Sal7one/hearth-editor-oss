@@ -49,11 +49,8 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    // A previous source build may have left different bindings and JNI files on disk.
-    if (!project.extra.has("hearthPinnedCraft")) {
-        sourceSets.getByName("main").java.srcDir(craftOutput.map { it.dir("kotlin") })
-        sourceSets.getByName("main").jniLibs.srcDir(craftOutput.map { it.dir("jni") })
-    }
+    sourceSets.getByName("main").java.srcDir(craftOutput.map { it.dir("kotlin") })
+    sourceSets.getByName("main").jniLibs.srcDir(craftOutput.map { it.dir("jni") })
     sourceSets.getByName("main").jniLibs.srcDir(craftExtrasOutput)
 }
 kotlin { jvmToolchain(17) }

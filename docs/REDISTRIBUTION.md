@@ -24,7 +24,7 @@ The media adapters reference GoodBot's editing behavior and call FFmpeg APIs. Th
 
 The Hearth arch and flame in [HearthLogo](../core-ui/src/commonMain/kotlin/dev/hearth/core/ui/HearthLogo.kt) and the [launcher](../app/src/main/res/drawable/ic_launcher_foreground.xml) follow the supplied design. On 30 December 2026, Saleh Alanazi confirmed ownership of the supplied Hearth artwork, including the original icon geometry, in-app logo and launcher design. The original artwork is included under [GPL-3.0-only](../LICENSE). The [trademark policy](../TRADEMARKS.md) explains how to identify a fork and share official releases. Retain the [Feather and Lucide credits](../THIRD_PARTY_NOTICES.md#source-and-tooling) with the app.
 
-Google's signatures on the LiteRT-LM 0.19.1 AAR and POM verified. After NDK stripping, the ARM64 library matched both 0.1.3 and 0.1.4 byte for byte. The [supplier notice and public build evidence](../third_party/notices/android/Eigen-SOURCES.txt) link the published sources. Google does not identify the exact internal Eigen commit in this prebuilt library.
+Google's signatures on the LiteRT-LM 0.19.1 AAR and POM verified. The APK check compares the ARM64 library against the digest of the reviewed artifact after NDK stripping. The [supplier notice and public build evidence](../third_party/notices/android/Eigen-SOURCES.txt) link the published sources. Google does not identify the exact internal Eigen commit in this prebuilt library.
 
 ## Checks before uploading
 
@@ -42,15 +42,3 @@ zipalign -c -P 16 4 "$APK"
 ```
 
 The normal `:app:assembleRelease` task checks every required notice by APK path and SHA-256. When updating dependencies, inspect the new licenses and source requirements before regenerating the [notice inventory](../scripts/release-notices.sha256). Run the relevant asset and Rust scripts with `--write` only after reviewing the inputs. Update the [Android artifact list](../third_party/notices/android/JVM-ARTIFACTS.tsv) against the release dependency report. Then run `python3 scripts/check-release-notices.py --write`, inspect the diff and rebuild.
-
-## Earlier releases
-
-| Build | Source evidence | Distribution review |
-| --- | --- | --- |
-| 0.1.2 | The [local audit archive](BUILD_AND_TEST.md#historical-012-audit) identifies two unavailable historical engine commits. The main Craft library matches the earlier product demo byte for byte. The 30 sampled source hashes do not establish complete source identity. | Release withdrawn, Git tag retained. Preserve evidence and investigate any prior recipients. Exact original source or verified build inputs would be needed to resolve the gap. |
-| 0.1.3 | The recorded public engine pins were used to build this version from reconstructed sources. | The original APK and checksum are unchanged. Download the [version-specific notices and sources](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.3-arm64/hearth-editor-v0.1.3-arm64-licenses-and-source.zip) alongside the APK. |
-| 0.1.4 | The [tagged source](https://github.com/Sal7one/hearth-editor-oss/tree/v0.1.4-arm64) records the upgraded engines. The active pinned workflow verifies this APK as input. | The original APK and checksum are unchanged. Download the [version-specific notices and sources](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.4-arm64/hearth-editor-v0.1.4-arm64-licenses-and-source.zip) alongside the APK. |
-
-The three signed APKs contain seven embedded engine fonts, two SCOWL payloads, face detection weights and PDF resources. The UI and editor font licenses already in the APKs cover different fonts. The 0.1.4 Craft library matched all 35 entries in the current [engine asset list](../third_party/notices/engine-assets/Assets.tsv). The 0.1.2 and 0.1.3 libraries each matched 27, with a different print profile and no byte match for the current Morphy list, two lookup tables or four font-index files. Use each build's own source and dependency inventory for follow-up.
-
-The new packaging checks apply to new outputs. Existing signed downloads remain unchanged. Removing a download stops further distribution through that release. Any obligations to earlier recipients must still be addressed.

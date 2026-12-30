@@ -1,4 +1,4 @@
-name: Build unsigned ARM64 release
+name: Build unsigned ARM64 release from source
 
 on:
   workflow_call:
@@ -6,9 +6,6 @@ on:
       directory:
         required: true
         type: string
-      from_source:
-        type: boolean
-        default: false
     outputs:
       sha256:
         description: SHA-256 of the unsigned release APK
@@ -20,7 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.from_source && 240 || 60 }}
+    timeout-minutes: 240
     outputs:
       sha256: ${{ steps.apk.outputs.sha256 }}
     env:
@@ -37,14 +34,15 @@ jobs:
           persist-credentials: false
           submodules: false
           path: ${{ inputs.directory }}
+      - name: Set the build timestamp from the checked-out commit
+        run: echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
       - name: Fetch and verify all engine sources without a private mirror
-        if: inputs.from_source
         run: |
           python3 scripts/craft-backends.py fetch
           python3 scripts/craft-backends.py verify
           python3 scripts/audit-craft-coverage.py
       - name: Free space for native builds on the disposable GitHub runner
-        if: inputs.from_source && runner.environment == 'github-hosted'
+        if: runner.environment == 'github-hosted'
         run: |
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           "$sdkmanager" --list_installed > "$RUNNER_TEMP/installed-sdk.txt"
@@ -63,19 +61,7 @@ jobs:
             'platforms;android-36' 'build-tools;35.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
           rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-linux-android
           echo "RUSTUP_TOOLCHAIN=$RUST_VERSION" >> "$GITHUB_ENV"
-      - name: Download the signed 0.1.4 engine package from this repository
-        if: "!inputs.from_source && github.repository == 'Sal7one/hearth-editor-oss'"
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download v0.1.4-arm64 --repo Sal7one/hearth-editor-oss \
-            --pattern hearth-editor-v0.1.4-arm64-release.apk --output "$RUNNER_TEMP/hearth.apk"
-          echo "HEARTH_PINNED_APK=$RUNNER_TEMP/hearth.apk" >> "$GITHUB_ENV"
-      - name: Verify SHA-256, release revision and ARM64 libraries, then generate bindings
-        if: "!inputs.from_source"
-        run: python3 scripts/prepare-pinned-release.py
       - name: Prepare locked native dependencies and D3 source
-        if: inputs.from_source
         run: |
           df -h .
           cargo fetch --locked --manifest-path backends/craft-native/Cargo.toml \
@@ -84,7 +70,6 @@ jobs:
           python3 scripts/prepare-d3-runtime-source.py fetch "$RUNNER_TEMP/llama"
           python3 scripts/prepare-d3-runtime-source.py verify "$RUNNER_TEMP/llama"
       - name: Compile both engines and generate the Kotlin bridge from source
-        if: inputs.from_source
         run: |
           ./gradlew --no-build-cache --max-workers=2 --console=plain \
             -Phearth.craftRelease=true :core-craft:buildCraftNative
@@ -94,25 +79,18 @@ jobs:
           cargo clean --manifest-path backends/craft-native/Cargo.toml --target-dir "$PWD/build/craft-backends/bridge"
           df -h .
       - name: Compile the D3 runtime and GPU backends from source
-        if: inputs.from_source
         run: |
           ./gradlew --no-build-cache --max-workers=2 --console=plain \
             -Phearth.d3Prototype=true -Phearth.d3Experimental=true "-Phearth.d3LlamaSource=$RUNNER_TEMP/llama" \
             :core-ai-models:externalNativeBuildRelease
           df -h .
       - name: Assemble and lint unsigned release without a build cache
-        env:
-          FROM_SOURCE: ${{ inputs.from_source }}
         run: |
           java -version
           rustc --version
-          if [[ "$FROM_SOURCE" == true ]]; then
-            args=(-Phearth.d3Prototype=true -Phearth.d3Experimental=true "-Phearth.d3LlamaSource=$RUNNER_TEMP/llama")
-          else
-            args=(-I scripts/pinned-release.gradle -x :core-craft:buildCraftNative)
-          fi
           ./gradlew --no-build-cache --max-workers=2 --console=plain \
-            "${args[@]}" -Phearth.craftRelease=true :app:assembleRelease :app:lintVitalRelease
+            -Phearth.d3Prototype=true -Phearth.d3Experimental=true "-Phearth.d3LlamaSource=$RUNNER_TEMP/llama" \
+            -Phearth.craftRelease=true :app:assembleRelease :app:lintVitalRelease
       - name: Check APK contents, revision and ZIP alignment
         id: apk
         run: |
@@ -121,9 +99,7 @@ jobs:
           python3 scripts/check-android-apk.py "$apk" "$GITHUB_SHA"
           python3 scripts/check-android-dependencies.py
           python3 scripts/check-release-notices.py --apk "$apk"
-          if [[ "${{ inputs.from_source }}" == true ]]; then
-            python3 scripts/engine-asset-notices.py --apk "$apk"
-            python3 scripts/rust-licenses.py --check --mpl-archive "$RUNNER_TEMP/hearth-mpl-source.zip"
-          fi
+          python3 scripts/engine-asset-notices.py --apk "$apk"
+          python3 scripts/rust-licenses.py --check --mpl-archive "$RUNNER_TEMP/hearth-mpl-source.zip"
           sha256sum "$apk"
           echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"

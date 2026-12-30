@@ -37,7 +37,7 @@ An eligible single adjustment can generate one alternative per comparison. The o
 
 [CloudWorkshopTurn](../../app/src/main/java/com/sal7one/heartheditor/CloudWorkshopTurn.kt) allows up to four completions with at most four calls per completion. The last round requests a final answer or offer. Compatible calls of the same preview type can merge into one recipe or one native selection. One edit can include one follow-up, either playback or export setup. The adapter accepts ordered calls or a single preview with a `then` field. Both actions must validate before a paired offer enters chat.
 
-### Discovery and settings in 0.1.4
+### Discovery and settings
 
 A request such as “Add an editable Gaussian blur layer with a 12 pixel radius” goes through the same tools as “Use a panel wipe from the east after this clip.” A provider can call `list_edits` to find the current groups, then `list_presets` to search for words such as `layer gaussian radius` or `panel wipe after`. A search covers labels, groups, IDs and control names. A page contains up to 60 matches. Follow `next_offset` when present.
 

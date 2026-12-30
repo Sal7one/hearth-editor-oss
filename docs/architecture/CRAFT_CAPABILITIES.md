@@ -1,4 +1,4 @@
-# Craft command and effect coverage in Hearth 0.1.4
+# Craft command and effect coverage in Hearth Editor
 
 The [command table](../proof/command-routing.tsv) lists each native command and the [effect table](../proof/effect-routing.tsv) lists each FilmCraft effect and transition. Search by ID to see which routes the audit found. For everyday workflows see the [photo guide](../PHOTO_EDITING.md) and [video guide](../VIDEO_EDITING.md).
 
@@ -9,7 +9,7 @@ The [command table](../proof/command-routing.tsv) lists each native command and 
 | PhotoCraft 0.25.0 | 1,141 | 963 | 891 | 156 | 830 | 198 | 199 |
 | FilmCraft 0.21.1 | 748 | 643 | 526 | 179 | 617 | 32 | 29 |
 
-The [source pins](../../backends/craft/sources.lock.json) include Hearth's Android integration. Compared with the 0.1.3 source pins, the PhotoCraft manifest grew from 1,026 to 1,141 IDs. Both FilmCraft source scans found the same 748 IDs. Earlier control maps and the [device benchmark](../proof/engine-inventory.tsv) describe older builds.
+The [source pins](../../backends/craft/sources.lock.json) include Hearth's Android integration. Earlier control maps and the [device benchmark](../proof/engine-inventory.tsv) describe older builds.
 
 * **Native registry** measures unique commands. The [Rust host check](../../backends/craft-native/examples/engine_inventory.rs) matches every installed ID, journal flag and parameter description to the Hearth bridge. It checks that every previewable command is journaled. The preview flag is independent of the current selection and enabled state.
 * **Mobile filter** measures which IDs pass the [picker predicate](../../feature-craft/src/commonMain/kotlin/dev/hearth/feature/craft/CraftToolChooserModel.kt) before the enabled, search, group and target filters. With **All engine cmds** and **Show unavailable** the full registry passes the picker. A row can be disabled, require a particular selection or need exact parameters.

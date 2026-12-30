@@ -14,9 +14,7 @@ val craftLock = providers.fileContents(rootProject.layout.projectDirectory.file(
 val craftSources = (JsonSlurper().parseText(craftLock.get()) as Map<*, *>)["sources"] as List<*>
 fun craftRevision(id: String): String {
     val source = craftSources.filterIsInstance<Map<*, *>>().single { it["id"] == id }
-    // Report the source revision of the library that actually shipped in this variant.
-    val key = if (project.extra.has("hearthPinnedCraft")) "release014Revision" else "revision"
-    val revision = source[key] as String
+    val revision = source["revision"] as String
     require(revision.matches(Regex("[0-9a-f]{40}")))
     return "\"$revision\""
 }
@@ -88,8 +86,8 @@ android {
         applicationId = "com.sal7one.heartheditor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.1.5-rc2"
+        versionCode = 8
+        versionName = "0.1.5-rc3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PHOTOCRAFT_REVISION", craftRevision("photocraft"))
         buildConfigField("String", "FILMCRAFT_REVISION", craftRevision("filmcraft"))

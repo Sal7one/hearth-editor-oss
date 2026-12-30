@@ -1,48 +1,8 @@
 name: Android from engine sources
 
+# Optional single build for diagnosis. Pushes and PRs already run both builds in android.yml.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .gitmodules
-      - third_party/craft/**
-      - app/build.gradle.kts
-      - core-craft/build.gradle.kts
-      - backends/craft/sources.lock.json
-      - backends/craft/patches/**
-      - backends/craft-native/**
-      - third_party/notices/**
-      - scripts/check-release-notices.py
-      - scripts/engine-asset-notices.py
-      - scripts/rust-licenses.py
-      - scripts/release-notices.sha256
-      - scripts/craft-backends.py
-      - scripts/build-craft-backends.py
-      - scripts/prepare-d3-runtime-source.py
-      - .github/workflows/build-android.yml
-      - core-ai-models/src/main/cpp/**
-      - core-ai-models/build.gradle.kts
-  pull_request:
-    paths:
-      - .gitmodules
-      - third_party/craft/**
-      - app/build.gradle.kts
-      - core-craft/build.gradle.kts
-      - backends/craft/sources.lock.json
-      - backends/craft/patches/**
-      - backends/craft-native/**
-      - third_party/notices/**
-      - scripts/check-release-notices.py
-      - scripts/engine-asset-notices.py
-      - scripts/rust-licenses.py
-      - scripts/release-notices.sha256
-      - scripts/craft-backends.py
-      - scripts/build-craft-backends.py
-      - scripts/prepare-d3-runtime-source.py
-      - .github/workflows/build-android.yml
-      - core-ai-models/src/main/cpp/**
-      - core-ai-models/build.gradle.kts
 
 permissions:
   contents: read
@@ -52,4 +12,3 @@ jobs:
     uses: ./.github/workflows/build-android.yml
     with:
       directory: source
-      from_source: true

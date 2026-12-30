@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      - name: Compare entire unsigned APKs from separate runners
+      - name: Compare entire unsigned APKs from independent source builds
         env:
           FIRST: ${{ needs.first.outputs.sha256 }}
           SECOND: ${{ needs.second.outputs.sha256 }}
@@ -33,4 +33,4 @@ jobs:
             echo '::error::The independent builds must produce the same valid APK SHA-256.'
             exit 1
           fi
-          printf 'Both unsigned ARM64 APKs for `%s` match at `%s`.\n' "$GITHUB_SHA" "$FIRST" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Both independent ARM64 source builds for `%s` match at `%s`.\n' "$GITHUB_SHA" "$FIRST" >> "$GITHUB_STEP_SUMMARY"

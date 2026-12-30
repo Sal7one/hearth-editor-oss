@@ -2,21 +2,21 @@
 
 Hearth is an Android photo and video editor. **PhotoCraft** edits layered images. **FilmCraft** edits a multitrack timeline. Use the touch controls or describe an edit in **Agents** or the project's **Chat**. You can edit and export without an AI account.
 
-**[Download Hearth Editor 0.1.4 for Android](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.4-arm64/hearth-editor-v0.1.4-arm64-release.apk)** · [Release notes and checksum](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.4-arm64)
+**[Build Hearth Editor for Android](docs/BUILD_AND_TEST.md#android-setup)** · [Verify the source build](docs/BUILD_AND_TEST.md#reproducibility-check)
 
-Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository access. Install over **Hearth Editor Release 0.1.2 or 0.1.3** to keep projects and models. Back up projects before editing them in the new engines.
+Hearth targets ARM64 devices running Android 10 or later. Build a debug APK for your device or a full release with the on-device D3 runtime.
 
 | Home | [Agentic Studio](docs/AGENTIC_STUDIO.md) | [SVG comparison](docs/PHOTO_EDITING.md#compare-and-save-an-svg) |
 | :---: | :---: | :---: |
 | [![Home with recent photo, video and vector projects](docs/images/home.png)](docs/images/home.png) | [![Agentic Studio ready to preview a local black and white edit and JPEG export](docs/images/agentic.png)](docs/images/agentic.png) | [![An alpine photo next to an editable 20-shape vector illustration, color palette and SVG export controls](docs/images/svg-creator.png)](docs/images/svg-creator.png) |
 
-Captured on Android 15 in Hearth 0.1.4. See [the resulting edit review](docs/images/agent-review.png) or try the [hand-authored cabin SVG](tests/fixtures/cabin.svg) with **Vectorize → Compare an SVG file**.
+Captured on Android 15. See [the resulting edit review](docs/images/agent-review.png) or try the [hand-authored cabin SVG](tests/fixtures/cabin.svg) with **Vectorize → Compare an SVG file**.
 
 | [PhotoCraft](docs/PHOTO_EDITING.md) | [FilmCraft](docs/VIDEO_EDITING.md) | [Timeline Chat](docs/AGENTIC_STUDIO.md) |
 | :---: | :---: | :---: |
 | [![HSL controls preview an increase in saturation on a mountain lake](docs/images/photocraft.png)](docs/images/photocraft.png) | [![Video preview with linked video and audio tracks and trim controls](docs/images/filmcraft.png)](docs/images/filmcraft.png) | [![Slow-to-fast speed ramp review with Before, After and Copy and play](docs/images/timeline-chat.png)](docs/images/timeline-chat.png) |
 
-Captured in Hearth Editor 0.1.2 on an Android 17 emulator using an AI-generated landscape and a clip made from that still.
+Captured on an Android 17 emulator using an AI-generated landscape and a clip made from that still.
 
 [Agentic Studio](docs/AGENTIC_STUDIO.md) · [Engine coverage](docs/architecture/CRAFT_CAPABILITIES.md) · [Local models](docs/LOCAL_MODELS.md) · [Build and test](docs/BUILD_AND_TEST.md) · [Publication checklist](docs/PUBLIC_READINESS.md)
 
@@ -56,10 +56,11 @@ rustup toolchain install 1.99.0 --profile minimal --target aarch64-linux-android
 export RUSTUP_TOOLCHAIN=1.99.0
 cargo install cargo-ndk --version 4.1.2 --locked
 python3 scripts/craft-backends.py fetch &&
+  python3 scripts/craft-backends.py verify &&
   ./gradlew :app:assembleDebug
 ```
 
-The [engine source lock](backends/craft/README.md#source-provenance) pins FilmCraft **0.21.1** and PhotoCraft **0.25.0** with the Android adaptations. [Source CI](.github/workflows/android-source.yml) builds without a prior APK. A separate [reproducibility check](.github/workflows/android.yml) compares two independent unsigned APKs using the verified 0.1.4 engines. For a faster [UI build](docs/BUILD_AND_TEST.md#github-debug-build), run `python3 scripts/github-craft-debug.py --with-d3`.
+Install the debug build with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. The [source lock](backends/craft/README.md#source-provenance) pins FilmCraft **0.21.1** and PhotoCraft **0.25.0** with their Android adaptations. [Android reproducibility](.github/workflows/android.yml) runs two independent [full source builds](.github/workflows/build-android.yml) and compares the SHA-256 digests of the entire unsigned APKs.
 
 Host tests work from a normal clone without recursive submodules. Run the stand-alone tests from the repository root with Python, Rust, FFmpeg and ffprobe installed.
 
@@ -68,7 +69,7 @@ python3 -m unittest discover -s scripts -p 'test_video*.py'
 cargo test --locked --manifest-path backends/craft-extras/Cargo.toml
 ```
 
-Follow [Build and test](docs/BUILD_AND_TEST.md) for Android setup, both engine paths and the full test commands. The [video smoke check](docs/video-smoke.md) uses a generated color chart and a test tone.
+Follow [Build and test](docs/BUILD_AND_TEST.md) for Android setup, release builds and the full test commands. The [video smoke check](docs/video-smoke.md) uses a generated color chart and a test tone.
 
 ## Explore the source
 

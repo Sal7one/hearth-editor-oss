@@ -42,9 +42,7 @@
         "url": "https://github.com/artcraft-android/filmcraft-android.git",
         "revision": "c41b58467edd28d098336286528159b24c5203b5"
       },
-      "release012Revision": "d17a7bfd12b19faf4c3a30191c0dc0c037b2fe1c",
-      "provenance": "Upstream v0.21.1 with the Hearth Android integration retained from the reconstructed 0.1.3 source tree.",
-      "release014Revision": "036b331dd0c43831a0eb3bd59912b883eaa4396c"
+      "provenance": "Upstream v0.21.1 with the Hearth Android integration retained from the reconstructed Android port."
     },
     {
       "id": "photocraft",
@@ -84,9 +82,7 @@
         "url": "https://github.com/morte2437/photocraft-android.git",
         "revision": "60fa59533e143aef37fac1011d6801c5f6b7e964"
       },
-      "release012Revision": "3f7d1641261c80896bdcf745a546a08b8316bf6d",
-      "provenance": "Upstream v0.25.0 with the Hearth Android integration retained from the reconstructed 0.1.3 source tree. The subsequent fork cleanup removes upstream marks and stale promotional material from documentation only.",
-      "release014Revision": "958f3b26c061b8512b6425cbbeb0fd0fee932d94"
+      "provenance": "Upstream v0.25.0 with the Hearth Android integration retained from the reconstructed Android port. The subsequent fork cleanup removes upstream marks and stale promotional material from documentation only."
     },
     {
       "id": "artcraft-android-suite",
