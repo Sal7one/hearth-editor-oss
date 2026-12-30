@@ -2,15 +2,15 @@
 
 Hearth is an Android photo and video editor. **PhotoCraft** edits layered images. **FilmCraft** edits a multitrack timeline. Use the touch controls or describe an edit in **Agents** or the project's **Chat**. You can edit and export without an AI account.
 
-**[Download Hearth Editor 0.1.2 for Android](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.2-arm64/hearth-editor-v0.1.2-arm64-release.apk)** · [Release notes and checksum](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.2-arm64)
+**[Download Hearth Editor 0.1.3 for Android](https://github.com/Sal7one/hearth-editor-oss/releases/download/v0.1.3-arm64/hearth-editor-v0.1.3-arm64-release.apk)** · [Release notes and checksum](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.3-arm64)
 
-Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository access. Install over **Hearth Editor Release 0.1.1** to keep its projects and models.
+Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository access. Install over **Hearth Editor Release 0.1.2** to keep its projects and models.
 
 | [PhotoCraft](docs/PHOTO_EDITING.md) | [FilmCraft](docs/VIDEO_EDITING.md) | [Timeline Chat](docs/AGENTIC_STUDIO.md) |
 | :---: | :---: | :---: |
 | [![HSL controls preview an increase in saturation on a mountain lake](docs/images/photocraft.png)](docs/images/photocraft.png) | [![Video preview with linked video and audio tracks and trim controls](docs/images/filmcraft.png)](docs/images/filmcraft.png) | [![Slow-to-fast speed ramp review with Before, After and Copy and play](docs/images/timeline-chat.png)](docs/images/timeline-chat.png) |
 
-Captured in the signed app on an Android 17 emulator using an AI-generated landscape and a clip made from that still.
+Captured in Hearth Editor 0.1.2 on an Android 17 emulator using an AI-generated landscape and a clip made from that still.
 
 [Agentic Studio](docs/AGENTIC_STUDIO.md) · [Local models](docs/LOCAL_MODELS.md) · [Build and test](docs/BUILD_AND_TEST.md) · [Publication checklist](docs/PUBLIC_READINESS.md)
 
