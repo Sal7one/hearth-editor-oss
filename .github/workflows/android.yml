@@ -29,5 +29,8 @@ jobs:
           SECOND: ${{ needs.second.outputs.sha256 }}
         run: |
           printf 'First SHA-256  %s\nSecond SHA-256 %s\n' "$FIRST" "$SECOND"
-          [[ "$FIRST" =~ ^[a-f0-9]{64}$ && "$FIRST" == "$SECOND" ]]
-          echo "Both unsigned ARM64 APKs for `$GITHUB_SHA` match at `$FIRST`." >> "$GITHUB_STEP_SUMMARY"
+          if [[ ! "$FIRST" =~ ^[a-f0-9]{64}$ || "$FIRST" != "$SECOND" ]]; then
+            echo '::error::The independent builds must produce the same valid APK SHA-256.'
+            exit 1
+          fi
+          printf 'Both unsigned ARM64 APKs for `%s` match at `%s`.\n' "$GITHUB_SHA" "$FIRST" >> "$GITHUB_STEP_SUMMARY"
