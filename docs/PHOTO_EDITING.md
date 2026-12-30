@@ -6,8 +6,10 @@ Use **PhotoCraft** to edit a project, then **Export** to save a separate file. H
 
 1. Open a reference photo and apply or discard pending edits. Open **Vectorize**. Use **Compare an SVG file** for existing artwork, or trace the photo with Unlimited-SVG. Import works offline without a model. Try the [alpine cabin SVG](../tests/fixtures/cabin.svg) on a 1536 × 1024 canvas. Choose a static UTF-8 SVG up to 8 MB with self-contained artwork and inline presentation attributes.
 2. The two panels show the original photo and the vector preview. Use the compare icon to cycle through a draggable divider, the original, the vector and the two panels. Select a palette color to recolor the preview.
-3. Tap **SVG** in the result to save vector artwork through Android’s file picker. Choose a new name to keep both versions. **PNG (Alpha)** renders the vector onto transparency. Neither export includes the reference image. To keep the artwork in the project, place it as an **SVG Smart Layer**. Inspect the conversion report before choosing editable shapes or paths.
+3. Tap **Save .svg** in the result to save vector artwork through Android’s file picker. Choose a new name to keep both versions. **PNG (Alpha)** renders the vector onto transparency. Neither export includes the reference image. To keep the artwork in the project, place it as an **SVG Smart Layer**. Inspect the conversion report before choosing editable shapes or paths.
 4. Reopen the saved file with **Compare an SVG file** to check the exported artwork. During review both exports use the current preview. Outside review select the desired SVG smart layer first.
+
+[<img src="images/svg-creator.png" alt="Side-by-side comparison of a reference photo and a cabin illustration with the SVG palette and save controls" width="340">](images/svg-creator.png)
 
 ## Edit a filter later
 

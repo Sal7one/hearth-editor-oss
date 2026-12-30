@@ -1,4 +1,23 @@
-# Source snapshot checks
+# Release checks
+
+## Hearth 0.1.4 · 30 December 2026
+
+The [signed ARM64 build](https://github.com/Sal7one/hearth-editor-oss/releases/tag/v0.1.4-arm64) embeds source commit [0229650](https://github.com/Sal7one/hearth-editor-oss/commit/0229650a921fbbcc4b786262fbbf938b5af4a3a4). The screenshots and this report were added after building. The APK uses FilmCraft 0.21.1 and PhotoCraft 0.25.0 built from the Android forks plus the D3 runtime compiled from the pinned llama.cpp source. Check its digest against the release asset.
+
+| Check | Result |
+| --- | --- |
+| Gradle | 2,600 JVM and Android host test executions passed, including shared cases run on both targets. Release assembly and vital lint passed. |
+| Rust | 69 bridge and 19 snapshot tests passed. The FilmCraft engine and format suites passed 1,008 tests and skipped three benchmarks. The Android tablet adapter passed 13 tests. |
+| Host | All 12 CTest checks passed with JNI and FFmpeg enabled. Ten video and eight local decision Python checks passed. |
+| [Registry audit](architecture/CRAFT_CAPABILITIES.md) | All 1,889 IDs matched the host registry. The JVM replay matched both checked-in routing tables. |
+| Package | Version code 5. Matching 0.1.3 release certificate, v2/v3 signatures, 22 ARM64 libraries, 16 KB ELF and ZIP alignment, notices and embedded revision verified. Three native libraries retain the local build directory in diagnostic strings. |
+| Android 15 ARM64 emulator | Installed a signed candidate over 0.1.3. Opened existing photo and video projects. Played a clip and applied Brush Strokes. The 12-second 720p export decoded as 360 H.264 frames with AAC audio. |
+| SVG round trip | Reopened all 20 shapes. Repeated saves created separate files. UTF-8, viewBox and shape content survived. A preview recolor changed only the requested color. Transparent PNG and reusable video overlay saves passed. |
+| Final build | After label changes, installed the final signed APK, repeated SVG export with byte-identical output, and ran the offline black and white request through review, apply and a 1536 × 1024 JPEG export. |
+
+The emulator used an AI-generated landscape, a clip made from that still and the [SVG fixture](../tests/fixtures/cabin.svg). This pass did not exercise physical devices, live providers or downloaded model inference. The catalog audit checks routing and cannot establish the rendered behavior of every command.
+
+## Initial source snapshot checks
 
 The initial private import was checked on macOS with JDK 21. [Build and test](BUILD_AND_TEST.md) lists the test suites and prerequisites.
 

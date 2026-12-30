@@ -4,6 +4,10 @@ Try asking “What transitions can I use here?” or “Where can I find Gaussia
 
 Open **Agents** in the bottom bar or **Chat** in an editor. Describe the change in plain English. You can ask for playback or export settings in the same message. You approve edits and choose where to save the finished file.
 
+| Type a request | Review the result |
+| :---: | :---: |
+| [![A black and white photo request in Agentic Studio](images/agentic.png)](images/agentic.png) | [![Compare the original and monochrome result before applying and reviewing JPEG export](images/agent-review.png)](images/agent-review.png) |
+
 ## Try one edit
 
 1. Tap the project name above **What should I change?** and check the project and media type. To start from a new file, open **Import and chat** (or **Project chats** if you already have projects), then **Import photo** or **Import video**. This opens the editor chat.

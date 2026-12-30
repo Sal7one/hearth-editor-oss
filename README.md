@@ -6,6 +6,12 @@ Hearth is an Android photo and video editor. **PhotoCraft** edits layered images
 
 Signed ARM64 APK for Android 10 or later. Sign in to GitHub with repository access. Install over **Hearth Editor Release 0.1.2 or 0.1.3** to keep projects and models. Back up projects before editing them in the new engines.
 
+| Home | [Agentic Studio](docs/AGENTIC_STUDIO.md) | [SVG comparison](docs/PHOTO_EDITING.md#compare-and-save-an-svg) |
+| :---: | :---: | :---: |
+| [![Home with recent photo, video and vector projects](docs/images/home.png)](docs/images/home.png) | [![Agentic Studio ready to preview a local black and white edit and JPEG export](docs/images/agentic.png)](docs/images/agentic.png) | [![An alpine photo next to an editable 20-shape vector illustration, color palette and SVG export controls](docs/images/svg-creator.png)](docs/images/svg-creator.png) |
+
+Captured on Android 15 in Hearth 0.1.4. See [the resulting edit review](docs/images/agent-review.png) or try the [hand-authored cabin SVG](tests/fixtures/cabin.svg) with **Vectorize → Compare an SVG file**.
+
 | [PhotoCraft](docs/PHOTO_EDITING.md) | [FilmCraft](docs/VIDEO_EDITING.md) | [Timeline Chat](docs/AGENTIC_STUDIO.md) |
 | :---: | :---: | :---: |
 | [![HSL controls preview an increase in saturation on a mountain lake](docs/images/photocraft.png)](docs/images/photocraft.png) | [![Video preview with linked video and audio tracks and trim controls](docs/images/filmcraft.png)](docs/images/filmcraft.png) | [![Slow-to-fast speed ramp review with Before, After and Copy and play](docs/images/timeline-chat.png)](docs/images/timeline-chat.png) |
