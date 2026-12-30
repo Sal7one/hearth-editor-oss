@@ -101,19 +101,19 @@ The release application ID is `com.sal7one.heartheditor.release`. Release builds
 
 ### Reproducibility check
 
-Use two clean clones of the same commit in sibling directories named `first` and `independent-checkout`. On both, use matching host platforms and toolchains, run the [Android setup](#android-setup), [engine checks](#source-build) and [full unsigned build](#full-unsigned-source-release-with-d3). Keep release signing and optional local codec settings unset. Compare both complete files from the directory containing your two clones.
+Use two isolated, clean environments with matching platforms and toolchains. In each, clone the same commit at the **same absolute path**, such as `/work/source`. The Rust bridge (`libhearth_craft.so`) produced different bytes when the checkout path changed. This check leaves reproducibility across different paths unverified.
+
+In each checkout, run the [Android setup](#android-setup), [engine checks](#source-build) and [full unsigned build](#full-unsigned-source-release-with-d3). Keep release signing and optional local codec settings unset. Copy the two unsigned APKs into one comparison directory as `first.apk` and `second.apk`, then run these commands there.
 
 ```sh
-first=first/app/build/outputs/apk/release/app-release-unsigned.apk
-second=independent-checkout/app/build/outputs/apk/release/app-release-unsigned.apk
-cmp "$first" "$second"
-shasum -a 256 "$first" "$second"
+cmp first.apk second.apk
+shasum -a 256 first.apk second.apk
 ```
 
 Matching digests establish identical unsigned output for the tested commit and environment. Signing changes the package bytes. Run device tests separately to confirm editing and export behavior.
 
 ## What CI proves
 
-[Android reproducibility](../.github/workflows/android.yml) runs on pushes to `main`, pull requests and manual runs. It invokes the [full Android build](../.github/workflows/build-android.yml) twice on independent Ubuntu runners under `first` and `independent-checkout`. Each job verifies the locked engine sources, compiles Craft and D3, generates Kotlin bindings, assembles and lints the unsigned release without the Gradle build cache, then checks the packaged revision, ARM64 libraries, alignment and notices.
+[Android reproducibility](../.github/workflows/android.yml) runs on pushes to `main`, pull requests and manual runs. It invokes the [full Android build](../.github/workflows/build-android.yml) on two independent Ubuntu runners. Each runner checks out the commit under `source` in its own fresh workspace. Each job verifies the locked engine sources, compiles Craft and D3, generates Kotlin bindings, assembles and lints the unsigned release without the Gradle build cache, then checks the packaged revision, ARM64 libraries, alignment and notices.
 
 The comparison job requires equal, valid SHA-256 digests of the entire unsigned APKs. Both builds start from source. CI does not sign or publish a release. To diagnose a build failure, run [Android from engine sources](../.github/workflows/android-source.yml) manually for a single build without the comparison.

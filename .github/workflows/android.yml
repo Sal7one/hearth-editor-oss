@@ -10,14 +10,15 @@ permissions:
   contents: read
 
 jobs:
+  # The Rust bridge can vary with the checkout path. Each runner has its own workspace.
   first:
     uses: ./.github/workflows/build-android.yml
     with:
-      directory: first
+      directory: source
   second:
     uses: ./.github/workflows/build-android.yml
     with:
-      directory: independent-checkout
+      directory: source
   compare:
     needs: [first, second]
     runs-on: ubuntu-24.04
