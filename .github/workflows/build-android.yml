@@ -42,6 +42,18 @@ jobs:
         run: |
           python3 scripts/craft-backends.py fetch
           python3 scripts/craft-backends.py verify
+      - name: Free space for native builds on the disposable GitHub runner
+        if: inputs.from_source && runner.environment == 'github-hosted'
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --list_installed > "$RUNNER_TEMP/installed-sdk.txt"
+          mapfile -t unused < <(awk '$1 ~ /^ndk;[0-9.]+$/ && $1 != "ndk;27.0.12077973" { print $1 }' "$RUNNER_TEMP/installed-sdk.txt")
+          if (( ${#unused[@]} )); then
+            "$sdkmanager" --uninstall "${unused[@]}"
+          fi
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
+          df -h .
       - name: Install Android and Rust toolchains
         run: |
           echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
@@ -75,6 +87,10 @@ jobs:
         run: |
           ./gradlew --no-build-cache --max-workers=2 --console=plain \
             -Phearth.craftRelease=true :core-craft:buildCraftNative
+          # Gradle owns a copy of the .so and Kotlin bindings outside Cargo's target.
+          test -s core-craft/build/generated/craft-release/jni/arm64-v8a/libhearth_craft.so
+          test -d core-craft/build/generated/craft-release/kotlin
+          cargo clean --manifest-path backends/craft-native/Cargo.toml --target-dir "$PWD/build/craft-backends/bridge"
           df -h .
       - name: Compile the D3 runtime and GPU backends from source
         if: inputs.from_source
