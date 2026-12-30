@@ -1,25 +1,55 @@
-Eigen source information for LiteRT-LM 0.19.1
+Eigen source access and LiteRT-LM 0.19.1 provenance
 
-The Android package contains Google's prebuilt LiteRT-LM JNI library.
-The supplied LiteRT-LM-THIRD_PARTY_NOTICE.txt identifies Eigen 3.3.90,
-reproduces the MPL 2.0 terms and gives the supplier's source location.
+Google supplies the Android runtime through Google Maven. Its signed
+THIRD_PARTY_NOTICE.txt identifies Eigen 3.3.90, includes the MPL 2.0
+terms and directs recipients to the following source repository.
 
 https://eigen.googlesource.com/mirror/
 
-The public LiteRT-LM 0.19.1 build identifies a different Eigen revision
-through TensorFlow and XLA. The references below describe that public
-build. The published JNI archive does not identify the exact Eigen commit
-used by its producer.
+To download the source and its revision history, run
 
-https://github.com/google-ai-edge/LiteRT-LM/blob/v0.19.1/WORKSPACE
+    git clone https://eigen.googlesource.com/mirror/ eigen
+    git -C eigen log -G 'EIGEN_MINOR_VERSION' -- Eigen/src/Core/util/Macros.h
+
+3.3.90 was a development version, shared by multiple revisions. Both
+of these source snapshots in Google's mirror identify themselves as 3.3.90.
+
+https://eigen.googlesource.com/mirror/+/7b09e4dd8c7137713b09b6afd821f631f17254c7/
+https://eigen.googlesource.com/mirror/+/5336ad8591412184cb1a026d72278f3711f49ed4/
+
+Supplier verification
+
+https://dl.google.com/dl/android/maven2/com/google/ai/edge/litertlm/litertlm-android/0.19.1/litertlm-android-0.19.1.aar
+
+SHA-256 341f66349ac962e0b6733b8da419b045a4834fca2f7db0bd13e049ce1cfcca72
+ARM64 JNI after Android NDK 27.0.12077973 llvm-strip --strip-unneeded
+SHA-256 2f37163c08df483c34d20b5f1e4d352f6238005e71760b600fb18929f94361a5
+
+On 30 December 2026 the Google Maven AAR and POM detached signatures
+(.asc) verified with Google's public key. The AAR's original LICENSE
+and THIRD_PARTY_NOTICE.txt are reproduced verbatim alongside this file.
+The stripped ARM64 library matched both the 0.1.3 and 0.1.4 APKs.
+
+https://dl.google.com/linux/linux_signing_key.pub
+Primary fingerprint EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+Signing subkey 0E225917414670F4442C250DFD533C07C264648F
+
+Public build inputs
+
+The ARM64 binary reports changelist 1012577474 with baseline 1007432278.
+The public commit with that baseline and the v0.19.1 tag have identical
+Bazel WORKSPACE files. Both select the TensorFlow revision below.
+Its XLA workspace pins the following Eigen source without Eigen patches.
+
+https://github.com/google-ai-edge/LiteRT-LM/commit/bd29aa20e4c3b0199eeaef5ee31563543ea3afc6
+https://github.com/google-ai-edge/LiteRT-LM/blob/7a03724cece417f1724c923b3d527b4319730841/WORKSPACE
 https://github.com/tensorflow/tensorflow/blob/4f8e6d470a7f2864a7b2af990d3ffcfc47f05c99/third_party/xla/third_party/eigen3/workspace.bzl
 https://eigen.googlesource.com/mirror/+/1da510b8155f8fa81924616dcc517ecc4202e4d3/
 
-The public build's unmodified input archive is available at
 https://storage.googleapis.com/mirror.tensorflow.org/gitlab.com/libeigen/eigen/-/archive/1da510b8155f8fa81924616dcc517ecc4202e4d3/eigen-1da510b8155f8fa81924616dcc517ecc4202e4d3.tar.gz
-
 SHA-256 2748cb4820fd0cb99ee8afe0206047fc1217b0935920b0e5001f9084d0abdad0
 
-See the XLA build definition for any changes applied to that archive.
-The vendor's license texts and source information are preserved verbatim
-in the accompanying LiteRT-LM files.
+This archive identifies Eigen 5.0.1-dev. The exact Eigen revision in
+Google's final internal build is unspecified. The signed supplier notice
+and the public Bazel source references are provided separately so that
+recipients can inspect both without assuming they identify the same code.

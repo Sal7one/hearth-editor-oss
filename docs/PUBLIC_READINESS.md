@@ -11,9 +11,9 @@ This is a **private preparation repository**. GitHub hosts the signed APKs for r
 ## Before making the source public
 
 1. Review the [engine reconstructions](../backends/craft/README.md#source-provenance) and verify the [full source build](../.github/workflows/android-source.yml) on the proposed commit. The withdrawn 0.1.2 APK used historical merge objects. The 0.1.3 release uses reconstructed sources and 0.1.4 builds the upgraded Android forks from source.
-2. Check [native source and design permissions](REDISTRIBUTION.md#native-source-and-design). The [Apache source index](../third_party/notices/Hearth-SOURCES.tsv) covers 60 files. The other 17 media files and the supplied artwork need owner confirmation. Verify the source offer for vendor libraries, including [Eigen](../third_party/notices/android/Eigen-SOURCES.txt).
+2. Keep the [native and design ownership record](REDISTRIBUTION.md#native-source-and-design) current. The [Apache source index](../third_party/notices/Hearth-SOURCES.tsv) covers 60 files. The owner confirmed the remaining 17 media files and original Hearth artwork. Verify the source offer for vendor libraries, including [Eigen](../third_party/notices/android/Eigen-SOURCES.txt).
 3. Confirm a working [private reporting channel](../SECURITY.md), review the exact proposed history, verify all retained media and repeat scans. Recheck the [host dependency advisory](validation.md#dependency-scope).
-4. Review enabled GitHub Actions, repository metadata, issues, tags and any attached artifacts immediately before changing visibility. The two published APKs become public with the repository. Include each version’s supplemental notices, MPL sources and exact build links at its download location first. Keep the 0.1.4 APK available while the [pinned build](BUILD_AND_TEST.md#arm64-release-with-pinned-engines) depends on it.
+4. Review enabled GitHub Actions, repository metadata, issues, tags and any attached artifacts immediately before changing visibility. The two published APKs become public with the repository. Each release includes a [version-specific supplement](REDISTRIBUTION.md) with notices, MPL sources and build links. Verify access to both downloads. Keep the 0.1.4 APK available while the [pinned build](BUILD_AND_TEST.md#arm64-release-with-pinned-engines) depends on it.
 
 ## Before distributing a binary
 

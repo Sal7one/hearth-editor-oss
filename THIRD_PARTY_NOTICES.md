@@ -2,6 +2,8 @@
 
 Hearth's own code uses [GPL-3.0-only](LICENSE). See the [trademark policy](TRADEMARKS.md) for the Hearth Editor name and app icon. The components and assets below retain their own terms. This inventory covers the source tree. The dependency list for a particular Android build depends on the features and libraries packaged with it.
 
+Saleh Alanazi confirmed ownership of the 17 media and FFmpeg adapter files and the original Hearth artwork. See the [ownership record](docs/REDISTRIBUTION.md#native-source-and-design). The FFmpeg libraries, Feather and Lucide designs and other third-party material remain subject to their respective licenses.
+
 ## Source and tooling
 
 | Material | Origin and notices |

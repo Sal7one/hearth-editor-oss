@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Check the packaged ARM64 release against the revision that CI checked out."""
 import argparse
+from hashlib import sha256
 import re
 from zipfile import ZipFile
+
+LITERT_SHA256 = "2f37163c08df483c34d20b5f1e4d352f6238005e71760b600fb18929f94361a5"
 
 
 def check(apk, revision):
@@ -18,6 +21,11 @@ def check(apk, revision):
         )}
         if required - libs:
             raise SystemExit(f"Missing libraries: {sorted(required - libs)}")
+        # Verify the reviewed Google Maven artifact after NDK symbol stripping.
+        # This covers the two historical inputs as well as new release outputs.
+        jni = arm + "liblitertlm_jni.so"
+        if archive.namelist().count(jni) != 1 or sha256(archive.read(jni)).hexdigest() != LITERT_SHA256:
+            raise SystemExit("Review the LiteRT-LM ARM64 library and supplier notices before shipping")
         for name in sorted(libs):
             with archive.open(name) as stream:
                 header = stream.read(20)

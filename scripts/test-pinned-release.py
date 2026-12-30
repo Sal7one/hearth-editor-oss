@@ -43,6 +43,8 @@ class PinnedReleaseTest(unittest.TestCase):
         # Run the real local checker in process. Reject any download or build command.
         checker = runpy.run_path(str(SCRIPTS / "check-android-apk.py"))["check"]
 
+        self.checker = checker
+
         def local_check(*command):
             self.assertEqual(command, (sys.executable, SCRIPTS / "check-android-apk.py", self.apk.resolve(), REVISION))
             with redirect_stdout(io.StringIO()):
@@ -98,7 +100,7 @@ class PinnedReleaseTest(unittest.TestCase):
         with ZipFile(self.apk, "w") as archive:
             archive.writestr("META-INF/version-control-info.textproto", f'revision: "{revision}"')
             for name in ("hearth_craft", "hearth_craft_extras", "hearth_d3", "hearth_photo",
-                         "hearth_photo_binding", "llama", "mtmd"):
+                         "hearth_photo_binding", "llama", "mtmd", "litertlm_jni"):
                 archive.writestr(f"lib/{abi}/lib{name}.so", b"\x7fELF\x02\x01" + bytes(10) + b"\x03\x00\xb7\x00")
         return hashlib.sha256(self.apk.read_bytes()).hexdigest()
 
@@ -118,8 +120,16 @@ class PinnedReleaseTest(unittest.TestCase):
                     self.release()
                 self.assertEqual(list(self.work.iterdir()), [])
 
+    def test_unreviewed_litert_library_rejected_even_with_matching_apk_hash(self):
+        with patch.dict(self.release.__globals__, SHA256=self.fixture()), self.assertRaisesRegex(SystemExit, "LiteRT-LM"):
+            self.release()
+        self.assertEqual(list(self.work.iterdir()), [])
+
     def test_validated_debug_fixture_extracts_only_craft(self):
-        with patch.dict(self.release.__globals__, SHA256=self.fixture()):
+        apk_hash = self.fixture()
+        with ZipFile(self.apk) as archive:
+            digest = hashlib.sha256(archive.read("lib/arm64-v8a/liblitertlm_jni.so")).hexdigest()
+        with patch.dict(self.release.__globals__, SHA256=apk_hash), patch.dict(self.checker.__globals__, LITERT_SHA256=digest):
             craft = self.release()
         self.check.assert_called_once()
         self.assertEqual(craft, self.work / "lib/arm64-v8a/libhearth_craft.so")

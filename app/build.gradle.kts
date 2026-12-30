@@ -88,8 +88,8 @@ android {
         applicationId = "com.sal7one.heartheditor"
         minSdk = 29
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.1.5-rc1"
+        versionCode = 7
+        versionName = "0.1.5-rc2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PHOTOCRAFT_REVISION", craftRevision("photocraft"))
         buildConfigField("String", "FILMCRAFT_REVISION", craftRevision("filmcraft"))
